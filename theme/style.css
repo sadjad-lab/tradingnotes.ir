@@ -212,6 +212,32 @@ body { overflow-x: clip; }
 .page-numbers { display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 50%; background: #fff; border: 1px solid var(--border); font-weight: 600; }
 .page-numbers.current { background: var(--blue); color: #fff; border-color: var(--blue); }
 
+.notfound { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px; max-width: 640px; }
+.notfound h1 { font-size: 44px; font-weight: 800; }
+.notfound p { margin: 0; color: var(--text-2); font-size: 17px; line-height: 2; }
+.page-generic__title { margin-bottom: 28px; }
+
+/* WooCommerce: calm, consistent buttons and fields (layout stays WooCommerce's own) */
+.woo-main { margin-top: 48px; }
+.woocommerce .button, .woocommerce button.button, .woocommerce a.button, .woocommerce input.button,
+.woocommerce button.button.alt, .woocommerce a.button.alt, .woocommerce input.button.alt, .woocommerce #respond input#submit,
+.woocommerce a.button.alt:hover, .woocommerce button.button.alt:hover {
+	background: var(--blue); color: #fff; border: 0; border-radius: var(--r-pill); padding: 12px 24px; font-family: inherit; font-weight: 600; line-height: 1.6;
+}
+.woocommerce .button:hover, .woocommerce button.button:hover, .woocommerce a.button:hover, .woocommerce a.button.alt:hover, .woocommerce button.button.alt:hover { background: var(--blue-d); color: #fff; }
+.woocommerce .button.disabled, .woocommerce button.button:disabled { background: var(--border); color: #8A97A8; }
+.woocommerce form .form-row input.input-text, .woocommerce form .form-row textarea, .woocommerce form .form-row select,
+.woocommerce .quantity .qty, .woocommerce-page input[type="text"], .woocommerce-page input[type="email"], .woocommerce-page input[type="password"] {
+	border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; font-family: inherit; font-size: 16px; background: #fff; color: var(--text);
+}
+.woocommerce form .form-row input.input-text:focus, .woocommerce form .form-row textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 4px var(--blue-soft); outline: none; }
+.woocommerce table.shop_table { border: 1px solid var(--border); border-radius: 20px; border-collapse: separate; border-spacing: 0; overflow: hidden; background: #fff; }
+.woocommerce-message, .woocommerce-info { border-top-color: var(--blue); background: var(--blue-soft); border-radius: 14px; color: var(--text); }
+.woocommerce-message::before, .woocommerce-info::before { color: var(--blue); }
+.woocommerce .price, .woocommerce ul.products li.product .price { color: var(--blue-d); }
+.woocommerce span.onsale { background: var(--blue); border-radius: var(--r-pill); }
+.woocommerce ul.products li.product .woocommerce-loop-product__title { font-family: inherit; font-size: 17px; line-height: 1.9; font-weight: 700; }
+
 /* Footer */
 .site-footer { margin-top: 112px; background: #fff; border-top: 1px solid var(--border); }
 .site-footer__in { padding-top: 56px; padding-bottom: 32px; display: flex; flex-direction: column; gap: 40px; }

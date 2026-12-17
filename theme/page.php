@@ -1,6 +1,7 @@
 <?php
 /**
- * Generic page (Elementor / WooCommerce / plain pages). Full content is passed through untouched.
+ * Generic page (plain pages, Elementor pages on the default template, WooCommerce cart/checkout/account).
+ * The page title is printed as H1 unless the content already has its own H1, so every page keeps exactly one.
  */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -8,12 +9,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 get_header();
 ?>
 <main id="content" class="page-generic">
-	<?php while ( have_posts() ) : the_post(); ?>
+	<?php
+	while ( have_posts() ) :
+		the_post();
+		$content = apply_filters( 'the_content', get_the_content() );
+		$content = str_replace( ']]>', ']]&gt;', $content );
+		?>
 		<div class="container section">
-			<?php if ( ! did_action( 'elementor/loaded' ) || ! class_exists( '\Elementor\Plugin' ) || ! \Elementor\Plugin::$instance->documents->get( get_the_ID() ) || ! \Elementor\Plugin::$instance->documents->get( get_the_ID() )->is_built_with_elementor() ) : ?>
+			<?php if ( false === stripos( $content, '<h1' ) ) : ?>
 				<h1 class="page-generic__title"><?php the_title(); ?></h1>
 			<?php endif; ?>
-			<div class="prose"><?php the_content(); ?></div>
+			<div class="prose"><?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput -- core the_content output. ?></div>
 		</div>
 	<?php endwhile; ?>
 </main>

@@ -40,6 +40,30 @@ add_action( 'wp_head', function () {
 	echo '<link rel="preload" href="' . esc_url( get_template_directory_uri() . '/assets/fonts/Vazirmatn-Variable.woff2' ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
 }, 1 );
 
+/* ---- WooCommerce: no stray default sidebar, content in our own centered wrapper ---- */
+add_action( 'init', function () {
+	remove_action( 'woocommerce_sidebar', 'woocommerce_get_sidebar', 10 );
+	remove_action( 'woocommerce_before_main_content', 'woocommerce_output_content_wrapper', 10 );
+	remove_action( 'woocommerce_after_main_content', 'woocommerce_output_content_wrapper_end', 10 );
+	add_action( 'woocommerce_before_main_content', function () {
+		echo '<main id="content" class="container section woo-main">';
+	}, 10 );
+	add_action( 'woocommerce_after_main_content', function () {
+		echo '</main>';
+	}, 10 );
+} );
+
+/** Archive titles without the «دسته:» / «برچسب:» prefixes. */
+add_filter( 'get_the_archive_title', function ( $title ) {
+	if ( is_category() || is_tag() || is_tax() ) {
+		return single_term_title( '', false );
+	}
+	if ( is_post_type_archive() ) {
+		return post_type_archive_title( '', false );
+	}
+	return $title;
+} );
+
 /** Icon paths (24x24 stroke icons). */
 function negaresh_icon_path( $key ) {
 	$icons = array(
