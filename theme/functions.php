@@ -106,8 +106,84 @@ add_filter( 'template_include', function ( $template ) {
 			return $file;
 		}
 	}
+	// The three Elementor "hub" pages in the menu get the redesigned hub template.
+	if ( is_page() && negaresh_hub_config( get_queried_object_id() ) ) {
+		$file = get_theme_file_path( 'templates/hub.php' );
+		if ( file_exists( $file ) ) {
+			return $file;
+		}
+	}
 	return $template;
 }, 99999 );
+
+/** Hub pages: id => settings. Their text, cards and links are still read from the Elementor page itself. */
+function negaresh_hub_config( $page_id ) {
+	$cfg = array(
+		2    => array( 'eyebrow' => 'مرکز آموزش', 'h1' => 'title', 'cards_title' => 'به دنبال یادگیری چه چیزی هستید؟', 'posts_title' => 'جدیدترین تحلیل‌ها', 'posts_cats' => array( 272 ) ),
+		424  => array( 'eyebrow' => 'صندوق‌های سرمایه‌گذاری', 'h1' => 'colorful0', 'cards_title' => 'انواع صندوق‌های سرمایه‌گذاری', 'chips_title' => 'آموزش ارزهای دیجیتال', 'posts_title' => '', 'posts_cats' => array() ),
+		1792 => array( 'eyebrow' => 'تحلیل فنی', 'h1' => 'title', 'cards_title' => '', 'posts_title' => 'آخرین تحلیل‌ها', 'posts_cats' => array( 272, 33 ) ),
+	);
+	return isset( $cfg[ (int) $page_id ] ) ? $cfg[ (int) $page_id ] : null;
+}
+
+/** Read the widgets of an Elementor page (in order) from its rendered HTML. */
+function negaresh_widgets( $html ) {
+	$out = array();
+	if ( '' === trim( $html ) ) {
+		return $out;
+	}
+	$dom = new DOMDocument();
+	libxml_use_internal_errors( true );
+	$dom->loadHTML( '<?xml encoding="utf-8" ?><div>' . $html . '</div>' );
+	libxml_clear_errors();
+	$xp = new DOMXPath( $dom );
+	foreach ( $xp->query( '//*[@data-widget_type]' ) as $w ) {
+		$type = explode( '.', $w->getAttribute( 'data-widget_type' ) );
+		$type = $type[0];
+		$text = trim( preg_replace( '/\s+/u', ' ', $w->textContent ) );
+		$a    = $xp->query( './/a[@href]', $w )->item( 0 );
+		$h    = $xp->query( './/h1|.//h2|.//h3|.//h4|.//h5|.//h6', $w )->item( 0 );
+		$p    = $xp->query( './/p', $w )->item( 0 );
+		$inner = '';
+		if ( 'text-editor' === $type ) {
+			$c = $xp->query( './/*[contains(@class,"elementor-widget-container")]', $w )->item( 0 );
+			if ( $c ) {
+				foreach ( $c->childNodes as $n ) {
+					$inner .= $dom->saveHTML( $n );
+				}
+			}
+		}
+		$out[] = array(
+			'type'  => $type,
+			'text'  => $text,
+			'len'   => mb_strlen( $text ),
+			'href'  => $a ? trim( $a->getAttribute( 'href' ) ) : '',
+			'title' => $h ? trim( preg_replace( '/\s+/u', ' ', $h->textContent ) ) : '',
+			'desc'  => $p ? trim( preg_replace( '/\s+/u', ' ', $p->textContent ) ) : '',
+			'html'  => $inner,
+		);
+	}
+	return $out;
+}
+
+function negaresh_valid_href( $href ) {
+	$href = trim( (string) $href );
+	if ( '' === $href || '#' === $href || '//' === $href ) {
+		return '';
+	}
+	return str_replace( 'http://tradingnotes.ir', 'https://tradingnotes.ir', $href );
+}
+
+/** Pick an icon for a hub card from its wording. */
+function negaresh_icon_for_text( $t ) {
+	$map = array( 'ارز دیجیتال' => 'crypto', 'بیتکوین' => 'crypto', 'بورس' => 'stock', 'اقتصاد' => 'econ', 'فارکس' => 'forex', 'تکنیکال' => 'tech', 'تحلیل' => 'tech', 'استراتژی' => 'tech', 'روان' => 'psy', 'سرمایه' => 'wallet', 'صندوق' => 'funds' );
+	foreach ( $map as $k => $v ) {
+		if ( false !== mb_strpos( $t, $k ) ) {
+			return $v;
+		}
+	}
+	return 'funds';
+}
 
 /** Gregorian → Jalali (returns [year, month, day]). */
 function negaresh_g2j( $gy, $gm, $gd ) {

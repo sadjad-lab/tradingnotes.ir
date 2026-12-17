@@ -217,6 +217,22 @@ body { overflow-x: clip; }
 .notfound p { margin: 0; color: var(--text-2); font-size: 17px; line-height: 2; }
 .page-generic__title { margin-bottom: 28px; }
 
+/* Hub pages (آموزش مالی، آموزش صندوق‌ها، تحلیل فنی) */
+.hub { position: relative; overflow-x: clip; }
+.hub__hero { margin-top: 56px; }
+.hub__title { font-size: 56px; }
+.hub__cards { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.hub__cards--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.hub__services { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.hub-card { border-radius: var(--r-lg); padding: 26px 22px; display: flex; flex-direction: column; gap: 12px; align-items: center; text-align: center; }
+.hub-card__title { font-size: 18px; font-weight: 800; line-height: 1.7; }
+.hub-card__desc { font-size: 14px; line-height: 1.9; color: var(--text-2); }
+.hub-card--static { align-items: flex-start; text-align: right; }
+.hub__chips { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.chip--lg { min-height: 44px; padding: 0 24px; font-size: 16px; font-weight: 600; }
+.hub-content { border-radius: var(--r-xl); padding: 48px 56px; max-width: 880px; margin: 0 auto; }
+.hub-content h2:first-child { margin-top: 0; }
+
 /* WooCommerce: calm, consistent buttons and fields (layout stays WooCommerce's own) */
 .woo-main { margin-top: 48px; }
 .woocommerce .button, .woocommerce button.button, .woocommerce a.button, .woocommerce input.button,
@@ -264,6 +280,11 @@ body { overflow-x: clip; }
 	.nav__list a { min-height: 44px; display: flex; align-items: center; }
 	.grid--cards, .grid--paths, .grid--tools { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
 	.about__vals { grid-template-columns: 1fr; }
+	.hub__title { font-size: 34px; }
+	.hub__cards, .hub__cards--3, .hub__services { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+	.hub-card { padding: 18px 12px; }
+	.hub-card__title { font-size: 15px; }
+	.hub-content { padding: 28px 20px; border-radius: 28px; }
 	.grid--cats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 	.cat { flex-direction: row; align-items: center; text-align: right; gap: 12px; padding: 14px; min-height: 64px; }
 	.cat .icon-tile { width: 40px; height: 40px; border-radius: 13px; }
