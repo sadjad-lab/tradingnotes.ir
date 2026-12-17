@@ -25,7 +25,7 @@ global $wp_query;
 				<h1>مقاله‌ها</h1>
 			<?php endif; ?>
 			<?php if ( have_posts() && ! empty( $wp_query->found_posts ) ) : ?>
-				<p class="archive__count"><?php echo esc_html( number_format_i18n( (int) $wp_query->found_posts ) ); ?> مقاله</p>
+				<p class="archive__count"><?php echo esc_html( negaresh_num( (int) $wp_query->found_posts ) ); ?> مقاله</p>
 			<?php endif; ?>
 		</header>
 

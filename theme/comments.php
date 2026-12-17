@@ -41,7 +41,7 @@ if ( ! function_exists( 'negaresh_comment' ) ) {
 }
 ?>
 <div id="comments" class="comments">
-	<h2 class="comments__title">دیدگاه‌ها<?php if ( have_comments() ) : ?> <span>(<?php echo esc_html( number_format_i18n( get_comments_number() ) ); ?>)</span><?php endif; ?></h2>
+	<h2 class="comments__title">دیدگاه‌ها<?php if ( have_comments() ) : ?> <span>(<?php echo esc_html( negaresh_num( get_comments_number() ) ); ?>)</span><?php endif; ?></h2>
 
 	<?php if ( have_comments() ) : ?>
 		<ol class="comment-list">

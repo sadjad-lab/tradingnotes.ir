@@ -119,7 +119,7 @@ while ( have_posts() ) :
 				<h1 class="hub-hero__title"><?php echo esc_html( $h1 ); ?></h1>
 				<?php if ( $lead ) : ?><p class="hub-hero__lead"><?php echo esc_html( $lead ); ?></p><?php endif; ?>
 				<div class="hub-stats">
-					<?php if ( $stat_cat && ! is_wp_error( $stat_cat ) ) : ?><span class="stat"><b><?php echo esc_html( number_format_i18n( (int) $stat_cat->count ) ); ?></b> مقاله‌ی آموزشی</span><?php endif; ?>
+					<?php if ( $stat_cat && ! is_wp_error( $stat_cat ) ) : ?><span class="stat"><b><?php echo esc_html( negaresh_num( (int) $stat_cat->count ) ); ?></b> مقاله‌ی آموزشی</span><?php endif; ?>
 					<?php if ( $featured ) : ?><span class="stat">آخرین به‌روزرسانی: <b><?php echo esc_html( negaresh_post_date( $featured ) ); ?></b></span><?php endif; ?>
 				</div>
 				<form class="search gl" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
@@ -141,7 +141,7 @@ while ( have_posts() ) :
 					<span class="tag tag--warm">تازه‌ترین مقاله<?php echo $fc ? ' · ' . esc_html( $fc->name ) : ''; ?></span>
 					<span class="spotlight__title"><?php echo esc_html( get_the_title( $featured ) ); ?></span>
 					<span class="spotlight__excerpt"><?php echo esc_html( wp_trim_words( wp_strip_all_tags( get_the_excerpt( $featured ) ), 28, '…' ) ); ?></span>
-					<span class="meta"><?php echo esc_html( negaresh_post_date( $featured ) ); ?> · <?php echo esc_html( number_format_i18n( negaresh_reading_minutes( $featured->ID ) ) ); ?> دقیقه مطالعه</span>
+					<span class="meta"><?php echo esc_html( negaresh_post_date( $featured ) ); ?> · <?php echo esc_html( negaresh_num( negaresh_reading_minutes( $featured->ID ) ) ); ?> دقیقه مطالعه</span>
 					<span class="link">خواندن مقاله ←</span>
 				</span>
 			</a>

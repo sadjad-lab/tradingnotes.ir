@@ -623,3 +623,11 @@ h1, h2, .hub-hero__title, .hero__title, .spotlight__title, .card__title { text-w
 	.row__media { width: 38%; min-height: 108px; }
 	.prose .tn-related { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Footer on phones: links become a two-row swipeable strip so the footer stays short */
+@media (max-width: 640px) {
+	.ft__nav { display: grid; grid-template-rows: repeat(2, 38px); grid-auto-flow: column; grid-auto-columns: max-content; justify-content: start; overflow-x: auto; gap: 8px; width: calc(100% + 32px); margin: 0 -16px; padding: 2px 16px 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+	.ft__nav::-webkit-scrollbar { display: none; }
+	.ft__legal { font-size: 12px; line-height: 1.9; }
+	.ft__badges img { width: 40px; height: 40px; }
+}

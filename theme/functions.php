@@ -359,7 +359,13 @@ function negaresh_g2j( $gy, $gm, $gd ) {
 }
 
 function negaresh_fa_digits( $s ) {
-	return strtr( (string) $s, '0123456789', '۰۱۲۳۴۵۶۷۸۹' );
+	// Array form on purpose: the Persian digits are multi-byte, so the string form of strtr() would corrupt them.
+	return strtr( (string) $s, array( '0' => '۰', '1' => '۱', '2' => '۲', '3' => '۳', '4' => '۴', '5' => '۵', '6' => '۶', '7' => '۷', '8' => '۸', '9' => '۹' ) );
+}
+
+/** Localised number with Persian digits and thousands separators. */
+function negaresh_num( $n ) {
+	return negaresh_fa_digits( number_format_i18n( $n ) );
 }
 
 /** Jalali date like «۲۵ آذر ۱۴۰۵» for a timestamp. Display only: schema/meta dates stay as WordPress stores them. */
