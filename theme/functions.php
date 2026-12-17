@@ -193,7 +193,7 @@ function negaresh_widgets_data( $post_id ) {
 						$w['html'] = $g( 'editor' );
 						break;
 					case 'heading':
-						$w['title'] = $g( 'title' );
+						$w['title'] = trim( preg_replace( '/\s+/u', ' ', wp_strip_all_tags( $g( 'title' ) ) ) );
 						break;
 					case 'button':
 						$w['title'] = $g( 'text' );
@@ -213,12 +213,46 @@ function negaresh_widgets_data( $post_id ) {
 	return $out;
 }
 
+/**
+ * Clean a link coming from old Elementor content. Empty/placeholder links are dropped, known broken
+ * internal links are pointed at their real pages, and ?p=ID links become their permalink.
+ */
 function negaresh_valid_href( $href ) {
 	$href = trim( (string) $href );
 	if ( '' === $href || '#' === $href || '//' === $href ) {
 		return '';
 	}
-	return str_replace( 'http://tradingnotes.ir', 'https://tradingnotes.ir', $href );
+	$href = str_replace( 'http://tradingnotes.ir', 'https://tradingnotes.ir', $href );
+	$home = untrailingslashit( home_url() );
+	if ( 0 !== strpos( $href, $home ) ) {
+		return $href; // external link
+	}
+	$parts = wp_parse_url( $href );
+	if ( ! empty( $parts['query'] ) ) {
+		parse_str( $parts['query'], $q );
+		if ( ! empty( $q['p'] ) ) {
+			$link = get_permalink( (int) $q['p'] );
+			return $link ? $link : '';
+		}
+	}
+	$path = isset( $parts['path'] ) ? rawurldecode( $parts['path'] ) : '';
+	$key  = untrailingslashit( mb_strtolower( $path ) );
+	if ( '' === $key ) {
+		return ''; // a link to the bare homepage is a leftover placeholder in these pages
+	}
+	$map = array(
+		'/forex-2'                => '/forex/',
+		'/analysis'               => '/آموزش-تحلیل-تکنیکال/',
+		'/blogs'                  => '/category/funds/',
+		'/bourse'                 => '/bourse/',
+		'/economic'               => '/اقتصاد-به-زبان-ساده/',
+		'/investing'              => '/آموزش-صندوق-های-سرمایه-گذاری/',
+		'/روانشناسی-معامله-گر'  => '/روانشناسی-معامله-گری/',
+	);
+	if ( isset( $map[ $key ] ) ) {
+		return home_url( $map[ $key ] );
+	}
+	return $href;
 }
 
 /** Pick an icon for a hub card from its wording. */

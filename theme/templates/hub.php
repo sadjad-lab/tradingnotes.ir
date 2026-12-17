@@ -76,6 +76,17 @@ while ( have_posts() ) :
 		}
 	}
 
+	// Elementor keeps a desktop and a mobile copy of some blocks; show each block once.
+	$seen    = array();
+	$content = array_values( array_filter( $content, function ( $b ) use ( &$seen ) {
+		$key = md5( ( isset( $b['html'] ) ? $b['html'] : '' ) . ( isset( $b['text'] ) ? $b['text'] : '' ) . $b['kind'] . ( isset( $b['href'] ) ? $b['href'] : '' ) );
+		if ( isset( $seen[ $key ] ) ) {
+			return false;
+		}
+		$seen[ $key ] = true;
+		return true;
+	} ) );
+
 	$h1 = $cfg['h1'] ? $cfg['h1'] : get_the_title();
 
 	$groups = array();
