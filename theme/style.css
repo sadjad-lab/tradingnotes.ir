@@ -53,6 +53,8 @@ h1, h2, h3 { margin: 0; line-height: 1.5; }
 .wrap { position: relative; padding: 16px 24px 0; max-width: 1200px; margin: 0 auto; }
 .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
 .container--narrow { max-width: 848px; }
+/* Inside .wrap the side padding already comes from the wrapper; avoids a double margin that pushed content 24px off the header edges. */
+.wrap .container { padding-left: 0; padding-right: 0; }
 .section { margin-top: 112px; }
 .section__head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; margin-bottom: 40px; }
 .section__head h2, .section__title { font-size: 34px; font-weight: 800; }
