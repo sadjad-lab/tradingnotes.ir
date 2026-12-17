@@ -1,6 +1,7 @@
 <?php
 /**
  * Single article.
+ * Head, cover image and body share one column so every edge lines up; the table of contents sits beside it.
  */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -11,35 +12,17 @@ while ( have_posts() ) :
 	the_post();
 	$cat = negaresh_primary_category();
 	list( $content, $toc ) = negaresh_prepare_content( apply_filters( 'the_content', get_the_content() ) );
-	$content   = str_replace( ']]>', ']]&gt;', $content );
-	$published = negaresh_post_date();
-	$modified  = negaresh_post_date( null, true );
+	$content           = str_replace( ']]>', ']]&gt;', $content );
+	$published         = negaresh_post_date();
+	$modified          = negaresh_post_date( null, true );
 	$has_related_block = false !== mb_strpos( $content, 'مطالب مرتبط' );
-	$author    = get_the_author();
-	$initial   = $author ? mb_substr( $author, 0, 1 ) : 'ن';
+	$has_toc           = count( $toc ) > 1;
+	$author            = get_the_author();
+	$initial           = $author ? mb_substr( $author, 0, 1 ) : 'ن';
 	?>
 	<main id="content" class="article-page">
-		<header class="article-head container container--narrow">
-			<?php negaresh_breadcrumbs(); ?>
-			<?php if ( $cat ) : ?><a class="tag tag--soft" href="<?php echo esc_url( get_category_link( $cat ) ); ?>"><?php echo esc_html( $cat->name ); ?></a><?php endif; ?>
-			<h1 class="article-head__title"><?php the_title(); ?></h1>
-			<?php if ( has_excerpt() ) : ?><p class="article-head__lead"><?php echo esc_html( get_the_excerpt() ); ?></p><?php endif; ?>
-			<div class="article-meta">
-				<span class="article-meta__author"><span class="avatar" aria-hidden="true"><?php echo esc_html( $initial ); ?></span><b><?php echo esc_html( $author ); ?></b></span>
-				<time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( $published ); ?></time>
-				<?php if ( $modified !== $published ) : ?><span>به‌روزرسانی: <?php echo esc_html( $modified ); ?></span><?php endif; ?>
-				<span><?php echo esc_html( number_format_i18n( negaresh_reading_minutes() ) ); ?> دقیقه مطالعه</span>
-			</div>
-		</header>
-
-		<?php if ( has_post_thumbnail() ) : ?>
-			<figure class="article-cover container">
-				<?php the_post_thumbnail( 'large', array( 'fetchpriority' => 'high', 'loading' => 'eager' ) ); ?>
-			</figure>
-		<?php endif; ?>
-
-		<div class="article-layout container">
-			<?php if ( count( $toc ) > 1 ) : ?>
+		<div class="article-layout container<?php echo $has_toc ? ' has-toc' : ''; ?>">
+			<?php if ( $has_toc ) : ?>
 				<aside class="toc gl" aria-label="فهرست مطالب">
 					<b>فهرست مطالب</b>
 					<?php foreach ( $toc as $i => $t ) : ?>
@@ -47,10 +30,32 @@ while ( have_posts() ) :
 					<?php endforeach; ?>
 				</aside>
 			<?php endif; ?>
-			<article <?php post_class( 'prose' ); ?>>
-				<?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput -- core the_content output. ?>
-				<?php wp_link_pages(); ?>
-			</article>
+
+			<div class="article-main">
+				<header class="article-head">
+					<?php negaresh_breadcrumbs(); ?>
+					<?php if ( $cat ) : ?><a class="tag tag--soft" href="<?php echo esc_url( get_category_link( $cat ) ); ?>"><?php echo esc_html( $cat->name ); ?></a><?php endif; ?>
+					<h1 class="article-head__title"><?php the_title(); ?></h1>
+					<?php if ( has_excerpt() ) : ?><p class="article-head__lead"><?php echo esc_html( get_the_excerpt() ); ?></p><?php endif; ?>
+					<div class="article-meta">
+						<span class="article-meta__author"><span class="avatar" aria-hidden="true"><?php echo esc_html( $initial ); ?></span><b><?php echo esc_html( $author ); ?></b></span>
+						<time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( $published ); ?></time>
+						<?php if ( $modified !== $published ) : ?><span>به‌روزرسانی: <?php echo esc_html( $modified ); ?></span><?php endif; ?>
+						<span><?php echo esc_html( number_format_i18n( negaresh_reading_minutes() ) ); ?> دقیقه مطالعه</span>
+					</div>
+				</header>
+
+				<?php if ( has_post_thumbnail() ) : ?>
+					<figure class="article-cover">
+						<?php the_post_thumbnail( 'large', array( 'fetchpriority' => 'high', 'loading' => 'eager' ) ); ?>
+					</figure>
+				<?php endif; ?>
+
+				<article <?php post_class( 'prose' ); ?>>
+					<?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput -- core the_content output. ?>
+					<?php wp_link_pages(); ?>
+				</article>
+			</div>
 		</div>
 
 		<?php

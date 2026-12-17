@@ -17,7 +17,8 @@ $posts    = $q->posts;
 $featured = array_slice( $posts, 0, 3 );
 $latest   = array_slice( $posts, 3, 6 );
 
-$cat_ids = array( 88, 22, 46, 33, 149, 61, 48, 36, 272 );
+// All ten topic categories (the generic «بلاگ» is left out): two clean rows of five.
+$cat_ids = array( 88, 22, 46, 33, 149, 61, 48, 36, 272, 1 );
 
 $paths = array(
 	array( 'مبتدی', 'شروع از صفر: الفبای بورس', array( 'بازار سرمایه چیست؟', 'تفاوت بورس و فرابورس', 'اولین خرید سهم' ), 88 ),
