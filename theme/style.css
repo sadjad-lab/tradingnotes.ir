@@ -631,3 +631,12 @@ h1, h2, .hub-hero__title, .hero__title, .spotlight__title, .card__title { text-w
 	.ft__legal { font-size: 12px; line-height: 1.9; }
 	.ft__badges img { width: 40px; height: 40px; }
 }
+
+/* Article title: a justified block that lines up with the cover below; tighter leading, calmer weight */
+.article-head__title { font-size: 34px; line-height: 1.6; font-weight: 700; text-align: justify; text-align-last: start; text-justify: inter-word; text-wrap: pretty; hyphens: none; }
+.article-head .crumbs { flex-wrap: nowrap; min-width: 0; }
+.article-head .crumbs > * { flex: none; }
+.article-head .crumbs__cur { flex: 0 1 auto; min-width: 0; max-width: 320px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 640px) {
+	.article-head__title { font-size: 25px; line-height: 1.7; text-align: start; text-wrap: balance; }
+}
