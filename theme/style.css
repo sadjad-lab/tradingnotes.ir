@@ -640,3 +640,5 @@ h1, h2, .hub-hero__title, .hero__title, .spotlight__title, .card__title { text-w
 @media (max-width: 640px) {
 	.article-head__title { font-size: 25px; line-height: 1.7; text-align: start; text-wrap: balance; }
 }
+
+.article-head__title.is-balanced { text-align: start; text-wrap: balance; }

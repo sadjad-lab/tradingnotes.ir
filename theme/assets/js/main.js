@@ -21,6 +21,32 @@
 		});
 	}
 
+	// Article title: justified by default; if the last line would be a short orphan, balance the lines instead.
+	var title = document.querySelector('.article-head__title');
+	if (title) {
+		var fitTitle = function () {
+			title.classList.remove('is-balanced');
+			var range = document.createRange();
+			range.selectNodeContents(title);
+			var rects = Array.prototype.slice.call(range.getClientRects());
+			var lines = {};
+			rects.forEach(function (x) {
+				var k = Math.round(x.top / 6);
+				lines[k] = lines[k] || { l: Infinity, r: -Infinity };
+				lines[k].l = Math.min(lines[k].l, x.left);
+				lines[k].r = Math.max(lines[k].r, x.right);
+			});
+			var keys = Object.keys(lines).sort(function (a, b) { return a - b; });
+			if (keys.length < 2) { return; }
+			var last = lines[keys[keys.length - 1]];
+			if ((last.r - last.l) / title.getBoundingClientRect().width < 0.4) { title.classList.add('is-balanced'); }
+		};
+		fitTitle();
+		if (document.fonts && document.fonts.ready) { document.fonts.ready.then(fitTitle); }
+		var resizeTimer;
+		window.addEventListener('resize', function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(fitTitle, 150); });
+	}
+
 	var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 	// Reading progress bar (single articles).
