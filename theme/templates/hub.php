@@ -15,10 +15,12 @@ while ( have_posts() ) :
 	$cfg = negaresh_hub_config( get_the_ID() );
 	$W   = negaresh_widgets_data( get_the_ID() );
 
-	$last_box = -1;
+	$first_box = PHP_INT_MAX;
+	$last_box  = -1;
 	foreach ( $W as $i => $w ) {
 		if ( in_array( $w['type'], array( 'ahoora_services_box', 'image-box', 'icon-box', 'ahura_information_box_1', 'ahura_information_box_2', 'ahura_information_box_3' ), true ) ) {
-			$last_box = $i;
+			$first_box = min( $first_box, $i );
+			$last_box  = $i;
 		}
 	}
 
@@ -35,7 +37,7 @@ while ( have_posts() ) :
 				$is_shortcode = (bool) preg_match( '/^\s*\[[a-z0-9_]+[^\]]*\]\s*$/is', wp_strip_all_tags( $w['html'] ) );
 				if ( '' === $lead && $w['len'] < 100 && ! $is_shortcode ) {
 					$lead = $w['text'];
-				} elseif ( $i > $last_box && ( $w['len'] >= 100 || $is_shortcode ) ) {
+				} elseif ( $w['len'] >= 100 || $is_shortcode ) {
 					$content[] = array( 'kind' => $is_shortcode ? 'shortcode' : 'html', 'html' => $w['html'] );
 				}
 				break;
@@ -60,15 +62,15 @@ while ( have_posts() ) :
 				if ( '' === $href ) {
 					break;
 				}
-				if ( $i < $last_box ) {
+				if ( $i > $first_box && $i < $last_box ) {
 					$cta = array( 'text' => $w['title'], 'href' => $href );
-				} elseif ( $i > $last_box ) {
+				} else {
 					$content[] = array( 'kind' => 'button', 'text' => $w['title'], 'href' => $href );
 				}
 				break;
 			case 'heading':
-				if ( $i > $last_box && '' !== $w['title'] ) {
-					$content[] = array( 'kind' => 'h2', 'text' => $w['title'] );
+				if ( '' !== $w['title'] ) {
+					$content[] = array( 'kind' => 'h2', 'text' => preg_replace( '/\s+/u', ' ', $w['title'] ) );
 				}
 				break;
 		}
@@ -78,9 +80,9 @@ while ( have_posts() ) :
 
 	$groups = array();
 	foreach ( $cfg['groups'] as $g ) {
-		$q = new WP_Query( array( 'post_type' => 'post', 'posts_per_page' => 6, 'category__in' => $g[1], 'ignore_sticky_posts' => true, 'no_found_rows' => true ) );
+		$q = new WP_Query( array( 'post_type' => 'post', 'posts_per_page' => 12, 'category__in' => $g[1], 'ignore_sticky_posts' => true, 'no_found_rows' => true ) );
 		if ( $q->posts ) {
-			$groups[] = array( $g[0], $q->posts );
+			$groups[] = array( $g[0], $q->posts, get_category_link( $g[1][0] ) );
 		}
 	}
 	?>
@@ -139,7 +141,7 @@ while ( have_posts() ) :
 
 		<?php foreach ( $groups as $g ) : ?>
 		<section class="container section">
-			<div class="section__head"><div><h2><?php echo esc_html( $g[0] ); ?></h2></div></div>
+			<div class="section__head"><div><h2><?php echo esc_html( $g[0] ); ?></h2></div><a class="btn btn--soft" href="<?php echo esc_url( $g[2] ); ?>">همه مقاله‌ها ←</a></div>
 			<div class="grid grid--cards"><?php foreach ( $g[1] as $p ) { negaresh_card( $p->ID ); } ?></div>
 		</section>
 		<?php endforeach; ?>
