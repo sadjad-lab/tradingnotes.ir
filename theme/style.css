@@ -656,3 +656,6 @@ h1, h2, .hub-hero__title, .hero__title, .spotlight__title, .card__title { text-w
 	.toc a { flex: none; max-width: 70vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 6px 14px; border-radius: var(--r-pill); font-size: 13px; line-height: 1.7; background: rgba(255, 255, 255, .7); box-shadow: inset 0 0 0 1px var(--border); }
 	.toc a.is-active { background: var(--blue-soft); box-shadow: inset 0 0 0 1px rgba(37, 99, 235, .28); }
 }
+
+/* Centered hero (contact page): the warm badge sits on the centre line with the title, not at the right edge */
+.hub-hero--center .tag--warm { align-self: center; }
