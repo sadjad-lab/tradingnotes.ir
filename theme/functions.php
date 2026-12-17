@@ -143,6 +143,9 @@ function negaresh_icon_path( $key ) {
 		'arrow'  => 'M19 12H5M11 6l-6 6 6 6',
 		'menu'   => 'M4 8h16M4 16h16',
 		'check'  => 'M5 12l5 5 9-10',
+		'calendar' => 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',
+		'clock'  => 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 8v4l3 2',
+		'refresh' => 'M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4',
 	);
 	return isset( $icons[ $key ] ) ? $icons[ $key ] : $icons['stock'];
 }
@@ -452,8 +455,44 @@ function negaresh_breadcrumbs() {
  * Single posts: give every <h2> an id and collect a table of contents.
  * Existing ids are kept. Content is otherwise untouched.
  */
+/**
+ * The «مطالب مرتبط» block written inside many articles is a bare grid of linked images.
+ * Re-present it as image cards with a title; the links (and the heading above it) are unchanged.
+ */
+function negaresh_rewrite_related( $content ) {
+	return preg_replace_callback( '/<div class="tn-related"[^>]*>(.*?)<\/div>/is', function ( $m ) {
+		if ( ! preg_match_all( '/<a\s[^>]*href="([^"]+)"[^>]*>(.*?)<\/a>/is', $m[1], $links, PREG_SET_ORDER ) ) {
+			return $m[0];
+		}
+		$out = '<div class="tn-related">';
+		foreach ( $links as $l ) {
+			$href = html_entity_decode( $l[1] );
+			$src  = '';
+			$alt  = '';
+			if ( preg_match( '/<img\s[^>]*src="([^"]+)"/i', $l[2], $s ) ) {
+				$src = $s[1];
+			}
+			if ( preg_match( '/<img\s[^>]*alt="([^"]*)"/i', $l[2], $a ) ) {
+				$alt = html_entity_decode( $a[1] );
+			}
+			$pid   = url_to_postid( $href );
+			$title = $pid ? get_the_title( $pid ) : $alt;
+			if ( $pid && has_post_thumbnail( $pid ) ) {
+				$thumb = get_the_post_thumbnail_url( $pid, 'medium_large' );
+				if ( $thumb ) {
+					$src = $thumb;
+				}
+			}
+			$title = $title ? $title : $alt;
+			$out  .= '<a class="tn-card" href="' . esc_url( $href ) . '">' . ( $src ? '<img src="' . esc_url( $src ) . '" alt="' . esc_attr( $title ) . '" loading="lazy" decoding="async">' : '' ) . '<span class="tn-card__cap">' . esc_html( $title ) . '</span></a>';
+		}
+		return $out . '</div>';
+	}, $content );
+}
+
 function negaresh_prepare_content( $content ) {
-	$toc = array();
+	$content = negaresh_rewrite_related( $content );
+	$toc     = array();
 	$i   = 0;
 	$content = preg_replace_callback( '/<h2([^>]*)>(.*?)<\/h2>/is', function ( $m ) use ( &$toc, &$i ) {
 		$i++;

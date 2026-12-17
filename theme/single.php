@@ -47,10 +47,10 @@ while ( have_posts() ) :
 					<h1 class="article-head__title"><?php the_title(); ?></h1>
 					<?php if ( has_excerpt() ) : ?><p class="article-head__lead"><?php echo esc_html( get_the_excerpt() ); ?></p><?php endif; ?>
 					<div class="article-meta">
-						<span class="article-meta__author"><span class="avatar" aria-hidden="true"><?php echo esc_html( $initial ); ?></span><b><?php echo esc_html( $author ); ?></b></span>
-						<time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( $published ); ?></time>
-						<?php if ( $modified !== $published ) : ?><span>به‌روزرسانی: <?php echo esc_html( $modified ); ?></span><?php endif; ?>
-						<span><?php echo esc_html( number_format_i18n( negaresh_reading_minutes() ) ); ?> دقیقه مطالعه</span>
+						<span class="meta-pill meta-pill--author"><span class="avatar" aria-hidden="true"><?php echo esc_html( $initial ); ?></span><b><?php echo esc_html( $author ); ?></b></span>
+						<span class="meta-pill"><?php echo negaresh_icon( 'calendar', 16, 'currentColor' ); // phpcs:ignore ?><time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( $published ); ?></time></span>
+						<?php if ( $modified !== $published ) : ?><span class="meta-pill"><?php echo negaresh_icon( 'refresh', 16, 'currentColor' ); // phpcs:ignore ?>به‌روزرسانی: <?php echo esc_html( $modified ); ?></span><?php endif; ?>
+						<span class="meta-pill"><?php echo negaresh_icon( 'clock', 16, 'currentColor' ); // phpcs:ignore ?><?php echo esc_html( number_format_i18n( negaresh_reading_minutes() ) ); ?> دقیقه مطالعه</span>
 					</div>
 				</header>
 
