@@ -10,6 +10,13 @@
 		});
 	}
 
+	// Header ad: show one of the variants at random (all are in the HTML; the first shows without JS).
+	var adItems = document.querySelectorAll('.ad-bar [data-ad]');
+	if (adItems.length > 1) {
+		var pick = Math.floor(Math.random() * adItems.length);
+		adItems.forEach(function (el, i) { el.hidden = i !== pick; });
+	}
+
 	var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 	// Reading progress bar (single articles).

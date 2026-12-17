@@ -9,7 +9,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'NEGARESH_VERSION', '0.2.0' );
+define( 'NEGARESH_VERSION', '0.3.0' );
+
+require_once get_template_directory() . '/inc/ads.php';
 
 add_action( 'after_setup_theme', function () {
 	load_theme_textdomain( 'negaresh', get_template_directory() . '/languages' );
@@ -293,8 +295,52 @@ function negaresh_breadcrumbs() {
 	}
 	if ( is_singular() ) {
 		echo '<span aria-hidden="true">/</span><span class="crumbs__cur">' . esc_html( get_the_title() ) . '</span>';
+	} elseif ( is_archive() ) {
+		echo '<span aria-hidden="true">/</span><span class="crumbs__cur">' . esc_html( wp_strip_all_tags( get_the_archive_title() ) ) . '</span>';
+	} elseif ( is_search() ) {
+		echo '<span aria-hidden="true">/</span><span class="crumbs__cur">نتایج جستجو</span>';
 	}
 	echo '</nav>';
+}
+
+/** Admin-only helper to inspect a page's Elementor widgets: add ?negaresh_debug=1 to a page URL while logged in as admin. */
+add_action( 'template_redirect', function () {
+	if ( isset( $_GET['negaresh_debug'] ) && is_singular() && current_user_can( 'manage_options' ) ) { // phpcs:ignore
+		nocache_headers();
+		header( 'Content-Type: application/json; charset=utf-8' );
+		echo wp_json_encode( negaresh_debug_widgets( get_queried_object_id() ), JSON_UNESCAPED_UNICODE );
+		exit;
+	}
+} );
+
+function negaresh_debug_widgets( $post_id ) {
+	$raw  = get_post_meta( $post_id, '_elementor_data', true );
+	$data = is_string( $raw ) ? json_decode( $raw, true ) : $raw;
+	$out  = array();
+	$skip = '/(color|size|align|css|class|_id|typography|margin|padding|border|width|height|display|style|animation|hover|position|z_index|shadow|_tablet|_mobile|_unit|columns|gap|source|icon_|image_size)/i';
+	$walk = function ( $els ) use ( &$walk, &$out, $skip ) {
+		foreach ( (array) $els as $el ) {
+			if ( isset( $el['elType'] ) && 'widget' === $el['elType'] ) {
+				$s = array();
+				foreach ( (array) ( isset( $el['settings'] ) ? $el['settings'] : array() ) as $k => $v ) {
+					if ( preg_match( $skip, $k ) ) {
+						continue;
+					}
+					if ( is_string( $v ) && '' !== trim( $v ) ) {
+						$s[ $k ] = mb_substr( wp_strip_all_tags( $v ), 0, 120 );
+					} elseif ( is_array( $v ) && isset( $v['url'] ) && '' !== $v['url'] ) {
+						$s[ $k ] = 'URL:' . $v['url'];
+					}
+				}
+				$out[] = array( 'type' => $el['widgetType'], 'settings' => $s );
+			}
+			if ( ! empty( $el['elements'] ) ) {
+				$walk( $el['elements'] );
+			}
+		}
+	};
+	$walk( $data );
+	return $out;
 }
 
 /**

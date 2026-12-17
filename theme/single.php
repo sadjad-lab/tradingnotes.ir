@@ -1,7 +1,8 @@
 <?php
 /**
  * Single article.
- * Head, cover image and body share one column so every edge lines up; the table of contents sits beside it.
+ * Head, cover image, body and comments share one column so every edge lines up.
+ * The sidebar holds the table of contents and the advertising / referral boxes.
  */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -17,17 +18,24 @@ while ( have_posts() ) :
 	$modified          = negaresh_post_date( null, true );
 	$has_related_block = false !== mb_strpos( $content, 'مطالب مرتبط' );
 	$has_toc           = count( $toc ) > 1;
+	$has_ads           = negaresh_ads_allowed() && ! empty( negaresh_ads()['sidebar'] );
+	$has_aside         = $has_toc || $has_ads;
 	$author            = get_the_author();
 	$initial           = $author ? mb_substr( $author, 0, 1 ) : 'ن';
 	?>
 	<main id="content" class="article-page">
-		<div class="article-layout container<?php echo $has_toc ? ' has-toc' : ''; ?>">
-			<?php if ( $has_toc ) : ?>
-				<aside class="toc gl" aria-label="فهرست مطالب">
-					<b>فهرست مطالب</b>
-					<?php foreach ( $toc as $i => $t ) : ?>
-						<a href="#<?php echo esc_attr( $t['id'] ); ?>"<?php echo 0 === $i ? ' class="is-active"' : ''; ?>><?php echo esc_html( $t['label'] ); ?></a>
-					<?php endforeach; ?>
+		<div class="article-layout container<?php echo $has_aside ? ' has-toc' : ''; ?>">
+			<?php if ( $has_aside ) : ?>
+				<aside class="article-aside" aria-label="کنار مقاله">
+					<?php if ( $has_toc ) : ?>
+						<nav class="toc gl" aria-label="فهرست مطالب">
+							<b>فهرست مطالب</b>
+							<?php foreach ( $toc as $i => $t ) : ?>
+								<a href="#<?php echo esc_attr( $t['id'] ); ?>"<?php echo 0 === $i ? ' class="is-active"' : ''; ?>><?php echo esc_html( $t['label'] ); ?></a>
+							<?php endforeach; ?>
+						</nav>
+					<?php endif; ?>
+					<?php negaresh_sidebar_ads( 'ads--aside' ); ?>
 				</aside>
 			<?php endif; ?>
 
@@ -55,6 +63,12 @@ while ( have_posts() ) :
 					<?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput -- core the_content output. ?>
 					<?php wp_link_pages(); ?>
 				</article>
+
+				<?php negaresh_sidebar_ads( 'ads--inline' ); ?>
+
+				<?php if ( comments_open() || get_comments_number() ) : ?>
+					<section class="comments-area"><?php comments_template(); ?></section>
+				<?php endif; ?>
 			</div>
 		</div>
 
@@ -84,10 +98,6 @@ while ( have_posts() ) :
 				</nav>
 			<?php endif; ?>
 		</section>
-
-		<?php if ( comments_open() || get_comments_number() ) : ?>
-			<section class="container container--narrow section comments-area"><?php comments_template(); ?></section>
-		<?php endif; ?>
 	</main>
 <?php endwhile;
 

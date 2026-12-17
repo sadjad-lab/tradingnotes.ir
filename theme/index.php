@@ -1,32 +1,45 @@
 <?php
 /**
- * Fallback for archives, search and the blog index (not part of the first redesign phase,
- * but kept consistent with the design system).
+ * Archives (categories, tags), search results and the blog index.
+ * The category's SEO description is printed at the END of the page, after the articles.
  */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 get_header();
+
+$is_term = is_category() || is_tag() || is_tax();
+$desc    = ( $is_term && ! is_paged() ) ? term_description() : '';
+global $wp_query;
 ?>
 <main id="content" class="archive">
-	<div class="container section">
+	<div class="container section archive__wrap">
 		<header class="archive__head">
+			<?php negaresh_breadcrumbs(); ?>
 			<?php if ( is_search() ) : ?>
 				<h1>نتایج جستجو برای «<span class="hl"><?php echo esc_html( get_search_query() ); ?></span>»</h1>
 			<?php elseif ( is_archive() ) : ?>
+				<span class="tag tag--soft"><?php echo is_category() ? 'دسته‌بندی' : 'آرشیو'; ?></span>
 				<h1><?php the_archive_title(); ?></h1>
-				<?php the_archive_description( '<div class="archive__desc">', '</div>' ); ?>
 			<?php else : ?>
 				<h1>مقاله‌ها</h1>
 			<?php endif; ?>
+			<?php if ( have_posts() && ! empty( $wp_query->found_posts ) ) : ?>
+				<p class="archive__count"><?php echo esc_html( number_format_i18n( (int) $wp_query->found_posts ) ); ?> مقاله</p>
+			<?php endif; ?>
 		</header>
+
 		<?php if ( have_posts() ) : ?>
 			<div class="grid grid--cards">
 				<?php while ( have_posts() ) : the_post(); negaresh_card(); endwhile; ?>
 			</div>
-			<?php the_posts_pagination( array( 'mid_size' => 1, 'prev_text' => '→', 'next_text' => '←' ) ); ?>
+			<?php the_posts_pagination( array( 'mid_size' => 1, 'prev_text' => '→', 'next_text' => '←', 'screen_reader_text' => 'صفحه‌بندی' ) ); ?>
 		<?php else : ?>
-			<p>چیزی پیدا نشد.</p>
+			<div class="archive__empty cd"><b>چیزی پیدا نشد.</b><span>عبارت را کوتاه‌تر کن یا از مرکز آموزش بگرد.</span></div>
+		<?php endif; ?>
+
+		<?php if ( $desc ) : ?>
+			<section class="archive__seo cd prose" aria-label="درباره‌ی این موضوع"><?php echo wp_kses_post( $desc ); ?></section>
 		<?php endif; ?>
 	</div>
 </main>
