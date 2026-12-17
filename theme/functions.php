@@ -1,15 +1,25 @@
 <?php
 /**
  * Negaresh Moamelegar theme setup.
+ *
+ * Visual layer only: content, URLs, categories, SEO metadata and structured data
+ * all stay in WordPress / Rank Math. This theme never alters permalinks or <head> SEO output.
  */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+define( 'NEGARESH_VERSION', '0.2.0' );
+
 add_action( 'after_setup_theme', function () {
+	load_theme_textdomain( 'negaresh', get_template_directory() . '/languages' );
 	add_theme_support( 'title-tag' );
 	add_theme_support( 'post-thumbnails' );
+	add_theme_support( 'automatic-feed-links' );
+	add_theme_support( 'responsive-embeds' );
+	add_theme_support( 'woocommerce' );
 	add_theme_support( 'html5', array( 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script' ) );
+	add_image_size( 'negaresh-card', 720, 450, true );
 	register_nav_menus( array(
 		'primary' => 'منوی اصلی',
 		'footer'  => 'منوی فوتر',
@@ -17,5 +27,151 @@ add_action( 'after_setup_theme', function () {
 } );
 
 add_action( 'wp_enqueue_scripts', function () {
-	wp_enqueue_style( 'negaresh-style', get_stylesheet_uri(), array(), wp_get_theme()->get( 'Version' ) );
+	$dir = get_template_directory();
+	wp_enqueue_style( 'negaresh-style', get_stylesheet_uri(), array(), (string) filemtime( $dir . '/style.css' ) );
+	wp_enqueue_script( 'negaresh-main', get_template_directory_uri() . '/assets/js/main.js', array(), (string) filemtime( $dir . '/assets/js/main.js' ), true );
+	wp_script_add_data( 'negaresh-main', 'strategy', 'defer' );
+	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
+		wp_enqueue_script( 'comment-reply' );
+	}
 } );
+
+add_action( 'wp_head', function () {
+	echo '<link rel="preload" href="' . esc_url( get_template_directory_uri() . '/assets/fonts/Vazirmatn-Variable.woff2' ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
+}, 1 );
+
+/** Icon paths (24x24 stroke icons). */
+function negaresh_icon_path( $key ) {
+	$icons = array(
+		'stock'  => 'M4 20V10M10 20V4M16 20v-7M22 20H2',
+		'crypto' => 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9.5 8h4a2 2 0 0 1 0 4h-4m0 0h4.5a2 2 0 0 1 0 4H9.5M9.5 8v8',
+		'forex'  => 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',
+		'tech'   => 'M3 17l5-5 4 3 8-9M15 6h5v5',
+		'funds'  => 'M12 3v9h9M12 3a9 9 0 1 0 9 9',
+		'econ'   => 'M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18',
+		'psy'    => 'M12 3a5 5 0 0 0-5 5c0 1.5.6 2.5 1.5 3.5S10 13 10 15v1h4v-1c0-2 .5-2.5 1.5-3.5S17 9.5 17 8a5 5 0 0 0-5-5zM10 19h4M10.5 21h3',
+		'wallet' => 'M3 7h18v12H3zM3 7l3-3h12l3 3M16 13h2',
+		'eye'    => 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
+		'calc'   => 'M6 3h12v18H6zM9 7h6M9 12h2M13 12h2M9 16h2M13 16h2',
+		'search' => 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-3.5-3.5',
+		'arrow'  => 'M19 12H5M11 6l-6 6 6 6',
+		'menu'   => 'M4 8h16M4 16h16',
+		'check'  => 'M5 12l5 5 9-10',
+	);
+	return isset( $icons[ $key ] ) ? $icons[ $key ] : $icons['stock'];
+}
+
+function negaresh_icon( $key, $size = 24, $stroke = '#2563EB' ) {
+	return '<svg aria-hidden="true" width="' . (int) $size . '" height="' . (int) $size . '" viewBox="0 0 24 24" fill="none" stroke="' . esc_attr( $stroke ) . '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="' . esc_attr( negaresh_icon_path( $key ) ) . '"></path></svg>';
+}
+
+/** Category id => icon key. Unknown categories get the generic chart icon. */
+function negaresh_cat_icon( $term_id ) {
+	$map = array( 88 => 'stock', 22 => 'crypto', 46 => 'forex', 33 => 'tech', 149 => 'funds', 61 => 'econ', 48 => 'psy', 36 => 'wallet', 272 => 'eye', 1 => 'tech' );
+	return isset( $map[ (int) $term_id ] ) ? $map[ (int) $term_id ] : 'stock';
+}
+
+/** Primary category of a post (Rank Math primary if set), skipping the generic «بلاگ» (17) and uncategorized. */
+function negaresh_primary_category( $post_id = 0 ) {
+	$post_id = $post_id ? $post_id : get_the_ID();
+	$primary = (int) get_post_meta( $post_id, 'rank_math_primary_category', true );
+	if ( $primary ) {
+		$term = get_term( $primary, 'category' );
+		if ( $term && ! is_wp_error( $term ) ) {
+			return $term;
+		}
+	}
+	$terms = get_the_category( $post_id );
+	foreach ( (array) $terms as $term ) {
+		if ( ! in_array( (int) $term->term_id, array( 17, (int) get_option( 'default_category' ) ), true ) ) {
+			return $term;
+		}
+	}
+	return ! empty( $terms ) ? $terms[0] : null;
+}
+
+/** Reading time in minutes (Persian ~180 wpm). */
+function negaresh_reading_minutes( $post_id = 0 ) {
+	$post_id = $post_id ? $post_id : get_the_ID();
+	$text    = wp_strip_all_tags( strip_shortcodes( get_post_field( 'post_content', $post_id ) ) );
+	$words   = preg_split( '/\s+/u', trim( $text ), -1, PREG_SPLIT_NO_EMPTY );
+	return max( 1, (int) ceil( count( (array) $words ) / 180 ) );
+}
+
+/** One article card (used on home, archives, search, related). */
+function negaresh_card( $post_id = 0 ) {
+	$post_id = $post_id ? $post_id : get_the_ID();
+	$cat     = negaresh_primary_category( $post_id );
+	?>
+	<a href="<?php echo esc_url( get_permalink( $post_id ) ); ?>" class="cd hv card">
+		<span class="card__media">
+			<?php if ( has_post_thumbnail( $post_id ) ) : ?>
+				<?php echo get_the_post_thumbnail( $post_id, 'negaresh-card', array( 'loading' => 'lazy', 'decoding' => 'async' ) ); ?>
+			<?php else : ?>
+				<span class="card__ph"><?php echo negaresh_icon( $cat ? negaresh_cat_icon( $cat->term_id ) : 'stock', 34 ); // phpcs:ignore ?></span>
+			<?php endif; ?>
+		</span>
+		<span class="card__body">
+			<?php if ( $cat ) : ?><span class="card__tag"><?php echo esc_html( $cat->name ); ?></span><?php endif; ?>
+			<span class="card__title"><?php echo esc_html( get_the_title( $post_id ) ); ?></span>
+		</span>
+	</a>
+	<?php
+}
+
+/** Breadcrumb: Home / Category / Title (schema comes from Rank Math). */
+function negaresh_breadcrumbs() {
+	$cat = is_singular( 'post' ) ? negaresh_primary_category() : null;
+	echo '<nav class="crumbs" aria-label="مسیر صفحه"><a href="' . esc_url( home_url( '/' ) ) . '">خانه</a>';
+	if ( $cat ) {
+		echo '<span aria-hidden="true">/</span><a href="' . esc_url( get_category_link( $cat ) ) . '">' . esc_html( $cat->name ) . '</a>';
+	}
+	if ( is_singular() ) {
+		echo '<span aria-hidden="true">/</span><span class="crumbs__cur">' . esc_html( get_the_title() ) . '</span>';
+	}
+	echo '</nav>';
+}
+
+/**
+ * Single posts: give every <h2> an id and collect a table of contents.
+ * Existing ids are kept. Content is otherwise untouched.
+ */
+function negaresh_prepare_content( $content ) {
+	$toc = array();
+	$i   = 0;
+	$content = preg_replace_callback( '/<h2([^>]*)>(.*?)<\/h2>/is', function ( $m ) use ( &$toc, &$i ) {
+		$i++;
+		$attrs = $m[1];
+		if ( preg_match( '/\sid=["\']([^"\']+)["\']/i', $attrs, $idm ) ) {
+			$id = $idm[1];
+		} else {
+			$id     = 'section-' . $i;
+			$attrs .= ' id="' . $id . '"';
+		}
+		$label = trim( wp_strip_all_tags( $m[2] ) );
+		if ( '' !== $label ) {
+			$toc[] = array( 'id' => $id, 'label' => $label );
+		}
+		return '<h2' . $attrs . '>' . $m[2] . '</h2>';
+	}, $content );
+	return array( $content, $toc );
+}
+
+/** Menu helper with a fallback that points at the site's existing URLs. */
+function negaresh_primary_menu() {
+	if ( has_nav_menu( 'primary' ) ) {
+		wp_nav_menu( array( 'theme_location' => 'primary', 'container' => false, 'menu_class' => 'nav__list', 'depth' => 1, 'fallback_cb' => false ) );
+		return;
+	}
+	$items = array(
+		array( 'تحلیل تکنیکال بازارها', home_url( '/تحلیل/' ) ),
+		array( 'مطالب آموزشی', home_url( '/آموزش-مالی/' ) ),
+		array( 'آموزش صندوق‌ها', home_url( '/shop/' ) ),
+		array( 'چتکه', 'https://www.chotqe.ir/' ),
+	);
+	echo '<ul class="nav__list">';
+	foreach ( $items as $it ) {
+		echo '<li><a href="' . esc_url( $it[1] ) . '">' . esc_html( $it[0] ) . '</a></li>';
+	}
+	echo '</ul>';
+}
