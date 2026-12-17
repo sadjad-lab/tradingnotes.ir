@@ -19,7 +19,7 @@ global $wp_query;
 			<?php if ( is_search() ) : ?>
 				<h1>نتایج جستجو برای «<span class="hl"><?php echo esc_html( get_search_query() ); ?></span>»</h1>
 			<?php elseif ( is_archive() ) : ?>
-				<span class="tag tag--soft"><?php echo is_category() ? 'دسته‌بندی' : 'آرشیو'; ?></span>
+				<span class="tag tag--warm"><?php echo is_category() ? 'دسته‌بندی' : 'آرشیو'; ?></span>
 				<h1><?php the_archive_title(); ?></h1>
 			<?php else : ?>
 				<h1>مقاله‌ها</h1>
@@ -36,6 +36,20 @@ global $wp_query;
 			<?php the_posts_pagination( array( 'mid_size' => 1, 'prev_text' => '→', 'next_text' => '←', 'screen_reader_text' => 'صفحه‌بندی' ) ); ?>
 		<?php else : ?>
 			<div class="archive__empty cd"><b>چیزی پیدا نشد.</b><span>عبارت را کوتاه‌تر کن یا از مرکز آموزش بگرد.</span></div>
+		<?php endif; ?>
+
+		<?php if ( is_category() ) : ?>
+			<section class="archive__topics" aria-label="موضوع‌های دیگر">
+				<h2 class="section__title">موضوع‌های دیگر</h2>
+				<div class="hub__chips">
+					<?php foreach ( array( 88, 22, 46, 33, 149, 61, 48, 36 ) as $tid ) :
+						if ( get_queried_object_id() === $tid ) { continue; }
+						$t = get_term( $tid, 'category' );
+						if ( $t && ! is_wp_error( $t ) ) : ?>
+						<a class="chip chip--lg" href="<?php echo esc_url( get_term_link( $t ) ); ?>"><?php echo esc_html( $t->name ); ?></a>
+					<?php endif; endforeach; ?>
+				</div>
+			</section>
 		<?php endif; ?>
 
 		<?php if ( $desc ) : ?>

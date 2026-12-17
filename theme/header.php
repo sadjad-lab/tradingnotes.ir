@@ -24,4 +24,3 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<button type="button" class="menu-btn" id="menu-btn" aria-label="منو" aria-expanded="false" aria-controls="site-nav"><?php echo negaresh_icon( 'menu', 22, '#1D4FD8' ); // phpcs:ignore ?></button>
 		</div>
 	</header>
-	<?php negaresh_header_ad(); ?>

@@ -31,6 +31,13 @@ $tools = array( 'ماشین‌حساب سود مرکب', 'ماشین‌حساب 
 	<div class="glow" aria-hidden="true"></div>
 
 	<section class="hero container" id="hub">
+		<div class="hero__deco hero__deco--chart" aria-hidden="true"><?php echo negaresh_art( 'candles' ); // phpcs:ignore ?></div>
+		<div class="hero__deco hero__deco--path gl" aria-hidden="true">
+			<b>مسیر یادگیری</b>
+			<span><i>۱</i>الفبای بورس</span>
+			<span><i>۲</i>تحلیل تکنیکال</span>
+			<span><i>۳</i>روانشناسی معامله</span>
+		</div>
 		<h1 class="hero__title"><span class="eyebrow">آموزش سرمایه‌گذاری با نگرش معامله‌گر</span> بازارهای مالی را <em>عمیق‌تر</em> بشناس</h1>
 		<p class="hero__sub">هوشمندانه‌تر تصمیم بگیر و آگاهانه سرمایه‌گذاری کن؛ از الفبای بورس تا روانشناسی معامله، ساده و بی‌اغراق.</p>
 		<form class="search gl" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">

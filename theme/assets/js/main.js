@@ -10,11 +10,15 @@
 		});
 	}
 
-	// Header ad: show one of the variants at random (all are in the HTML; the first shows without JS).
-	var adItems = document.querySelectorAll('.ad-bar [data-ad]');
-	if (adItems.length > 1) {
-		var pick = Math.floor(Math.random() * adItems.length);
-		adItems.forEach(function (el, i) { el.hidden = i !== pick; });
+	// Back-to-top button.
+	var top = document.getElementById('to-top');
+	if (top) {
+		var toggleTop = function () { top.hidden = window.scrollY < 700; };
+		window.addEventListener('scroll', toggleTop, { passive: true });
+		toggleTop();
+		top.addEventListener('click', function () {
+			window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+		});
 	}
 
 	var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;

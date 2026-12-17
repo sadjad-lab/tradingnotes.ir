@@ -19,7 +19,8 @@ while ( have_posts() ) :
 	$has_related_block = false !== mb_strpos( $content, 'مطالب مرتبط' );
 	$has_toc           = count( $toc ) > 1;
 	$has_ads           = negaresh_ads_allowed() && ! empty( negaresh_ads()['sidebar'] );
-	$has_aside         = $has_toc || $has_ads;
+	$has_aside         = true; // three columns: [contents + ads] [article] [latest + channel]
+	$post_id           = get_the_ID();
 	$author            = get_the_author();
 	$initial           = $author ? mb_substr( $author, 0, 1 ) : 'ن';
 	?>
@@ -66,10 +67,14 @@ while ( have_posts() ) :
 
 				<?php negaresh_sidebar_ads( 'ads--inline' ); ?>
 
+				<?php negaresh_cta_card( 'cta-card--article' ); ?>
+
 				<?php if ( comments_open() || get_comments_number() ) : ?>
 					<section class="comments-area"><?php comments_template(); ?></section>
 				<?php endif; ?>
 			</div>
+
+			<?php negaresh_aside_end( $post_id ); ?>
 		</div>
 
 		<?php

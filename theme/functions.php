@@ -66,6 +66,66 @@ add_filter( 'get_the_archive_title', function ( $title ) {
 	return $title;
 } );
 
+
+define( 'NEGARESH_TELEGRAM', 'https://t.me/aTraderNotesChannel' );
+
+add_action( 'wp_head', function () {
+	echo '<meta name="theme-color" content="#F7F9FC">' . "\n";
+}, 2 );
+
+/** Decorative illustrations (blue + the warm accent). Pure SVG, no external files. */
+function negaresh_art( $kind = 'orbit' ) {
+	$b  = '#2563EB';
+	$o  = '#F97316';
+	$sv = '<svg viewBox="0 0 360 280" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">';
+	$bg = '<rect x="10" y="10" width="340" height="260" rx="36" fill="#fff" fill-opacity=".72" stroke="#E5EAF1"/>';
+	if ( 'candles' === $kind ) {
+		$out = $sv . $bg . '<g stroke="#E5EAF1"><path d="M40 70h280M40 120h280M40 170h280M40 220h280"/></g>';
+		$c   = array( array( 62, 150, 215, 165, 34, $b ), array( 98, 130, 200, 140, 40, $o ), array( 134, 140, 190, 150, 30, $b ), array( 170, 100, 175, 110, 45, $b ), array( 206, 110, 160, 120, 28, $o ), array( 242, 70, 150, 85, 42, $b ), array( 278, 50, 120, 62, 38, $o ) );
+		foreach ( $c as $k ) {
+			$out .= '<path d="M' . ( $k[0] + 8 ) . ' ' . $k[1] . 'V' . $k[2] . '" stroke="' . $k[5] . '" stroke-width="3" stroke-linecap="round"/><rect x="' . $k[0] . '" y="' . $k[3] . '" width="16" height="' . $k[4] . '" rx="4" fill="' . $k[5] . '"/>';
+		}
+		return $out . '<path d="M54 205 108 172 150 184 186 138 222 150 258 102 304 70" fill="none" stroke="' . $b . '" stroke-opacity=".35" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9"/><circle cx="304" cy="70" r="9" fill="' . $o . '"/></svg>';
+	}
+	if ( 'coins' === $kind ) {
+		return $sv . $bg . '<circle cx="150" cy="172" r="70" fill="' . $b . '"/><circle cx="150" cy="172" r="52" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3"/><path d="M130 172h40M150 150v44" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="238" cy="120" r="54" fill="' . $o . '"/><circle cx="238" cy="120" r="38" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3"/><circle cx="112" cy="86" r="34" fill="#93C5FD"/><circle cx="112" cy="86" r="22" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="3"/><circle cx="296" cy="216" r="9" fill="' . $b . '"/><circle cx="62" cy="214" r="6" fill="' . $o . '"/></svg>';
+	}
+	if ( 'globe' === $kind ) {
+		return $sv . $bg . '<circle cx="180" cy="140" r="92" fill="#EAF2FF" stroke="' . $b . '" stroke-width="3"/><ellipse cx="180" cy="140" rx="46" ry="92" fill="none" stroke="' . $b . '" stroke-opacity=".5" stroke-width="3"/><path d="M88 140h184M104 90h152M104 190h152" stroke="' . $b . '" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/><ellipse cx="180" cy="140" rx="128" ry="36" transform="rotate(-22 180 140)" fill="none" stroke="' . $o . '" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/><circle cx="278" cy="100" r="11" fill="' . $o . '"/></svg>';
+	}
+	return $sv . $bg . '<circle cx="180" cy="140" r="38" fill="' . $b . '"/><circle cx="180" cy="140" r="72" fill="none" stroke="' . $b . '" stroke-opacity=".35" stroke-width="3"/><circle cx="180" cy="140" r="104" fill="none" stroke="' . $b . '" stroke-opacity=".18" stroke-width="3"/><circle cx="252" cy="140" r="11" fill="' . $o . '"/><circle cx="130" cy="214" r="9" fill="#93C5FD"/><circle cx="104" cy="88" r="7" fill="' . $o . '"/></svg>';
+}
+
+/** Telegram call-to-action card (article end, topic pages, footer). */
+function negaresh_cta_card( $class = '' ) {
+	?>
+	<div class="cta-card <?php echo esc_attr( $class ); ?>">
+		<div class="cta-card__text">
+			<b>از مطالب تازه جا نمان</b>
+			<span>تحلیل‌ها و آموزش‌های جدید را هر روز در کانال تلگرام نگرش معامله‌گر بخوان.</span>
+		</div>
+		<a class="btn btn--warm" href="<?php echo esc_url( NEGARESH_TELEGRAM ); ?>" target="_blank" rel="noopener">عضویت در کانال</a>
+	</div>
+	<?php
+}
+
+/** Left sidebar of an article: latest articles + channel card. */
+function negaresh_aside_end( $current_id = 0 ) {
+	$q = new WP_Query( array( 'post_type' => 'post', 'posts_per_page' => 4, 'post__not_in' => array( (int) $current_id ), 'ignore_sticky_posts' => true, 'no_found_rows' => true ) );
+	if ( ! $q->have_posts() ) {
+		return;
+	}
+	echo '<aside class="article-aside article-aside--end" aria-label="مطالب تازه"><div class="cd mini"><b class="mini__title">تازه‌ترین مقاله‌ها</b>';
+	while ( $q->have_posts() ) {
+		$q->the_post();
+		echo '<a class="mini__item" href="' . esc_url( get_permalink() ) . '"><span class="mini__thumb">' . ( has_post_thumbnail() ? get_the_post_thumbnail( null, 'thumbnail', array( 'loading' => 'lazy' ) ) : '' ) . '</span><span class="mini__text">' . esc_html( get_the_title() ) . '</span></a>';
+	}
+	wp_reset_postdata();
+	echo '</div>';
+	negaresh_cta_card( 'cta-card--side' );
+	echo '</aside>';
+}
+
 /** Icon paths (24x24 stroke icons). */
 function negaresh_icon_path( $key ) {
 	$icons = array(
@@ -108,6 +168,12 @@ add_filter( 'template_include', function ( $template ) {
 			return $file;
 		}
 	}
+	if ( is_page( 418 ) ) { // تماس با ما
+		$file = get_theme_file_path( 'templates/contact.php' );
+		if ( file_exists( $file ) ) {
+			return $file;
+		}
+	}
 	// The three Elementor "hub" pages in the menu get the redesigned hub template.
 	if ( is_page() && negaresh_hub_config( get_queried_object_id() ) ) {
 		$file = get_theme_file_path( 'templates/hub.php' );
@@ -121,34 +187,34 @@ add_filter( 'template_include', function ( $template ) {
 /** Hub pages: id => settings. Their text, cards and links are read from the Elementor page's saved data. */
 function negaresh_hub_config( $page_id ) {
 	$cfg = array(
-		2    => array(
+		2    => array( 'art' => 'orbit',
 			'eyebrow'     => 'مرکز آموزش',
 			'h1'          => '',
 			'cards_title' => 'به دنبال یادگیری چه چیزی هستی؟',
 			'groups'      => array( array( 'جدیدترین تحلیل‌ها', array( 272 ) ) ),
 		),
-		424  => array(
+		424  => array( 'art' => 'candles',
 			'eyebrow'     => 'صندوق‌های سرمایه‌گذاری',
 			'h1'          => 'استراتژی صندوق های سرمایه گذاری',
 			'cards_title' => 'انواع صندوق‌های سرمایه‌گذاری',
 			'chips_title' => 'آموزش ارزهای دیجیتال',
 			'groups'      => array(),
 		),
-		1792 => array(
+		1792 => array( 'art' => 'candles',
 			'eyebrow'     => 'تحلیل فنی',
 			'h1'          => '',
 			'cards_title' => '',
 			'groups'      => array( array( 'بورس سهام تهران', array( 88, 272 ) ), array( 'رمزارزها', array( 22 ) ) ),
 		),
 		// Topic pages: their text (and info boxes) come from Elementor, the article grid from the matching category.
-		2637 => array( 'eyebrow' => 'صندوق‌های سرمایه‌گذاری', 'h1' => '', 'cards_title' => '', 'groups' => array( array( 'جدیدترین مقاله‌های صندوق‌ها', array( 149 ) ) ) ),
-		421  => array( 'eyebrow' => 'آموزش صندوق‌ها', 'h1' => '', 'cards_title' => '', 'groups' => array( array( 'جدیدترین مقاله‌های صندوق‌ها', array( 149 ) ) ) ),
-		1471 => array( 'eyebrow' => 'اقتصاد', 'h1' => '', 'cards_title' => '', 'groups' => array( array( 'جدیدترین مقاله‌های اقتصاد', array( 61 ) ) ) ),
-		1457 => array( 'eyebrow' => 'فارکس', 'h1' => '', 'cards_title' => '', 'groups' => array( array( 'جدیدترین مقاله‌های فارکس', array( 46 ) ) ) ),
-		1337 => array( 'eyebrow' => 'روانشناسی معامله', 'h1' => '', 'cards_title' => '', 'groups' => array( array( 'جدیدترین مقاله‌های روانشناسی', array( 48, 1 ) ) ) ),
-		11   => array( 'eyebrow' => 'ارز دیجیتال', 'h1' => '', 'cards_title' => '', 'groups' => array( array( 'جدیدترین مقاله‌های ارز دیجیتال', array( 22 ) ) ) ),
-		420  => array( 'eyebrow' => 'تحلیل تکنیکال', 'h1' => '', 'cards_title' => '', 'groups' => array( array( 'جدیدترین مقاله‌های تحلیل تکنیکال', array( 33 ) ) ) ),
-		425  => array( 'eyebrow' => 'بورس تهران', 'h1' => '', 'cards_title' => '', 'groups' => array( array( 'جدیدترین مقاله‌های بورس', array( 88 ) ) ) ),
+		2637 => array( 'art' => 'candles', 'eyebrow' => 'صندوق‌های سرمایه‌گذاری', 'h1' => '', 'cards_title' => '', 'groups' => array( array( 'جدیدترین مقاله‌های صندوق‌ها', array( 149 ) ) ) ),
+		421  => array( 'art' => 'candles', 'eyebrow' => 'آموزش صندوق‌ها', 'h1' => '', 'cards_title' => '', 'groups' => array( array( 'جدیدترین مقاله‌های صندوق‌ها', array( 149 ) ) ) ),
+		1471 => array( 'art' => 'orbit', 'eyebrow' => 'اقتصاد', 'h1' => '', 'cards_title' => '', 'groups' => array( array( 'جدیدترین مقاله‌های اقتصاد', array( 61 ) ) ) ),
+		1457 => array( 'art' => 'globe', 'eyebrow' => 'فارکس', 'h1' => '', 'cards_title' => '', 'groups' => array( array( 'جدیدترین مقاله‌های فارکس', array( 46 ) ) ) ),
+		1337 => array( 'art' => 'orbit', 'eyebrow' => 'روانشناسی معامله', 'h1' => '', 'cards_title' => '', 'groups' => array( array( 'جدیدترین مقاله‌های روانشناسی', array( 48, 1 ) ) ) ),
+		11   => array( 'art' => 'coins', 'eyebrow' => 'ارز دیجیتال', 'h1' => '', 'cards_title' => '', 'groups' => array( array( 'جدیدترین مقاله‌های ارز دیجیتال', array( 22 ) ) ) ),
+		420  => array( 'art' => 'candles', 'eyebrow' => 'تحلیل تکنیکال', 'h1' => '', 'cards_title' => '', 'groups' => array( array( 'جدیدترین مقاله‌های تحلیل تکنیکال', array( 33 ) ) ) ),
+		425  => array( 'art' => 'candles', 'eyebrow' => 'بورس تهران', 'h1' => '', 'cards_title' => '', 'groups' => array( array( 'جدیدترین مقاله‌های بورس', array( 88 ) ) ) ),
 	);
 	return isset( $cfg[ (int) $page_id ] ) ? $cfg[ (int) $page_id ] : null;
 }
@@ -352,7 +418,7 @@ function negaresh_card( $post_id = 0 ) {
 	<a href="<?php echo esc_url( get_permalink( $post_id ) ); ?>" class="cd hv card">
 		<span class="card__media">
 			<?php if ( has_post_thumbnail( $post_id ) ) : ?>
-				<?php echo get_the_post_thumbnail( $post_id, 'negaresh-card', array( 'loading' => 'lazy', 'decoding' => 'async' ) ); ?>
+				<?php echo get_the_post_thumbnail( $post_id, 'negaresh-card', array( 'loading' => 'lazy', 'decoding' => 'async', 'sizes' => '(max-width: 640px) 92vw, (max-width: 1000px) 46vw, 380px' ) ); ?>
 			<?php else : ?>
 				<span class="card__ph"><?php echo negaresh_icon( $cat ? negaresh_cat_icon( $cat->term_id ) : 'stock', 34 ); // phpcs:ignore ?></span>
 			<?php endif; ?>

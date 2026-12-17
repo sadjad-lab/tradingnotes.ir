@@ -2,8 +2,8 @@
 /**
  * Advertising and referral placements.
  *
- * The ads and links below are the ones the old theme already showed (sidebar widgets and the
- * 1200x70 banner used on the Bourse page). To add, remove or reorder an ad, edit this list.
+ * The ads and links below are the ones the old theme already showed in its article sidebar.
+ * (The wide banner under the header was removed on purpose.) To add, remove or reorder an ad, edit this list.
  * Every ad link is marked rel="sponsored nofollow noopener" so it never passes SEO value.
  */
 if ( ! defined( 'ABSPATH' ) ) {
@@ -13,23 +13,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 function negaresh_ads() {
 	$u = content_url( '/uploads' );
 	return array(
-		// Wide banner shown under the site header on every content page.
-		'header'  => array(
-			array(
-				'href' => 'https://axon.charisma.ir/l?cRef=104hlt',
-				'img'  => $u . '/2025/05/1200-70-1747054409.gif',
-				'alt'  => 'تبلیغات: اپلیکیشن کاریزما',
-				'w'    => 1200,
-				'h'    => 70,
-			),
-			array(
-				'href' => 'https://l.charisma.ir/2u0r',
-				'img'  => $u . '/2025/05/1200-70-1747054409.gif',
-				'alt'  => 'تبلیغات: کاریزما',
-				'w'    => 1200,
-				'h'    => 70,
-			),
-		),
 		// Boxes in the article sidebar (referral links).
 		'sidebar' => array(
 			array(
@@ -73,22 +56,6 @@ function negaresh_ads_allowed() {
 		return false;
 	}
 	return true;
-}
-
-/** Banner under the header. All variants are printed; main.js shows one at random (first one without JS). */
-function negaresh_header_ad() {
-	if ( ! negaresh_ads_allowed() ) {
-		return;
-	}
-	$ads = negaresh_ads();
-	if ( empty( $ads['header'] ) ) {
-		return;
-	}
-	echo '<aside class="ad-bar" aria-label="تبلیغات"><span class="ad-label">تبلیغات</span>';
-	foreach ( $ads['header'] as $i => $ad ) {
-		echo '<div class="ad-bar__item" data-ad' . ( $i ? ' hidden' : '' ) . '>' . negaresh_ad_link( $ad, 0 === $i ? 'eager' : 'lazy' ) . '</div>'; // phpcs:ignore
-	}
-	echo '</aside>';
 }
 
 /** Referral/advertising boxes for the article sidebar. $class = ads--aside (desktop) or ads--inline (mobile, after the text). */

@@ -1,9 +1,9 @@
 <?php
 /**
- * Hub page template (menu pages: آموزش مالی، آموزش صندوق‌ها، تحلیل فنی).
+ * Topic / hub pages (آموزش مالی، آموزش صندوق‌ها، تحلیل فنی، بورس، ارز دیجیتال، فارکس …).
  *
  * Content stays editable in Elementor: cards, links and the SEO text are read from the page's saved
- * data and re-presented in the new design. The SEO text always sits at the END of the page.
+ * data and presented in the new design. The SEO text always sits at the END of the page.
  */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -89,27 +89,64 @@ while ( have_posts() ) :
 
 	$h1 = $cfg['h1'] ? $cfg['h1'] : get_the_title();
 
-	$groups = array();
+	// Article groups. The first group's newest article becomes the featured spotlight.
+	$groups   = array();
+	$featured = null;
+	$stat_cat = null;
 	foreach ( $cfg['groups'] as $g ) {
-		$q = new WP_Query( array( 'post_type' => 'post', 'posts_per_page' => 12, 'category__in' => $g[1], 'ignore_sticky_posts' => true, 'no_found_rows' => true ) );
-		if ( $q->posts ) {
-			$groups[] = array( $g[0], $q->posts, get_category_link( $g[1][0] ) );
+		$q     = new WP_Query( array( 'post_type' => 'post', 'posts_per_page' => 12, 'category__in' => $g[1], 'ignore_sticky_posts' => true, 'no_found_rows' => true ) );
+		$posts = $q->posts;
+		if ( ! $posts ) {
+			continue;
+		}
+		if ( null === $featured ) {
+			$featured = array_shift( $posts );
+			$stat_cat = get_term( $g[1][0], 'category' );
+		}
+		if ( $posts ) {
+			$groups[] = array( $g[0], $posts, get_category_link( $g[1][0] ) );
 		}
 	}
+	$art = isset( $cfg['art'] ) ? $cfg['art'] : 'orbit';
 	?>
 	<main id="content" class="hub">
 		<div class="glow" aria-hidden="true"></div>
 
-		<section class="hero container hub__hero">
-			<span class="tag tag--soft"><?php echo esc_html( $cfg['eyebrow'] ); ?></span>
-			<h1 class="hero__title hub__title"><?php echo esc_html( $h1 ); ?></h1>
-			<?php if ( $lead ) : ?><p class="hero__sub"><?php echo esc_html( $lead ); ?></p><?php endif; ?>
-			<form class="search gl" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
-				<?php echo negaresh_icon( 'search', 22, '#526074' ); // phpcs:ignore ?>
-				<input type="search" name="s" placeholder="جستجو در مقاله‌ها" aria-label="جستجوی مقالات" required>
-				<button type="submit" class="btn btn--primary">جستجو</button>
-			</form>
+		<section class="hub-hero container">
+			<div class="hub-hero__text">
+				<?php negaresh_breadcrumbs(); ?>
+				<span class="tag tag--warm"><?php echo esc_html( $cfg['eyebrow'] ); ?></span>
+				<h1 class="hub-hero__title"><?php echo esc_html( $h1 ); ?></h1>
+				<?php if ( $lead ) : ?><p class="hub-hero__lead"><?php echo esc_html( $lead ); ?></p><?php endif; ?>
+				<div class="hub-stats">
+					<?php if ( $stat_cat && ! is_wp_error( $stat_cat ) ) : ?><span class="stat"><b><?php echo esc_html( number_format_i18n( (int) $stat_cat->count ) ); ?></b> مقاله‌ی آموزشی</span><?php endif; ?>
+					<?php if ( $featured ) : ?><span class="stat">آخرین به‌روزرسانی: <b><?php echo esc_html( negaresh_post_date( $featured ) ); ?></b></span><?php endif; ?>
+				</div>
+				<form class="search gl" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
+					<?php echo negaresh_icon( 'search', 22, '#526074' ); // phpcs:ignore ?>
+					<input type="search" name="s" placeholder="جستجو در مقاله‌ها" aria-label="جستجوی مقالات" required>
+					<button type="submit" class="btn btn--primary">جستجو</button>
+				</form>
+			</div>
+			<div class="hub-hero__art" aria-hidden="true"><?php echo negaresh_art( $art ); // phpcs:ignore ?></div>
 		</section>
+
+		<?php if ( $featured ) :
+			$fc = negaresh_primary_category( $featured->ID );
+			?>
+		<section class="container section section--tight">
+			<a href="<?php echo esc_url( get_permalink( $featured ) ); ?>" class="cd hv spotlight">
+				<span class="spotlight__media"><?php echo has_post_thumbnail( $featured ) ? get_the_post_thumbnail( $featured, 'large', array( 'loading' => 'eager', 'fetchpriority' => 'high' ) ) : ''; // phpcs:ignore ?></span>
+				<span class="spotlight__body">
+					<span class="tag tag--warm">تازه‌ترین مقاله<?php echo $fc ? ' · ' . esc_html( $fc->name ) : ''; ?></span>
+					<span class="spotlight__title"><?php echo esc_html( get_the_title( $featured ) ); ?></span>
+					<span class="spotlight__excerpt"><?php echo esc_html( wp_trim_words( wp_strip_all_tags( get_the_excerpt( $featured ) ), 28, '…' ) ); ?></span>
+					<span class="meta"><?php echo esc_html( negaresh_post_date( $featured ) ); ?> · <?php echo esc_html( number_format_i18n( negaresh_reading_minutes( $featured->ID ) ) ); ?> دقیقه مطالعه</span>
+					<span class="link">خواندن مقاله ←</span>
+				</span>
+			</a>
+		</section>
+		<?php endif; ?>
 
 		<?php if ( $cards ) : ?>
 		<section class="container section">
@@ -131,7 +168,7 @@ while ( have_posts() ) :
 		<?php if ( $chips ) : ?>
 		<section class="container section">
 			<div class="section__head"><div><h2><?php echo esc_html( ! empty( $cfg['chips_title'] ) ? $cfg['chips_title'] : '' ); ?></h2></div>
-				<?php if ( $cta ) : ?><a class="btn btn--primary" href="<?php echo esc_url( $cta['href'] ); ?>" rel="sponsored nofollow noopener" target="_blank"><?php echo esc_html( $cta['text'] ); ?></a><?php endif; ?>
+				<?php if ( $cta ) : ?><a class="btn btn--warm" href="<?php echo esc_url( $cta['href'] ); ?>" rel="sponsored nofollow noopener" target="_blank"><?php echo esc_html( $cta['text'] ); ?></a><?php endif; ?>
 			</div>
 			<div class="hub__chips"><?php foreach ( $chips as $c ) : ?><span class="chip chip--lg"><?php echo esc_html( $c ); ?></span><?php endforeach; ?></div>
 		</section>
@@ -156,6 +193,17 @@ while ( have_posts() ) :
 			<div class="grid grid--cards"><?php foreach ( $g[1] as $p ) { negaresh_card( $p->ID ); } ?></div>
 		</section>
 		<?php endforeach; ?>
+
+		<section class="container section">
+			<div class="section__head"><div><h2>موضوع‌های دیگر</h2><p>از یک بازار به بازار بعدی؛ هر کدام مسیر یادگیری خودش را دارد.</p></div></div>
+			<div class="hub__chips">
+				<?php foreach ( array( 88, 22, 46, 33, 149, 61, 48, 36 ) as $tid ) : $t = get_term( $tid, 'category' ); if ( $t && ! is_wp_error( $t ) ) : ?>
+					<a class="chip chip--lg" href="<?php echo esc_url( get_term_link( $t ) ); ?>"><?php echo esc_html( $t->name ); ?></a>
+				<?php endif; endforeach; ?>
+			</div>
+		</section>
+
+		<section class="container section"><?php negaresh_cta_card( 'cta-card--wide' ); ?></section>
 
 		<?php if ( $content ) : ?>
 		<section class="container section hub__seo">
