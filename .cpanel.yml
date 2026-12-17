@@ -1,0 +1,8 @@
+---
+deployment:
+  tasks:
+    # Copies ONLY the theme folder. Database, uploads and plugins are never touched.
+    # Adjust the path if tradingnotes.ir's document root is not public_html.
+    - export DEPLOYPATH=$HOME/public_html/wp-content/themes/negaresh/
+    - /bin/mkdir -p $DEPLOYPATH
+    - /bin/cp -R theme/. $DEPLOYPATH

@@ -1,0 +1,22 @@
+/*
+Theme Name: Negaresh Moamelegar
+Theme URI: https://tradingnotes.ir
+Author: Negaresh Moamelegar
+Description: قالب اختصاصی سایت نگرش معامله‌گر (بازآفرینی با Claude Design)
+Version: 0.1.0
+Requires at least: 6.0
+Requires PHP: 7.4
+Text Domain: negaresh
+Domain Path: /languages
+*/
+
+:root {
+  --brand-red: #E40F0F;
+  --brand-navy: #0a0750;
+}
+
+body {
+  direction: rtl;
+  margin: 0;
+  font-family: "IRANSans", "Vazirmatn", system-ui, sans-serif;
+}
