@@ -118,53 +118,98 @@ add_filter( 'template_include', function ( $template ) {
 	return $template;
 }, 99999 );
 
-/** Hub pages: id => settings. Their text, cards and links are still read from the Elementor page itself. */
+/** Hub pages: id => settings. Their text, cards and links are read from the Elementor page's saved data. */
 function negaresh_hub_config( $page_id ) {
 	$cfg = array(
-		2    => array( 'eyebrow' => 'مرکز آموزش', 'h1' => 'title', 'cards_title' => 'به دنبال یادگیری چه چیزی هستید؟', 'posts_title' => 'جدیدترین تحلیل‌ها', 'posts_cats' => array( 272 ) ),
-		424  => array( 'eyebrow' => 'صندوق‌های سرمایه‌گذاری', 'h1' => 'colorful0', 'cards_title' => 'انواع صندوق‌های سرمایه‌گذاری', 'chips_title' => 'آموزش ارزهای دیجیتال', 'posts_title' => '', 'posts_cats' => array() ),
-		1792 => array( 'eyebrow' => 'تحلیل فنی', 'h1' => 'title', 'cards_title' => '', 'posts_title' => 'آخرین تحلیل‌ها', 'posts_cats' => array( 272, 33 ) ),
+		2    => array(
+			'eyebrow'     => 'مرکز آموزش',
+			'h1'          => '',
+			'cards_title' => 'به دنبال یادگیری چه چیزی هستی؟',
+			'groups'      => array( array( 'جدیدترین تحلیل‌ها', array( 272 ) ) ),
+		),
+		424  => array(
+			'eyebrow'     => 'صندوق‌های سرمایه‌گذاری',
+			'h1'          => 'استراتژی صندوق های سرمایه گذاری',
+			'cards_title' => 'انواع صندوق‌های سرمایه‌گذاری',
+			'chips_title' => 'آموزش ارزهای دیجیتال',
+			'groups'      => array(),
+		),
+		1792 => array(
+			'eyebrow'     => 'تحلیل فنی',
+			'h1'          => '',
+			'cards_title' => '',
+			'groups'      => array( array( 'بورس سهام تهران', array( 88, 272 ) ), array( 'رمزارزها', array( 22 ) ) ),
+		),
+		// Topic pages: their text (and info boxes) come from Elementor, the article grid from the matching category.
+		2637 => array( 'eyebrow' => 'صندوق‌های سرمایه‌گذاری', 'h1' => '', 'cards_title' => '', 'groups' => array( array( 'جدیدترین مقاله‌های صندوق‌ها', array( 149 ) ) ) ),
+		421  => array( 'eyebrow' => 'آموزش صندوق‌ها', 'h1' => '', 'cards_title' => '', 'groups' => array( array( 'جدیدترین مقاله‌های صندوق‌ها', array( 149 ) ) ) ),
+		1471 => array( 'eyebrow' => 'اقتصاد', 'h1' => '', 'cards_title' => '', 'groups' => array( array( 'جدیدترین مقاله‌های اقتصاد', array( 61 ) ) ) ),
+		1457 => array( 'eyebrow' => 'فارکس', 'h1' => '', 'cards_title' => '', 'groups' => array( array( 'جدیدترین مقاله‌های فارکس', array( 46 ) ) ) ),
+		1337 => array( 'eyebrow' => 'روانشناسی معامله', 'h1' => '', 'cards_title' => '', 'groups' => array( array( 'جدیدترین مقاله‌های روانشناسی', array( 48, 1 ) ) ) ),
+		11   => array( 'eyebrow' => 'ارز دیجیتال', 'h1' => '', 'cards_title' => '', 'groups' => array( array( 'جدیدترین مقاله‌های ارز دیجیتال', array( 22 ) ) ) ),
+		420  => array( 'eyebrow' => 'تحلیل تکنیکال', 'h1' => '', 'cards_title' => '', 'groups' => array( array( 'جدیدترین مقاله‌های تحلیل تکنیکال', array( 33 ) ) ) ),
+		425  => array( 'eyebrow' => 'بورس تهران', 'h1' => '', 'cards_title' => '', 'groups' => array( array( 'جدیدترین مقاله‌های بورس', array( 88 ) ) ) ),
 	);
 	return isset( $cfg[ (int) $page_id ] ) ? $cfg[ (int) $page_id ] : null;
 }
 
-/** Read the widgets of an Elementor page (in order) from its rendered HTML. */
-function negaresh_widgets( $html ) {
-	$out = array();
-	if ( '' === trim( $html ) ) {
-		return $out;
-	}
-	$dom = new DOMDocument();
-	libxml_use_internal_errors( true );
-	$dom->loadHTML( '<?xml encoding="utf-8" ?><div>' . $html . '</div>' );
-	libxml_clear_errors();
-	$xp = new DOMXPath( $dom );
-	foreach ( $xp->query( '//*[@data-widget_type]' ) as $w ) {
-		$type = explode( '.', $w->getAttribute( 'data-widget_type' ) );
-		$type = $type[0];
-		$text = trim( preg_replace( '/\s+/u', ' ', $w->textContent ) );
-		$a    = $xp->query( './/a[@href]', $w )->item( 0 );
-		$h    = $xp->query( './/h1|.//h2|.//h3|.//h4|.//h5|.//h6', $w )->item( 0 );
-		$p    = $xp->query( './/p', $w )->item( 0 );
-		$inner = '';
-		if ( 'text-editor' === $type ) {
-			$c = $xp->query( './/*[contains(@class,"elementor-widget-container")]', $w )->item( 0 );
-			if ( $c ) {
-				foreach ( $c->childNodes as $n ) {
-					$inner .= $dom->saveHTML( $n );
+/**
+ * Read the widgets of an Elementor page (in document order) straight from its saved data.
+ * This does not depend on rendering, so it works even though the old theme's custom widgets
+ * (Ahura services boxes, colorful titles, post grids) are not available in this theme.
+ */
+function negaresh_widgets_data( $post_id ) {
+	$raw  = get_post_meta( $post_id, '_elementor_data', true );
+	$data = is_string( $raw ) ? json_decode( $raw, true ) : $raw;
+	$out  = array();
+	$url  = function ( $v ) {
+		return ( is_array( $v ) && ! empty( $v['url'] ) ) ? (string) $v['url'] : '';
+	};
+	$walk = function ( $els ) use ( &$walk, &$out, $url ) {
+		foreach ( (array) $els as $el ) {
+			if ( isset( $el['elType'], $el['widgetType'] ) && 'widget' === $el['elType'] ) {
+				$s    = isset( $el['settings'] ) && is_array( $el['settings'] ) ? $el['settings'] : array();
+				$type = (string) $el['widgetType'];
+				$g    = function ( $k ) use ( $s ) {
+					return ( isset( $s[ $k ] ) && is_string( $s[ $k ] ) ) ? trim( $s[ $k ] ) : '';
+				};
+				$w = array( 'type' => $type, 'title' => '', 'desc' => '', 'href' => '', 'html' => '', 'text' => '', 'len' => 0 );
+				switch ( $type ) {
+					case 'ahoora_services_box':
+						$w['title'] = $g( 'service_title' );
+						$w['desc']  = $g( 'service_description' );
+						$w['href']  = $url( isset( $s['service_link'] ) ? $s['service_link'] : '' );
+						break;
+					case 'image-box':
+					case 'icon-box':
+					case 'ahura_information_box_1':
+					case 'ahura_information_box_2':
+					case 'ahura_information_box_3':
+						$w['title'] = '' !== $g( 'title_text' ) ? $g( 'title_text' ) : ( '' !== $g( 'title' ) ? $g( 'title' ) : $g( 'box_title' ) );
+						$w['desc']  = '' !== $g( 'description_text' ) ? $g( 'description_text' ) : ( '' !== $g( 'description' ) ? $g( 'description' ) : $g( 'box_description' ) );
+						$w['href']  = $url( isset( $s['link'] ) ? $s['link'] : '' );
+						break;
+					case 'text-editor':
+						$w['html'] = $g( 'editor' );
+						break;
+					case 'heading':
+						$w['title'] = $g( 'title' );
+						break;
+					case 'button':
+						$w['title'] = $g( 'text' );
+						$w['href']  = $url( isset( $s['link'] ) ? $s['link'] : '' );
+						break;
 				}
+				$w['text'] = ( 'text-editor' === $type ) ? trim( preg_replace( '/\s+/u', ' ', wp_strip_all_tags( $w['html'] ) ) ) : $w['title'];
+				$w['len']  = mb_strlen( $w['text'] );
+				$out[]     = $w;
+			}
+			if ( ! empty( $el['elements'] ) ) {
+				$walk( $el['elements'] );
 			}
 		}
-		$out[] = array(
-			'type'  => $type,
-			'text'  => $text,
-			'len'   => mb_strlen( $text ),
-			'href'  => $a ? trim( $a->getAttribute( 'href' ) ) : '',
-			'title' => $h ? trim( preg_replace( '/\s+/u', ' ', $h->textContent ) ) : '',
-			'desc'  => $p ? trim( preg_replace( '/\s+/u', ' ', $p->textContent ) ) : '',
-			'html'  => $inner,
-		);
-	}
+	};
+	$walk( $data );
 	return $out;
 }
 

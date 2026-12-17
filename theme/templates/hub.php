@@ -2,8 +2,8 @@
 /**
  * Hub page template (menu pages: آموزش مالی، آموزش صندوق‌ها، تحلیل فنی).
  *
- * Content stays editable in Elementor: cards, links and the SEO text are read from the page itself
- * and re-presented in the new design, so nothing is lost and nothing is hard-coded twice.
+ * Content stays editable in Elementor: cards, links and the SEO text are read from the page's saved
+ * data and re-presented in the new design. The SEO text always sits at the END of the page.
  */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -13,17 +13,16 @@ get_header();
 while ( have_posts() ) :
 	the_post();
 	$cfg = negaresh_hub_config( get_the_ID() );
-	$W   = negaresh_widgets( apply_filters( 'the_content', get_the_content() ) );
+	$W   = negaresh_widgets_data( get_the_ID() );
 
 	$last_box = -1;
 	foreach ( $W as $i => $w ) {
-		if ( in_array( $w['type'], array( 'ahoora_services_box', 'image-box', 'icon-box' ), true ) ) {
+		if ( in_array( $w['type'], array( 'ahoora_services_box', 'image-box', 'icon-box', 'ahura_information_box_1', 'ahura_information_box_2', 'ahura_information_box_3' ), true ) ) {
 			$last_box = $i;
 		}
 	}
 
 	$lead     = '';
-	$titles   = array();
 	$cards    = array();
 	$chips    = array();
 	$services = array();
@@ -32,27 +31,28 @@ while ( have_posts() ) :
 
 	foreach ( $W as $i => $w ) {
 		switch ( $w['type'] ) {
-			case 'ahura_colorful_title':
-				$titles[] = $w['text'];
-				break;
 			case 'text-editor':
-				if ( '' === $lead && $w['len'] < 100 ) {
+				$is_shortcode = (bool) preg_match( '/^\s*\[[a-z0-9_]+[^\]]*\]\s*$/is', wp_strip_all_tags( $w['html'] ) );
+				if ( '' === $lead && $w['len'] < 100 && ! $is_shortcode ) {
 					$lead = $w['text'];
-				} elseif ( $w['len'] >= 100 && $i > $last_box ) {
-					$content[] = array( 'kind' => 'html', 'html' => $w['html'] );
+				} elseif ( $i > $last_box && ( $w['len'] >= 100 || $is_shortcode ) ) {
+					$content[] = array( 'kind' => $is_shortcode ? 'shortcode' : 'html', 'html' => $w['html'] );
 				}
 				break;
 			case 'ahoora_services_box':
-				$cards[] = array( 'title' => $w['title'] ? $w['title'] : $w['text'], 'desc' => $w['desc'], 'href' => negaresh_valid_href( $w['href'] ) );
+				$cards[] = array( 'title' => $w['title'], 'desc' => $w['desc'], 'href' => negaresh_valid_href( $w['href'] ) );
 				break;
 			case 'image-box':
 				if ( '' !== $w['href'] ) {
-					$cards[] = array( 'title' => $w['title'] ? $w['title'] : $w['text'], 'desc' => '', 'href' => negaresh_valid_href( $w['href'] ) );
+					$cards[] = array( 'title' => $w['title'], 'desc' => $w['desc'], 'href' => negaresh_valid_href( $w['href'] ) );
 				} else {
-					$chips[] = $w['title'] ? $w['title'] : $w['text'];
+					$chips[] = $w['title'];
 				}
 				break;
 			case 'icon-box':
+			case 'ahura_information_box_1':
+			case 'ahura_information_box_2':
+			case 'ahura_information_box_3':
 				$services[] = array( 'title' => $w['title'], 'desc' => $w['desc'] );
 				break;
 			case 'button':
@@ -61,25 +61,27 @@ while ( have_posts() ) :
 					break;
 				}
 				if ( $i < $last_box ) {
-					$cta = array( 'text' => $w['text'], 'href' => $href );
-				} else {
-					$content[] = array( 'kind' => 'button', 'text' => $w['text'], 'href' => $href );
+					$cta = array( 'text' => $w['title'], 'href' => $href );
+				} elseif ( $i > $last_box ) {
+					$content[] = array( 'kind' => 'button', 'text' => $w['title'], 'href' => $href );
 				}
 				break;
 			case 'heading':
-				if ( $i > $last_box && '' !== $w['text'] ) {
-					$content[] = array( 'kind' => 'h2', 'text' => $w['text'] );
+				if ( $i > $last_box && '' !== $w['title'] ) {
+					$content[] = array( 'kind' => 'h2', 'text' => $w['title'] );
 				}
 				break;
 		}
 	}
 
-	$h1 = ( 'colorful0' === $cfg['h1'] && ! empty( $titles[0] ) ) ? $titles[0] : get_the_title();
+	$h1 = $cfg['h1'] ? $cfg['h1'] : get_the_title();
 
-	$posts = array();
-	if ( ! empty( $cfg['posts_cats'] ) ) {
-		$q     = new WP_Query( array( 'post_type' => 'post', 'posts_per_page' => 6, 'category__in' => $cfg['posts_cats'], 'ignore_sticky_posts' => true, 'no_found_rows' => true ) );
-		$posts = $q->posts;
+	$groups = array();
+	foreach ( $cfg['groups'] as $g ) {
+		$q = new WP_Query( array( 'post_type' => 'post', 'posts_per_page' => 6, 'category__in' => $g[1], 'ignore_sticky_posts' => true, 'no_found_rows' => true ) );
+		if ( $q->posts ) {
+			$groups[] = array( $g[0], $q->posts );
+		}
 	}
 	?>
 	<main id="content" class="hub">
@@ -116,7 +118,7 @@ while ( have_posts() ) :
 		<?php if ( $chips ) : ?>
 		<section class="container section">
 			<div class="section__head"><div><h2><?php echo esc_html( ! empty( $cfg['chips_title'] ) ? $cfg['chips_title'] : '' ); ?></h2></div>
-				<?php if ( $cta ) : ?><a class="btn btn--primary" href="<?php echo esc_url( $cta['href'] ); ?>" rel="nofollow sponsored noopener" target="_blank"><?php echo esc_html( $cta['text'] ); ?></a><?php endif; ?>
+				<?php if ( $cta ) : ?><a class="btn btn--primary" href="<?php echo esc_url( $cta['href'] ); ?>" rel="sponsored nofollow noopener" target="_blank"><?php echo esc_html( $cta['text'] ); ?></a><?php endif; ?>
 			</div>
 			<div class="hub__chips"><?php foreach ( $chips as $c ) : ?><span class="chip chip--lg"><?php echo esc_html( $c ); ?></span><?php endforeach; ?></div>
 		</section>
@@ -135,19 +137,21 @@ while ( have_posts() ) :
 		</section>
 		<?php endif; ?>
 
-		<?php if ( $posts ) : ?>
+		<?php foreach ( $groups as $g ) : ?>
 		<section class="container section">
-			<div class="section__head"><div><h2><?php echo esc_html( $cfg['posts_title'] ); ?></h2></div></div>
-			<div class="grid grid--cards"><?php foreach ( $posts as $p ) { negaresh_card( $p->ID ); } ?></div>
+			<div class="section__head"><div><h2><?php echo esc_html( $g[0] ); ?></h2></div></div>
+			<div class="grid grid--cards"><?php foreach ( $g[1] as $p ) { negaresh_card( $p->ID ); } ?></div>
 		</section>
-		<?php endif; ?>
+		<?php endforeach; ?>
 
 		<?php if ( $content ) : ?>
-		<section class="container section">
+		<section class="container section hub__seo">
 			<div class="cd hub-content prose">
 				<?php foreach ( $content as $b ) :
 					if ( 'html' === $b['kind'] ) {
-						echo wp_kses_post( preg_replace( '/\sstyle="[^"]*"/i', '', $b['html'] ) ); // phpcs:ignore
+						echo wp_kses_post( wpautop( preg_replace( '/\sstyle="[^"]*"/i', '', $b['html'] ) ) ); // phpcs:ignore
+					} elseif ( 'shortcode' === $b['kind'] ) {
+						echo '<div class="hub-embed">' . do_shortcode( $b['html'] ) . '</div>'; // phpcs:ignore
 					} elseif ( 'h2' === $b['kind'] ) {
 						echo '<h2>' . esc_html( $b['text'] ) . '</h2>';
 					} elseif ( 'button' === $b['kind'] ) {
