@@ -397,8 +397,12 @@ body { overflow-x: clip; }
 .prose h2::before { content: ""; position: absolute; right: 0; top: .6em; width: 6px; height: .95em; border-radius: 6px; background: var(--accent); }
 .toc a.is-active { box-shadow: inset -3px 0 0 var(--accent); }
 .progress__bar { background: linear-gradient(90deg, var(--blue), var(--accent)); }
-.home::before { content: ""; position: absolute; top: 260px; left: 0; width: min(440px, 70vw); height: min(440px, 70vw); border-radius: 50%; background: #FFD9B8; opacity: .5; filter: blur(100px); pointer-events: none; z-index: -1; }
-@media (min-width: 1000px) { .home::before { left: -140px; } }
+/* Peach glow behind the hero: a plain radial gradient that stays inside the page. (It used to be a blurred circle
+   pushed 140px past the left edge; in an RTL page that overflow is scrollable, so screenshots/previews came out
+   shifted by 140px. `.home` is also the <main> class, so the glow lives on body.home only.) */
+body.home::before { content: ""; position: absolute; top: 120px; left: 0; width: min(560px, 80vw); height: 840px; background: radial-gradient(ellipse 100% 50% at 0 50%, rgba(255, 217, 184, .62) 0%, rgba(255, 217, 184, .3) 45%, rgba(255, 217, 184, 0) 100%); pointer-events: none; z-index: -1; }
+main.home::before { content: none; }
+@media (max-width: 640px) { body.home::before { height: 560px; } }
 .card__media img { transition: transform .5s ease; }
 .card:hover .card__media img { transform: scale(1.04); }
 @media (prefers-reduced-motion: reduce) { .card__media img { transition: none; } .card:hover .card__media img { transform: none; } }
