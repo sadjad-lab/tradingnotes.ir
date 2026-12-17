@@ -659,3 +659,11 @@ h1, h2, .hub-hero__title, .hero__title, .spotlight__title, .card__title { text-w
 
 /* Centered hero (contact page): the warm badge sits on the centre line with the title, not at the right edge */
 .hub-hero--center .tag--warm { align-self: center; }
+
+/* Footer on phones: six icon buttons share one row, the channel button sits on its own row below */
+@media (max-width: 640px) {
+	.ft__actions { gap: 8px; }
+	.ft__actions .glass-btn--icon { width: 42px; height: 42px; min-height: 42px; }
+	.ft__actions .glass-btn--warm { flex: 0 0 auto; margin-top: 6px; order: 2; }
+	.ft__actions::after { content: ""; order: 1; flex-basis: 100%; height: 0; }
+}
