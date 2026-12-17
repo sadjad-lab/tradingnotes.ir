@@ -12,8 +12,9 @@ while ( have_posts() ) :
 	$cat = negaresh_primary_category();
 	list( $content, $toc ) = negaresh_prepare_content( apply_filters( 'the_content', get_the_content() ) );
 	$content   = str_replace( ']]>', ']]&gt;', $content );
-	$published = get_the_date();
-	$modified  = get_the_modified_date();
+	$published = negaresh_post_date();
+	$modified  = negaresh_post_date( null, true );
+	$has_related_block = false !== mb_strpos( $content, 'مطالب مرتبط' );
 	$author    = get_the_author();
 	$initial   = $author ? mb_substr( $author, 0, 1 ) : 'ن';
 	?>
@@ -65,7 +66,7 @@ while ( have_posts() ) :
 		$next = get_next_post();
 		?>
 		<section class="container section">
-			<?php if ( $related->have_posts() ) : ?>
+			<?php if ( ! $has_related_block && $related->have_posts() ) : ?>
 				<h2 class="section__title">مقاله‌های مرتبط</h2>
 				<div class="grid grid--cards">
 					<?php while ( $related->have_posts() ) : $related->the_post(); negaresh_card(); endwhile; wp_reset_postdata(); ?>

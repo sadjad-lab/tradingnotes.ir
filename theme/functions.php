@@ -71,7 +71,65 @@ function negaresh_cat_icon( $term_id ) {
 	return isset( $map[ (int) $term_id ] ) ? $map[ (int) $term_id ] : 'stock';
 }
 
-/** Primary category of a post (Rank Math primary if set), skipping the generic «بلاگ» (17) and uncategorized. */
+/**
+ * The front page is built with Elementor on the old theme, and Elementor forces its own page
+ * template. The redesigned homepage lives in front-page.php, so make sure it always wins.
+ */
+add_filter( 'template_include', function ( $template ) {
+	if ( is_front_page() ) {
+		$file = get_theme_file_path( 'front-page.php' );
+		if ( file_exists( $file ) ) {
+			return $file;
+		}
+	}
+	return $template;
+}, 99999 );
+
+/** Gregorian → Jalali (returns [year, month, day]). */
+function negaresh_g2j( $gy, $gm, $gd ) {
+	$g_d_m = array( 0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334 );
+	$gy2   = ( $gm > 2 ) ? ( $gy + 1 ) : $gy;
+	$days  = 355666 + ( 365 * $gy ) + (int) ( ( $gy2 + 3 ) / 4 ) - (int) ( ( $gy2 + 99 ) / 100 ) + (int) ( ( $gy2 + 399 ) / 400 ) + $gd + $g_d_m[ $gm - 1 ];
+	$jy    = -1595 + ( 33 * (int) ( $days / 12053 ) );
+	$days %= 12053;
+	$jy   += 4 * (int) ( $days / 1461 );
+	$days %= 1461;
+	if ( $days > 365 ) {
+		$jy  += (int) ( ( $days - 1 ) / 365 );
+		$days = ( $days - 1 ) % 365;
+	}
+	if ( $days < 186 ) {
+		$jm = 1 + (int) ( $days / 31 );
+		$jd = 1 + ( $days % 31 );
+	} else {
+		$jm = 7 + (int) ( ( $days - 186 ) / 30 );
+		$jd = 1 + ( ( $days - 186 ) % 30 );
+	}
+	return array( $jy, $jm, $jd );
+}
+
+function negaresh_fa_digits( $s ) {
+	return strtr( (string) $s, '0123456789', '۰۱۲۳۴۵۶۷۸۹' );
+}
+
+/** Jalali date like «۲۵ آذر ۱۴۰۵» for a timestamp. Display only: schema/meta dates stay as WordPress stores them. */
+function negaresh_jdate( $timestamp ) {
+	$months = array( 'فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور', 'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند' );
+	list( $y, $m, $d ) = negaresh_g2j( (int) wp_date( 'Y', $timestamp ), (int) wp_date( 'n', $timestamp ), (int) wp_date( 'j', $timestamp ) );
+	return negaresh_fa_digits( $d ) . ' ' . $months[ $m - 1 ] . ' ' . negaresh_fa_digits( $y );
+}
+
+function negaresh_post_date( $post = null, $modified = false ) {
+	$post = get_post( $post );
+	return negaresh_jdate( get_post_timestamp( $post, $modified ? 'modified' : 'date' ) );
+}
+
+function negaresh_jyear() {
+	list( $y ) = negaresh_g2j( (int) wp_date( 'Y' ), (int) wp_date( 'n' ), (int) wp_date( 'j' ) );
+	return negaresh_fa_digits( $y );
+}
+
+/** Primary category of a post (Rank Math primary if set), preferring specific market categories; skips «بلاگ» (17) and uncategorized. */
 function negaresh_primary_category( $post_id = 0 ) {
 	$post_id = $post_id ? $post_id : get_the_ID();
 	$primary = (int) get_post_meta( $post_id, 'rank_math_primary_category', true );
@@ -82,6 +140,13 @@ function negaresh_primary_category( $post_id = 0 ) {
 		}
 	}
 	$terms = get_the_category( $post_id );
+	foreach ( array( 149, 88, 22, 46, 33, 61, 48, 36, 272, 1 ) as $pref ) {
+		foreach ( (array) $terms as $term ) {
+			if ( (int) $term->term_id === $pref ) {
+				return $term;
+			}
+		}
+	}
 	foreach ( (array) $terms as $term ) {
 		if ( ! in_array( (int) $term->term_id, array( 17, (int) get_option( 'default_category' ) ), true ) ) {
 			return $term;

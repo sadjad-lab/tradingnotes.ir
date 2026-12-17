@@ -30,7 +30,7 @@ $cats = array( 88, 22, 33, 149 );
 				<span dir="ltr">info@tradingnotes.ir</span>
 			</div>
 		</div>
-		<div class="site-footer__legal">محتوای این سایت صرفاً آموزشی است و توصیه‌ی سرمایه‌گذاری یا پیشنهاد خرید و فروش نیست. © <?php echo esc_html( number_format_i18n( (int) wp_date( 'Y' ), 0 ) ); ?> نگرش معامله‌گر</div>
+		<div class="site-footer__legal">محتوای این سایت صرفاً آموزشی است و توصیه‌ی سرمایه‌گذاری یا پیشنهاد خرید و فروش نیست. © <?php echo esc_html( negaresh_jyear() ); ?> نگرش معامله‌گر</div>
 	</div>
 </footer>
 <?php wp_footer(); ?>

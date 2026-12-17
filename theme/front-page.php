@@ -69,7 +69,7 @@ $tools = array( 'ماشین‌حساب سود مرکب', 'ماشین‌حساب 
 				<span class="featured__body">
 					<?php if ( $fc ) : ?><span class="card__tag"><?php echo esc_html( $fc->name ); ?></span><?php endif; ?>
 					<span class="featured__title"><?php echo esc_html( get_the_title( $f ) ); ?></span>
-					<span class="meta"><?php echo esc_html( get_the_date( '', $f ) ); ?> · <?php echo esc_html( number_format_i18n( negaresh_reading_minutes( $f->ID ) ) ); ?> دقیقه مطالعه</span>
+					<span class="meta"><?php echo esc_html( negaresh_post_date( $f ) ); ?> · <?php echo esc_html( number_format_i18n( negaresh_reading_minutes( $f->ID ) ) ); ?> دقیقه مطالعه</span>
 				</span>
 			</a>
 			<div class="featured__side">
