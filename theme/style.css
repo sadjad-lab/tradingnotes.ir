@@ -232,6 +232,10 @@ body { overflow-x: clip; }
 	.nav.is-open { display: block; }
 	.nav__list { flex-direction: column; }
 	.nav__list a { min-height: 44px; display: flex; align-items: center; }
+	.grid--cats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+	.cat { flex-direction: row; align-items: center; gap: 12px; padding: 14px; min-height: 64px; }
+	.cat .icon-tile { width: 40px; height: 40px; border-radius: 13px; }
+	.cat__name { font-size: 14px; line-height: 1.6; }
 	.hero { margin-top: 36px; gap: 20px; }
 	.hero__title { font-size: 38px; line-height: 1.4; }
 	.eyebrow { font-size: 12px; padding: 6px 14px; margin-bottom: 18px; }
