@@ -203,8 +203,6 @@ while ( have_posts() ) :
 			</div>
 		</section>
 
-		<section class="container section"><?php negaresh_cta_card( 'cta-card--wide' ); ?></section>
-
 		<?php if ( $content ) : ?>
 		<section class="container section hub__seo">
 			<div class="cd hub-content prose">

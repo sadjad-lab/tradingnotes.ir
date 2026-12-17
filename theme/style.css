@@ -544,3 +544,12 @@ body { overflow-x: clip; }
 	.site-footer__top { padding-top: 40px; }
 	.to-top { left: 14px; bottom: 14px; }
 }
+
+/* Polish */
+h1, h2, .hub-hero__title, .hero__title, .spotlight__title, .card__title { text-wrap: balance; }
+.cta-card--side { justify-content: flex-start; gap: 14px; }
+.cta-card--side .cta-card__text { flex: 0 0 auto; }
+.row__media, .mini__thumb { background: #fff; border: 1px solid var(--border); }
+.row__media img, .mini__thumb img { object-fit: contain; }
+.contact .prose a { word-break: break-all; }
+.site-footer__top .cta-card--wide { margin-bottom: 0; }

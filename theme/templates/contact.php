@@ -62,11 +62,10 @@ while ( have_posts() ) :
 
 		<?php if ( $html ) : ?>
 		<section class="container section">
-			<div class="cd hub-content prose"><?php echo wp_kses_post( wpautop( preg_replace( '/\sstyle="[^"]*"/i', '', $html ) ) ); // phpcs:ignore ?></div>
+			<div class="cd hub-content prose"><?php echo wp_kses_post( make_clickable( wpautop( preg_replace( '/\sstyle="[^"]*"/i', '', $html ) ) ) ); // phpcs:ignore ?></div>
 		</section>
 		<?php endif; ?>
 
-		<section class="container section"><?php negaresh_cta_card( 'cta-card--wide' ); ?></section>
 	</main>
 <?php endwhile;
 

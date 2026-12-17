@@ -67,8 +67,6 @@ while ( have_posts() ) :
 
 				<?php negaresh_sidebar_ads( 'ads--inline' ); ?>
 
-				<?php negaresh_cta_card( 'cta-card--article' ); ?>
-
 				<?php if ( comments_open() || get_comments_number() ) : ?>
 					<section class="comments-area"><?php comments_template(); ?></section>
 				<?php endif; ?>
