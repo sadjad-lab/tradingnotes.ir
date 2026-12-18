@@ -67,7 +67,7 @@ add_filter( 'get_the_archive_title', function ( $title ) {
 } );
 
 
-define( 'NEGARESH_TELEGRAM', 'https://t.me/aTraderNotesChannel' );
+define( 'NEGARESH_TELEGRAM', 'https://t.me/tradingnotes_ir' );
 
 add_action( 'wp_head', function () {
 	echo '<meta name="theme-color" content="#F7F9FC">' . "\n";
