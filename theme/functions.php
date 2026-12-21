@@ -171,6 +171,13 @@ add_filter( 'template_include', function ( $template ) {
 			return $file;
 		}
 	}
+	// Course landing on «فروشگاه». DRAFT: only administrators see it until this capability check is removed.
+	if ( is_page( 1783 ) && current_user_can( 'manage_options' ) ) {
+		$file = get_theme_file_path( 'templates/courses.php' );
+		if ( file_exists( $file ) ) {
+			return $file;
+		}
+	}
 	if ( is_page( 418 ) ) { // تماس با ما
 		$file = get_theme_file_path( 'templates/contact.php' );
 		if ( file_exists( $file ) ) {
