@@ -55,6 +55,46 @@ add_action( 'init', function () {
 	}, 10 );
 } );
 
+/**
+ * Checkout for online products only (courses, webinars, downloads): no postal address is needed.
+ * A cart with anything that has to be shipped (e.g. a printed book) keeps the full form.
+ */
+function negaresh_cart_is_digital() {
+	if ( ! function_exists( 'WC' ) || ! WC()->cart || WC()->cart->is_empty() ) {
+		return false;
+	}
+	foreach ( WC()->cart->get_cart() as $item ) {
+		$product = isset( $item['data'] ) ? $item['data'] : null;
+		if ( ! $product ) {
+			return false;
+		}
+		$id = $product->get_parent_id() ? $product->get_parent_id() : $product->get_id();
+		if ( ! $product->is_virtual() && ! $product->is_downloadable() && ! has_term( 'course', 'product_cat', $id ) ) {
+			return false;
+		}
+	}
+	return true;
+}
+
+add_filter( 'woocommerce_checkout_fields', function ( $fields ) {
+	if ( negaresh_cart_is_digital() ) {
+		foreach ( array( 'company', 'country', 'state', 'city', 'address_1', 'address_2', 'postcode' ) as $key ) {
+			unset( $fields['billing'][ 'billing_' . $key ] );
+		}
+		unset( $fields['order']['order_comments'] );
+	}
+	return $fields;
+}, 9999 );
+
+add_filter( 'woocommerce_enable_order_notes_field', function ( $enabled ) {
+	return negaresh_cart_is_digital() ? false : $enabled;
+} );
+
+/** Persian privacy sentence on checkout and registration (the stored default is English). */
+add_filter( 'woocommerce_get_privacy_policy_text', function () {
+	return 'اطلاعات شما برای ثبت و پیگیری سفارش و مدیریت حساب کاربری استفاده می‌شود. جزئیات در [privacy_policy] آمده است.';
+} );
+
 /** Archive titles without the «دسته:» / «برچسب:» prefixes. */
 add_filter( 'get_the_archive_title', function ( $title ) {
 	if ( is_category() || is_tag() || is_tax() ) {
