@@ -42,7 +42,7 @@ $featured = $courses ? array_shift( $courses ) : null;
 						<p class="lp-price"><?php echo wp_kses_post( $featured->get_price_html() ); ?></p>
 						<div class="lp-hero__cta">
 							<?php if ( $featured->is_purchasable() && $featured->is_in_stock() ) : ?>
-								<a class="btn btn--warm" href="<?php echo esc_url( $featured->add_to_cart_url() ); ?>">ثبت‌نام در دوره</a>
+								<a class="btn btn--warm" href="<?php echo esc_url( add_query_arg( 'add-to-cart', $featured->get_id(), wc_get_cart_url() ) ); ?>">ثبت‌نام در دوره</a>
 							<?php else : ?>
 								<span class="btn btn--soft">ثبت‌نام بسته است</span>
 							<?php endif; ?>
