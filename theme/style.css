@@ -3,7 +3,7 @@ Theme Name: Negaresh Moamelegar
 Theme URI: https://tradingnotes.ir
 Author: Negaresh Moamelegar
 Description: قالب اختصاصی سایت نگرش معامله‌گر؛ تم روشن (پیش‌فرض) و تاریک با دکمه‌ی هدر. فقط ظاهر را عوض می‌کند و محتوا، آدرس‌ها و سئو را دست نمی‌زند.
-Version: 0.6.2
+Version: 0.6.3
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: negaresh
@@ -929,7 +929,7 @@ html:not(.can-switch) .theme-btn { display: none; }
 [data-theme="dark"] .article-container :is(h1, h2) { color: var(--text) !important; }
 /* Small calculators inside articles */
 [data-theme="dark"] .prose :is(.tncm, .tnfb, .tnfu, .tnfs, .tnfx, .tnma) { background: var(--surface); border-color: var(--border); color: var(--text); }
-[data-theme="dark"] .prose :is(.tncm, .tnfb, .tnfu, .tnfs, .tnfx, .tnma) :is(label, span, p:last-child:not([class*="-h"])) { color: var(--text-2); }
+[data-theme="dark"] .prose :is(.tncm, .tnfb, .tnfu, .tnfs, .tnfx, .tnma) :is(label, span, [class$="-n"]) { color: var(--text-2); }
 [data-theme="dark"] .prose :is(.tncm, .tnfb, .tnfu, .tnfs, .tnfx, .tnma) :is(input, select, textarea) { background: var(--bg); border-color: var(--field-line); color: var(--text); }
 [data-theme="dark"] .prose :is(.tncm, .tnfb, .tnfu, .tnfs, .tnfx, .tnma) :is(p, div) { border-color: var(--border); }
 [data-theme="dark"] .prose :is(.tncm-o, .tnfu-o) .g, [data-theme="dark"] .prose .tnfb-t b.k { color: #7FE3A6; }
@@ -958,6 +958,7 @@ html:not(.can-switch) .theme-btn { display: none; }
 /* Webinar box and cart */
 [data-theme="dark"] :is(.aani-woocommerce, .aani-woocommerce .aa-title, .aani-woocommerce .aa-description, .aani-woocommerce label) { color: var(--text) !important; }
 [data-theme="dark"] .aani-woocommerce .aani-woocommerce-form-wrapper { background-color: transparent !important; }
+[data-theme="dark"] .aani-woocommerce .cover-holder { opacity: .14; }
 [data-theme="dark"] .woocommerce a.remove { color: #FFA3A3 !important; }
 /* WooCommerce ships light boxes */
 [data-theme="dark"] .select2-container--default .select2-selection--single, [data-theme="dark"] .select2-dropdown { background: var(--surface); border-color: var(--border); color: var(--text); }
