@@ -25,14 +25,14 @@ function negaresh_ads() {
 			array(
 				'href' => 'https://l.charisma.ir/2u0r',
 				'img'  => $u . '/2025/05/%DB%8C%DA%A9%D8%AA%D8%A7%D9%86%D8%AA_%DA%A9%D8%A7%D8%B1%D8%A7_300_100_%D8%A7%D9%81%D9%82%DB%8C_4_e57dd259-17f4-4113-bf67-b09b648dbc0f__1hLYhi1lbY.gif',
-				'alt'  => 'تبلیغات: کاریزما',
+				'alt'  => 'کاریزما',
 				'w'    => 300,
 				'h'    => 100,
 			),
 			array(
 				'href' => 'https://dabi.kiangroup.com/a/6f8a601f',
 				'img'  => $u . '/2022/01/96eba16cdaba9777fa5be8479473c7c5-1.gif',
-				'alt'  => 'تبلیغات: کیان',
+				'alt'  => 'کیان',
 				'w'    => 300,
 				'h'    => 250,
 			),
@@ -67,7 +67,7 @@ function negaresh_sidebar_ads( $class = 'ads--aside' ) {
 	if ( empty( $ads['sidebar'] ) ) {
 		return;
 	}
-	echo '<div class="ads ' . esc_attr( $class ) . '" aria-label="تبلیغات"><span class="ads__title">تبلیغات</span>';
+	echo '<div class="ads ' . esc_attr( $class ) . '">';
 	foreach ( $ads['sidebar'] as $ad ) {
 		echo negaresh_ad_link( $ad ); // phpcs:ignore
 	}
@@ -97,7 +97,7 @@ function negaresh_partner_banner( $key ) {
 	}
 	list( $file, $still, $alt ) = $all[ $key ];
 	$base = get_template_directory_uri() . '/assets/partners/';
-	return '<div class="promo"><span class="promo__label">تبلیغ</span><a class="promo__link" href="' . esc_url( NEGARESH_CHARISMA_REF ) . '" target="_blank" rel="sponsored nofollow noopener"><picture>'
+	return '<div class="promo"><a class="promo__link" href="' . esc_url( NEGARESH_CHARISMA_REF ) . '" target="_blank" rel="sponsored nofollow noopener"><picture>'
 		. ( $still ? '<source media="(prefers-reduced-motion: reduce)" srcset="' . esc_url( $base . $still ) . '">' : '' )
 		. '<img src="' . esc_url( $base . $file ) . '" alt="' . esc_attr( $alt ) . '" width="1632" height="612" loading="lazy" decoding="async"></picture></a></div>';
 }

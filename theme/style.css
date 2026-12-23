@@ -712,7 +712,6 @@ h1, h2, .hub-hero__title, .hero__title, .spotlight__title, .card__title { text-w
 
 /* ---- Referral banner (end of articles, partners landing) ---- */
 .promo { margin-top: 40px; }
-.promo__label { display: block; margin-bottom: 6px; padding: 0 4px; font-size: 12px; color: var(--text-2); }
 .promo__link { display: block; border-radius: var(--r-md); overflow: hidden; border: 1px solid var(--border); }
 .promo img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 3; object-fit: cover; }
 
@@ -769,4 +768,15 @@ h1, h2, .hub-hero__title, .hero__title, .spotlight__title, .card__title { text-w
 	.cp-table th, .cp-table td { padding: 14px 16px; font-size: 15px; }
 	.promo__link { border-radius: 16px; }
 	.promo { margin-top: 32px; }
+}
+
+/* Header: five menu items stay on one line between the phone menu (900px) and full desktop. */
+@media (min-width: 901px) {
+	.brand, .site-header .nav a, .site-header__end .btn { white-space: nowrap; }
+}
+@media (min-width: 901px) and (max-width: 1140px) {
+	.site-header { gap: 8px; }
+	.site-header .brand { padding-inline: 8px; font-size: 18px; }
+	.site-header .nav a { font-size: 14px; padding-inline: 8px; }
+	.site-header__end .btn { padding: 0 16px; font-size: 14px; }
 }
