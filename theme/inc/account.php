@@ -245,6 +245,17 @@ function negaresh_acc_from_shop() {
 	}
 }
 
+// On those inner pages the shop's own menu shrinks to the two entries our panel does not have.
+add_filter( 'woocommerce_account_menu_items', function ( $items ) {
+	return 'live' === negaresh_acc_mode() ? array( 'dashboard' => 'بازگشت به پنل من', 'edit-address' => 'نشانی' ) : $items;
+}, 99 );
+
+add_action( 'wp_enqueue_scripts', function () {
+	if ( 'live' === negaresh_acc_mode() && function_exists( 'is_account_page' ) && is_account_page() ) {
+		wp_add_inline_style( 'negaresh-stage', '.woocommerce-account .woocommerce-MyAccount-navigation,.woocommerce-account .woocommerce-MyAccount-content{float:none;width:100%}.woocommerce-MyAccount-navigation ul{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 32px;padding:0;list-style:none}.woocommerce-MyAccount-navigation li{margin:0;padding:0}.woocommerce-MyAccount-navigation li::before{content:none}.woocommerce-MyAccount-navigation li a{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:99px;background:var(--blue-soft);color:var(--blue-d);font-size:15px;font-weight:600;text-decoration:none}.woocommerce-MyAccount-navigation li a:hover{background:var(--blue-soft-h)}.woocommerce-MyAccount-content .button{margin:4px}' );
+	}
+}, 20 );
+
 /* ---- WordPress's own sign-in links -------------------------------------------------------------- */
 
 // wp-login.php stays as the administrator's own door (and the way back in if this panel is ever switched off).
