@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'NEGARESH_VERSION', '0.4.0' );
+define( 'NEGARESH_VERSION', '0.5.0' );
 
 require_once get_template_directory() . '/inc/ads.php';
 
@@ -581,4 +581,58 @@ function negaresh_primary_menu() {
 		echo '<li><a href="' . esc_url( $it[1] ) . '">' . esc_html( $it[0] ) . '</a></li>';
 	}
 	echo '</ul>';
+}
+
+/**
+ * Splits a w x h board into one tile per count, the way market maps do: more articles, bigger tile.
+ * Takes counts from largest to smallest; returns x (from the right), y, width and height in percent.
+ */
+function negaresh_treemap( $counts, $w, $h ) {
+	$sizes = array();
+	foreach ( $counts as $c ) {
+		$sizes[] = pow( max( 1, (int) $c ), 0.8 );   // softened, so the smallest topic keeps a readable tile
+	}
+	$scale = $sizes ? $w * $h / array_sum( $sizes ) : 0;
+	$worst = function ( $row, $side ) {
+		$sum = array_sum( $row );
+		return max( $side * $side * max( $row ) / ( $sum * $sum ), $sum * $sum / ( $side * $side * min( $row ) ) );
+	};
+	$out = array();
+	$x   = 0;
+	$y   = 0;
+	$rw  = $w;
+	$rh  = $h;
+	$i   = 0;
+	$n   = count( $sizes );
+	while ( $i < $n ) {
+		$side = min( $rw, $rh );
+		$row  = array( $sizes[ $i ] * $scale );
+		$i++;
+		while ( $i < $n ) {
+			$next = array_merge( $row, array( $sizes[ $i ] * $scale ) );
+			if ( $worst( $next, $side ) > $worst( $row, $side ) ) {
+				break;
+			}
+			$row = $next;
+			$i++;
+		}
+		$sum  = array_sum( $row );
+		$wide = $rw >= $rh;                       // wide space left: stack this group as a column
+		$deep = $sum / $side;
+		$at   = 0;
+		foreach ( $row as $area ) {
+			$len   = $area / $deep;
+			$box   = $wide ? array( $x, $y + $at, $deep, $len ) : array( $x + $at, $y, $len, $deep );
+			$out[] = array( round( $box[0] / $w * 100, 3 ), round( $box[1] / $h * 100, 3 ), round( $box[2] / $w * 100, 3 ), round( $box[3] / $h * 100, 3 ) );
+			$at   += $len;
+		}
+		if ( $wide ) {
+			$x  += $deep;
+			$rw -= $deep;
+		} else {
+			$y  += $deep;
+			$rh -= $deep;
+		}
+	}
+	return $out;
 }
