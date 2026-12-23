@@ -118,13 +118,13 @@ $tabs  = array(
 	'comments' => array( 'نظرهای من', 'نظرها', $n_cm ),
 	'profile'  => array( 'حساب من', 'حساب', 0 ),
 );
-$s     = negaresh_acc_in( 's', 'get' );
+$s     = negaresh_acc_in( 'tab', 'get' );
 $s     = isset( $tabs[ $s ] ) ? $s : 'home';
 $url   = function ( $k ) {
-	return esc_url( negaresh_acc_url( 'home' === $k ? array() : array( 's' => $k ) ) );
+	return esc_url( negaresh_acc_url( 'home' === $k ? array() : array( 'tab' => $k ) ) );
 };
 $form  = function ( $do, $s = 'home', $attr = '' ) {
-	echo '<form method="post" action="' . esc_url( negaresh_acc_url( 'home' === $s ? array() : array( 's' => $s ) ) ) . '"' . $attr . '><input type="hidden" name="do" value="' . esc_attr( $do ) . '"><input type="hidden" name="_n" value="' . esc_attr( wp_create_nonce( 'negaresh_acc_' . $do ) ) . '">'; // phpcs:ignore
+	echo '<form method="post" action="' . esc_url( negaresh_acc_url( 'home' === $s ? array() : array( 'tab' => $s ) ) ) . '"' . $attr . '><input type="hidden" name="do" value="' . esc_attr( $do ) . '"><input type="hidden" name="_n" value="' . esc_attr( wp_create_nonce( 'negaresh_acc_' . $do ) ) . '">'; // phpcs:ignore
 };
 $card  = function ( $id, $remove = false ) use ( $form ) {
 	$cat = negaresh_primary_category( $id );
@@ -192,7 +192,7 @@ $leads = array(
 				<?php endif; ?>
 
 				<section class="acc-stats" aria-label="آمار حساب">
-					<div><b><?php echo esc_html( negaresh_num( $days ) ); ?></b><span>روز همراهی</span></div>
+					<div><b><?php echo esc_html( negaresh_fa_digits( $days ) ); ?></b><span>روز همراهی</span></div>
 					<a href="<?php echo $url( 'saved' ); // phpcs:ignore ?>"><b><?php echo esc_html( negaresh_num( count( $saved ) ) ); ?></b><span>مقاله‌ی ذخیره‌شده</span></a>
 					<a href="<?php echo $url( 'comments' ); // phpcs:ignore ?>"><b><?php echo esc_html( negaresh_num( $n_cm ) ); ?></b><span>نظر ثبت‌شده</span></a>
 					<a href="<?php echo $url( 'courses' ); // phpcs:ignore ?>"><b><?php echo esc_html( negaresh_num( count( $shop['orders'] ) ) ); ?></b><span>سفارش</span></a>

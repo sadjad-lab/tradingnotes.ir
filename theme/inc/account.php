@@ -249,7 +249,7 @@ function negaresh_acc_from_shop() {
 
 // wp-login.php stays as the administrator's own door (and the way back in if this panel is ever switched off).
 add_filter( 'login_url', function ( $url, $redirect ) {
-	if ( 'live' !== negaresh_acc_mode() || false !== strpos( (string) $redirect, 'wp-admin' ) ) {
+	if ( 'live' !== negaresh_acc_mode() || is_admin() || false !== strpos( (string) $redirect, 'wp-admin' ) ) {
 		return $url;
 	}
 	return negaresh_acc_url( $redirect ? array( 'next' => $redirect ) : array() );
@@ -583,7 +583,7 @@ function negaresh_acc_member_post() {
 			$in = isset( $_POST['topics'] ) && is_array( $_POST['topics'] ) ? array_map( 'intval', $_POST['topics'] ) : array(); // phpcs:ignore
 			update_user_meta( $uid, 'negaresh_topics', array_values( array_intersect( array_keys( negaresh_acc_topics() ), $in ) ) );
 		}
-		negaresh_acc_go( 'profile' === $do ? array( 's' => 'profile', 'msg' => 'saved' ) : array( 'msg' => 'saved' ) );
+		negaresh_acc_go( 'profile' === $do ? array( 'tab' => 'profile', 'msg' => 'saved' ) : array( 'msg' => 'saved' ) );
 	}
 
 	if ( 'password' === $do ) {
@@ -600,24 +600,24 @@ function negaresh_acc_member_post() {
 		if ( is_wp_error( $r ) ) {
 			return array( 'رمز عوض نشد. دوباره امتحان کنید.' );
 		}
-		negaresh_acc_go( array( 's' => 'profile', 'msg' => 'pwd' ) );
+		negaresh_acc_go( array( 'tab' => 'profile', 'msg' => 'pwd' ) );
 	}
 
 	if ( 'sendreset' === $do ) {
 		if ( ! negaresh_acc_limit( 'forgot|' . $uid, 3, 60 ) ) {
 			negaresh_acc_send_reset( $user );
 		}
-		negaresh_acc_go( array( 's' => 'profile', 'msg' => 'sent' ) );
+		negaresh_acc_go( array( 'tab' => 'profile', 'msg' => 'sent' ) );
 	}
 
 	if ( 'others' === $do ) {
 		WP_Session_Tokens::get_instance( $uid )->destroy_others( wp_get_session_token() );
-		negaresh_acc_go( array( 's' => 'profile', 'msg' => 'others' ) );
+		negaresh_acc_go( array( 'tab' => 'profile', 'msg' => 'others' ) );
 	}
 
 	if ( 'unsave' === $do ) {
 		update_user_meta( $uid, 'negaresh_saved', array_values( array_diff( negaresh_acc_saved( $uid ), array( (int) negaresh_acc_in( 'id' ) ) ) ) );
-		negaresh_acc_go( array( 's' => 'saved', 'msg' => 'unsaved' ) );
+		negaresh_acc_go( array( 'tab' => 'saved', 'msg' => 'unsaved' ) );
 	}
 
 	return array( 'درخواست نامعتبر بود.' );
