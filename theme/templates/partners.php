@@ -24,7 +24,7 @@ $rate = array(
 <main id="content" class="lp cp">
 	<div class="container">
 
-		<header class="cp-hero">
+		<header class="cp-hero stage">
 			<div class="cp-hero__text">
 				<h1><span>معرفی کن، کمیسیون بگیر</span> <span>با <span class="hl">کاریزما پارتنرز</span></span></h1>
 				<p>لینک اختصاصی‌ات را بساز و طرح‌ها، صندوق‌ها و خدمات کارگزاری کاریزما را معرفی کن. برای هر مشتری تازه‌ای که فعال شود، تا <b>۳۰۰ هزار تومان</b> پاداش می‌گیری و از فعالیت‌های بعدی‌اش هم کمیسیون حساب می‌شود.</p>

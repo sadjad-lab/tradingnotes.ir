@@ -38,13 +38,12 @@ while ( have_posts() ) :
 	);
 	?>
 	<main id="content" class="contact">
-		<div class="glow" aria-hidden="true"></div>
-		<section class="hub-hero hub-hero--center container">
-			<div class="hub-hero__text">
+		<section class="stage">
+			<div class="stage__in">
 				<?php negaresh_breadcrumbs(); ?>
 				<span class="tag tag--warm">ارتباط با ما</span>
-				<h1 class="hub-hero__title"><?php the_title(); ?></h1>
-				<p class="hub-hero__lead">پیشنهاد، پرسش یا درخواست همکاری داری؟ از هر راهی که راحت‌تری برایمان بنویس.</p>
+				<h1><?php the_title(); ?></h1>
+				<p class="stage__lead">پیشنهاد، پرسش یا درخواست همکاری داری؟ از هر راهی که راحت‌تری برایمان بنویس.</p>
 			</div>
 		</section>
 

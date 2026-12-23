@@ -1,26 +1,36 @@
 (function () {
 	'use strict';
 
+	// Header panels: the phone menu and the search field. One at a time; Escape or a tap outside closes them.
+	var header = document.getElementById('site-header');
 	var btn = document.getElementById('menu-btn');
 	var nav = document.getElementById('site-nav');
-	if (btn && nav) {
-		btn.addEventListener('click', function () {
-			var open = nav.classList.toggle('is-open');
-			btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-		});
-	}
-
-	// Header search: one button opens the field under the bar; Escape closes it.
 	var sBtn = document.getElementById('search-btn');
 	var sForm = document.getElementById('site-search');
+	var showMenu = function (open) {
+		if (!btn || !nav) { return; }
+		nav.classList.toggle('is-open', open);
+		btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+	};
+	var showSearch = function (open) {
+		if (!sBtn || !sForm) { return; }
+		sForm.hidden = !open;
+		sBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+		if (open) { sForm.querySelector('input').focus(); }
+	};
+	if (btn && nav) {
+		btn.addEventListener('click', function () { showSearch(false); showMenu(!nav.classList.contains('is-open')); });
+	}
 	if (sBtn && sForm) {
-		var showSearch = function (open) {
-			sForm.hidden = !open;
-			sBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-			if (open) { sForm.querySelector('input').focus(); }
-		};
-		sBtn.addEventListener('click', function () { showSearch(sForm.hidden); });
-		sForm.addEventListener('keydown', function (e) { if (e.key === 'Escape') { showSearch(false); sBtn.focus(); } });
+		sBtn.addEventListener('click', function () { showMenu(false); showSearch(sForm.hidden); });
+	}
+	if (header) {
+		header.addEventListener('keydown', function (e) {
+			if (e.key !== 'Escape') { return; }
+			if (sForm && !sForm.hidden) { showSearch(false); sBtn.focus(); }
+			if (nav && nav.classList.contains('is-open')) { showMenu(false); btn.focus(); }
+		});
+		document.addEventListener('click', function (e) { if (!header.contains(e.target)) { showMenu(false); showSearch(false); } });
 	}
 
 	// Back-to-top button.

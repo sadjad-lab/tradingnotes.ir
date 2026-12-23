@@ -1,7 +1,7 @@
 <?php
 /**
  * Single article.
- * Head, cover image, body and comments share one column so every edge lines up.
+ * Title, meta and cover open on the dark stage; body and comments follow on the light reading surface.
  * The sidebar holds the table of contents and the advertising / referral boxes.
  */
 if ( ! defined( 'ABSPATH' ) ) {
@@ -25,6 +25,27 @@ while ( have_posts() ) :
 	$initial           = $author ? mb_substr( $author, 0, 1 ) : 'ن';
 	?>
 	<main id="content" class="article-page">
+		<div class="stage stage--article<?php echo has_post_thumbnail() ? '' : ' no-cover'; ?>">
+			<header class="article-head">
+				<?php negaresh_breadcrumbs(); ?>
+				<?php if ( $cat ) : ?><a class="tag tag--soft" href="<?php echo esc_url( get_category_link( $cat ) ); ?>"><?php echo esc_html( $cat->name ); ?></a><?php endif; ?>
+				<h1 class="article-head__title"><?php the_title(); ?></h1>
+				<?php if ( has_excerpt() ) : ?><p class="article-head__lead"><?php echo esc_html( get_the_excerpt() ); ?></p><?php endif; ?>
+				<div class="article-meta">
+					<span class="meta-pill meta-pill--author"><span class="avatar" aria-hidden="true"><?php echo esc_html( $initial ); ?></span><b><?php echo esc_html( $author ); ?></b></span>
+					<span class="meta-pill"><?php echo negaresh_icon( 'calendar', 16, 'currentColor' ); // phpcs:ignore ?><time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( $published ); ?></time></span>
+					<?php if ( $modified !== $published ) : ?><span class="meta-pill"><?php echo negaresh_icon( 'refresh', 16, 'currentColor' ); // phpcs:ignore ?>به‌روزرسانی: <?php echo esc_html( $modified ); ?></span><?php endif; ?>
+					<span class="meta-pill"><?php echo negaresh_icon( 'clock', 16, 'currentColor' ); // phpcs:ignore ?><?php echo esc_html( negaresh_num( negaresh_reading_minutes() ) ); ?> دقیقه مطالعه</span>
+				</div>
+			</header>
+
+			<?php if ( has_post_thumbnail() ) : ?>
+				<figure class="article-cover">
+					<?php the_post_thumbnail( 'large', array( 'fetchpriority' => 'high', 'loading' => 'eager' ) ); ?>
+				</figure>
+			<?php endif; ?>
+		</div>
+
 		<div class="article-layout container<?php echo $has_aside ? ' has-toc' : ''; ?>">
 			<?php if ( $has_aside ) : ?>
 				<aside class="article-aside" aria-label="کنار مقاله">
@@ -41,25 +62,6 @@ while ( have_posts() ) :
 			<?php endif; ?>
 
 			<div class="article-main">
-				<header class="article-head">
-					<?php negaresh_breadcrumbs(); ?>
-					<?php if ( $cat ) : ?><a class="tag tag--soft" href="<?php echo esc_url( get_category_link( $cat ) ); ?>"><?php echo esc_html( $cat->name ); ?></a><?php endif; ?>
-					<h1 class="article-head__title"><?php the_title(); ?></h1>
-					<?php if ( has_excerpt() ) : ?><p class="article-head__lead"><?php echo esc_html( get_the_excerpt() ); ?></p><?php endif; ?>
-					<div class="article-meta">
-						<span class="meta-pill meta-pill--author"><span class="avatar" aria-hidden="true"><?php echo esc_html( $initial ); ?></span><b><?php echo esc_html( $author ); ?></b></span>
-						<span class="meta-pill"><?php echo negaresh_icon( 'calendar', 16, 'currentColor' ); // phpcs:ignore ?><time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( $published ); ?></time></span>
-						<?php if ( $modified !== $published ) : ?><span class="meta-pill"><?php echo negaresh_icon( 'refresh', 16, 'currentColor' ); // phpcs:ignore ?>به‌روزرسانی: <?php echo esc_html( $modified ); ?></span><?php endif; ?>
-						<span class="meta-pill"><?php echo negaresh_icon( 'clock', 16, 'currentColor' ); // phpcs:ignore ?><?php echo esc_html( negaresh_num( negaresh_reading_minutes() ) ); ?> دقیقه مطالعه</span>
-					</div>
-				</header>
-
-				<?php if ( has_post_thumbnail() ) : ?>
-					<figure class="article-cover">
-						<?php the_post_thumbnail( 'large', array( 'fetchpriority' => 'high', 'loading' => 'eager' ) ); ?>
-					</figure>
-				<?php endif; ?>
-
 				<article <?php post_class( 'prose' ); ?>>
 					<?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput -- core the_content output. ?>
 					<?php wp_link_pages(); ?>
