@@ -73,3 +73,45 @@ function negaresh_sidebar_ads( $class = 'ads--aside' ) {
 	}
 	echo '</div>';
 }
+
+/* ---- Charisma referral banners (images in assets/partners) ---- */
+
+define( 'NEGARESH_CHARISMA_REF', 'https://l.charisma.ir/9anc' );
+
+/** key => file, still frame for visitors who prefer reduced motion, alt text. */
+function negaresh_partner_banners() {
+	return array(
+		'reward'   => array( 'reward.gif', 'reward-still.webp', '۳۰۰ هزار تومان پاداش با معرفی و شروع فعالیت هر کاربر جدید در کاریزما پارتنرز' ),
+		'income'   => array( 'income.gif', 'income-still.webp', 'از خرید و فعالیت مشتری‌هایی که معرفی کردی کمیسیون بگیر؛ کاریزما پارتنرز' ),
+		'products' => array( 'products.gif', 'products-still.webp', 'از طلا و نقره تا درآمد ثابت؛ مشاهده‌ی محصولات کاریزما' ),
+		'club'     => array( 'club.gif', 'club-still.webp', 'کاریزما کلاب؛ کارمزد کمتر و درآمد بیشتر' ),
+		'loan'     => array( 'loan.gif', 'loan-still.webp', 'تا ۳ میلیارد وام نقدی بدون ضامن، به پشتوانه‌ی صندوق‌های ETF و طرح‌های سرمایه‌گذاری کاریزما' ),
+		'pay'      => array( 'pay.webp', '', 'کاریزما پی؛ تا ۵۰ میلیون اعتبار بدون ضامن و چک' ),
+	);
+}
+
+function negaresh_partner_banner( $key ) {
+	$all = negaresh_partner_banners();
+	if ( empty( $all[ $key ] ) ) {
+		return '';
+	}
+	list( $file, $still, $alt ) = $all[ $key ];
+	$base = get_template_directory_uri() . '/assets/partners/';
+	return '<div class="promo"><span class="promo__label">تبلیغ</span><a class="promo__link" href="' . esc_url( NEGARESH_CHARISMA_REF ) . '" target="_blank" rel="sponsored nofollow noopener"><picture>'
+		. ( $still ? '<source media="(prefers-reduced-motion: reduce)" srcset="' . esc_url( $base . $still ) . '">' : '' )
+		. '<img src="' . esc_url( $base . $file ) . '" alt="' . esc_attr( $alt ) . '" width="1632" height="612" loading="lazy" decoding="async"></picture></a></div>';
+}
+
+/** One banner at the end of every article: picked by topic, then spread evenly by post id (so cached pages stay stable). */
+function negaresh_article_banner( $post_id, $cat_id = 0 ) {
+	if ( ! negaresh_ads_allowed() ) {
+		return '';
+	}
+	$pools = array(
+		149 => array( 'products', 'loan', 'reward' ),   // funds
+		88  => array( 'club', 'loan', 'income' ),       // Tehran stock market
+		61  => array( 'pay', 'loan', 'products' ),      // economy
+	);
+	$pool = isset( $pools[ $cat_id ] ) ? $pools[ $cat_id ] : array( 'reward', 'products', 'income', 'club', 'pay', 'loan' );
+	return negaresh_partner_banner( $pool[ $post_id % count( $pool ) ] );
+}

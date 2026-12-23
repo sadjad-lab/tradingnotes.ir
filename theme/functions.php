@@ -218,6 +218,12 @@ add_filter( 'template_include', function ( $template ) {
 			return $file;
 		}
 	}
+	if ( is_page( 'charisma-partners' ) ) { // referral landing
+		$file = get_theme_file_path( 'templates/partners.php' );
+		if ( file_exists( $file ) ) {
+			return $file;
+		}
+	}
 	if ( is_page( 418 ) ) { // تماس با ما
 		$file = get_theme_file_path( 'templates/contact.php' );
 		if ( file_exists( $file ) ) {

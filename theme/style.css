@@ -709,3 +709,64 @@ h1, h2, .hub-hero__title, .hero__title, .spotlight__title, .card__title { text-w
 	.lp-hero h1 { font-size: 30px; }
 	.lp-grid > * { flex-basis: 100%; }
 }
+
+/* ---- Referral banner (end of articles, partners landing) ---- */
+.promo { margin-top: 40px; }
+.promo__label { display: block; margin-bottom: 6px; padding: 0 4px; font-size: 12px; color: var(--text-2); }
+.promo__link { display: block; border-radius: var(--r-md); overflow: hidden; border: 1px solid var(--border); }
+.promo img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 3; object-fit: cover; }
+
+/* ---- Charisma Partners landing (templates/partners.php) ---- */
+.cp-hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 48px; align-items: center; margin-top: 56px; }
+.cp-hero h1 { font-size: 44px; line-height: 1.55; font-weight: 800; text-wrap: balance; }
+.cp-hero h1 > span { display: block; }
+.cp-hero p { margin: 18px 0 0; color: var(--text-3); font-size: 18px; line-height: 2.1; }
+.cp-hero .lp-hero__cta { justify-content: flex-start; margin-top: 28px; }
+.cp-hero__img { display: block; width: 100%; height: auto; }
+.cp-hero .cp-note, .cp-note { margin: 16px 0 0; color: var(--text-2); font-size: 14px; line-height: 2; }
+.cp-note a { color: var(--blue); text-decoration: underline; text-underline-offset: 4px; }
+.cp-note--center { text-align: center; }
+.cp-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.cp-pay { border-radius: var(--r-lg); padding: 32px; }
+.cp-pay h3 { font-size: 19px; font-weight: 800; }
+.cp-pay p { margin: 12px 0 0; color: var(--text-2); line-height: 2.1; }
+.cp-pay .cp-pay__num { font-size: 32px; font-weight: 800; line-height: 1.6; color: var(--accent-d); }
+.cp-pay__num small { display: inline-block; font-size: 15px; font-weight: 500; color: var(--text-2); }
+.cp .section > .promo { max-width: 900px; margin-inline: auto; }
+.cp-table { border-radius: var(--r-lg); overflow-x: auto; }
+.cp-table table { width: 100%; border-collapse: collapse; font-size: 16px; }
+.cp-table th, .cp-table td { padding: 16px 24px; text-align: start; border-bottom: 1px solid var(--border); }
+.cp-table thead th { font-size: 14px; font-weight: 600; color: var(--text-2); white-space: nowrap; }
+.cp-table tbody th { font-weight: 700; }
+.cp-table tbody tr:last-child > * { border-bottom: 0; }
+.cp-table__max { font-weight: 800; color: var(--accent-d); white-space: nowrap; }
+.cp-steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+.cp-steps li { counter-increment: s; display: flex; flex-direction: column; gap: 8px; padding-top: 20px; border-top: 3px solid var(--accent-soft); }
+.cp-steps li::before { content: counter(s, persian); font-size: 28px; font-weight: 800; line-height: 1.2; color: var(--accent-d); }
+.cp-steps b { font-size: 18px; }
+.cp-steps span { color: var(--text-2); line-height: 2; }
+.cp-cta { margin-top: 36px; text-align: center; }
+.cp-callout { max-width: 900px; margin: 24px auto 0; padding: 24px 28px; border-radius: var(--r-md); background: var(--accent-tint); border: 1px solid var(--accent-soft); line-height: 2.2; }
+.cp-tools { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; text-align: center; }
+.cp-tool img { display: block; height: 96px; width: auto; margin: 0 auto 14px; }
+.cp-tool h3 { font-size: 18px; font-weight: 800; }
+.cp-tool p { margin: 6px 0 0; color: var(--text-2); line-height: 2; }
+.cp-end { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 48px 24px; border-radius: var(--r-xl); text-align: center; }
+.cp-end h2 { font-size: 30px; font-weight: 800; }
+.cp-end p { margin: 0 0 8px; color: var(--text-2); max-width: 520px; line-height: 2.1; }
+@media (max-width: 900px) {
+	.cp-hero { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 40px; }
+	.cp-hero__img { max-width: 420px; margin-inline: auto; }
+	.cp-steps, .cp-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+	.cp-hero h1 { font-size: 30px; }
+	.cp-hero p { font-size: 17px; }
+	.cp-two, .cp-steps { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+	.cp-tools { gap: 28px 16px; }
+	.cp-pay { padding: 24px 20px; }
+	.cp-pay .cp-pay__num { font-size: 27px; }
+	.cp-table th, .cp-table td { padding: 14px 16px; font-size: 15px; }
+	.promo__link { border-radius: 16px; }
+	.promo { margin-top: 32px; }
+}

@@ -65,6 +65,8 @@ while ( have_posts() ) :
 					<?php wp_link_pages(); ?>
 				</article>
 
+				<?php echo negaresh_article_banner( $post_id, $cat ? (int) $cat->term_id : 0 ); // phpcs:ignore ?>
+
 				<?php negaresh_sidebar_ads( 'ads--inline' ); ?>
 
 				<?php if ( comments_open() || get_comments_number() ) : ?>
