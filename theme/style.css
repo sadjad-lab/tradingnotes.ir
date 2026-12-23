@@ -3,7 +3,7 @@ Theme Name: Negaresh Moamelegar
 Theme URI: https://tradingnotes.ir
 Author: Negaresh Moamelegar
 Description: قالب اختصاصی سایت نگرش معامله‌گر؛ تم روشن (پیش‌فرض) و تاریک با دکمه‌ی هدر. فقط ظاهر را عوض می‌کند و محتوا، آدرس‌ها و سئو را دست نمی‌زند.
-Version: 0.6.0
+Version: 0.6.1
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: negaresh
@@ -854,6 +854,9 @@ h1, h2, .hub-hero__title, .hero__title, .spotlight__title, .card__title { text-w
 	.ft__nav { grid-template-rows: repeat(2, 44px); }
 }
 
+.woocommerce .woocommerce-breadcrumb, .woocommerce .woocommerce-breadcrumb a { color: var(--text-2); }
+.admin-bar .skip:not(:focus) { top: -120px; }
+
 /* =====================================================================
    Theme button (header) and the dark theme.
    Light is the default. header.php sets data-theme="dark" on <html> before
@@ -896,8 +899,56 @@ html:not(.can-switch) .theme-btn { display: none; }
 [data-theme="dark"] .hub-hero__art svg { filter: none; }
 [data-theme="dark"] .glass-btn:not(.glass-btn--warm) { color: var(--text); background: rgba(150,178,255,.1); border-color: var(--border); box-shadow: none; }
 [data-theme="dark"] .glass-btn:not(.glass-btn--warm):hover { background: rgba(150,178,255,.2); }
-/* Colours typed inside article texts were picked for white paper */
-[data-theme="dark"] .prose :where([style*="color"]):not(a, .btn, .btn *) { color: inherit !important; background-color: transparent !important; }
+/* Colours typed inside article texts were picked for white paper: text follows the theme, boxes become soft tints */
+[data-theme="dark"] .prose [style*="color"]:not(a) { color: inherit !important; }
+[data-theme="dark"] .prose [style*="background"]:not(a) { background-color: rgba(150,178,255,.09) !important; }
+[data-theme="dark"] .prose [style*="gradient"]:not(a) { background-image: linear-gradient(135deg, #14284F, #1B3768) !important; }
+[data-theme="dark"] .prose a[style*="color"]:not([style*="background"], [style*="border"]) { color: var(--blue) !important; }
+[data-theme="dark"] .prose [style*="border"]:not(a) { border-color: var(--border) !important; }
+[data-theme="dark"] .prose [style*="border-right"]:not(a) { border-right-color: var(--accent) !important; }
+/* Tables, including the ones that bring their own styles */
+[data-theme="dark"] .prose table { background: var(--surface) !important; border-color: var(--border) !important; }
+[data-theme="dark"] .prose :is(th, td) { border-color: var(--border) !important; }
+[data-theme="dark"] .prose th { background: var(--blue-soft) !important; color: var(--text) !important; }
+[data-theme="dark"] .prose td { background-color: transparent !important; color: var(--read) !important; }
+[data-theme="dark"] .prose td:first-child { color: var(--text) !important; }
+[data-theme="dark"] .prose tbody tr { background-color: transparent !important; }
+[data-theme="dark"] .prose tbody tr:nth-child(even) { background-color: rgba(150,178,255,.05) !important; }
+[data-theme="dark"] .prose :is(.good, .adv-title, .highlight-cell) { color: #7FE3A6 !important; }
+[data-theme="dark"] .prose :is(.bad, .dis-title) { color: #FFA3A3 !important; }
+[data-theme="dark"] .prose :is(.highlight-box, .quote-box, .faq-section) { background: var(--blue-soft) !important; border-color: var(--border) !important; }
+[data-theme="dark"] .article-container :is(h1, h2) { color: var(--text) !important; }
+/* Small calculators inside articles */
+[data-theme="dark"] .prose :is(.tncm, .tnfb, .tnfu, .tnfs, .tnfx, .tnma) { background: var(--surface); border-color: var(--border); color: var(--text); }
+[data-theme="dark"] .prose :is(.tncm, .tnfb, .tnfu, .tnfs, .tnfx, .tnma) :is(label, span, p:last-child:not([class*="-h"])) { color: var(--text-2); }
+[data-theme="dark"] .prose :is(.tncm, .tnfb, .tnfu, .tnfs, .tnfx, .tnma) :is(input, select, textarea) { background: var(--bg); border-color: var(--field-line); color: var(--text); }
+[data-theme="dark"] .prose :is(.tncm, .tnfb, .tnfu, .tnfs, .tnfx, .tnma) :is(p, div) { border-color: var(--border); }
+[data-theme="dark"] .prose :is(.tncm-o, .tnfu-o) .g, [data-theme="dark"] .prose .tnfb-t b.k { color: #7FE3A6; }
+[data-theme="dark"] .prose :is(.tncm-o, .tnfu-o) .r, [data-theme="dark"] .prose .tnfs-o .t b { color: #FFA3A3; }
+[data-theme="dark"] .prose .tnfx-r i { background: var(--blue-soft); color: var(--text); }
+[data-theme="dark"] .prose .tnfx-r.on i { background: #12402A; color: #A7F3C5; }
+/* Glossary page (its styles travel with the page) */
+[data-theme="dark"] .page-id-5149 .prose { color: var(--read) !important; }
+[data-theme="dark"] .page-id-5149 .prose > p:first-child, [data-theme="dark"] .tng :is(.tng-c, dd) { color: var(--text-2) !important; }
+[data-theme="dark"] .page-id-5149 .prose > p:first-child strong, [data-theme="dark"] .tng { color: var(--text) !important; }
+[data-theme="dark"] .tng :is(.tng-t, .tng-i) { background: var(--surface); border-color: var(--border); box-shadow: none; }
+[data-theme="dark"] .tng .tng-i:hover { border-color: var(--hover-line); }
+[data-theme="dark"] .tng .tng-i:target, [data-theme="dark"] .tng .tng-t input:focus { border-color: var(--blue); box-shadow: 0 0 0 4px var(--blue-soft); }
+[data-theme="dark"] .tng .tng-t input { background: var(--bg); border-color: var(--field-line); color: var(--text); }
+[data-theme="dark"] .tng .tng-t input::placeholder { color: var(--text-2); }
+[data-theme="dark"] .tng .tng-f button { background: var(--surface); border-color: var(--field-line); color: var(--text-3); }
+[data-theme="dark"] .tng .tng-f button:hover { border-color: var(--hover-line); color: var(--accent-d); }
+[data-theme="dark"] .tng .tng-f button[aria-pressed=true] { background: var(--fill); border-color: var(--fill); color: #fff; }
+[data-theme="dark"] .tng .tng-a { border-color: var(--border); }
+[data-theme="dark"] .tng .tng-a a, [data-theme="dark"] .tng dt span { background: var(--blue-soft); color: var(--blue-d); }
+[data-theme="dark"] .tng .tng-a a:hover { background: var(--fill); color: #fff; }
+[data-theme="dark"] .tng .tng-s h3 { color: var(--blue); }
+[data-theme="dark"] .tng .tng-s h3::before { background: linear-gradient(to right, #3A5596, transparent); }
+[data-theme="dark"] .tng .tng-s h3::after { background: linear-gradient(to left, #3A5596, transparent); }
+[data-theme="dark"] .tng dd a { color: var(--accent-d); }
+/* Webinar box and cart */
+[data-theme="dark"] :is(.aani-woocommerce, .aani-woocommerce .aa-title, .aani-woocommerce .aa-description, .aani-woocommerce label) { color: var(--text) !important; }
+[data-theme="dark"] .woocommerce a.remove { color: #FFA3A3 !important; }
 /* WooCommerce ships light boxes */
 [data-theme="dark"] .select2-container--default .select2-selection--single, [data-theme="dark"] .select2-dropdown { background: var(--surface); border-color: var(--border); color: var(--text); }
 [data-theme="dark"] .select2-container--default .select2-selection--single .select2-selection__rendered { color: var(--text); }

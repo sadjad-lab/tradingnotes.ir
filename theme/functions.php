@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'NEGARESH_VERSION', '0.6.0' );
+define( 'NEGARESH_VERSION', '0.6.1' );
 
 require_once get_template_directory() . '/inc/ads.php';
 
