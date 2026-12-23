@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'NEGARESH_VERSION', '0.5.0' );
+define( 'NEGARESH_VERSION', '0.6.0' );
 
 require_once get_template_directory() . '/inc/ads.php';
 
@@ -31,7 +31,7 @@ add_action( 'after_setup_theme', function () {
 add_action( 'wp_enqueue_scripts', function () {
 	$dir = get_template_directory();
 	wp_enqueue_style( 'negaresh-style', get_stylesheet_uri(), array(), (string) filemtime( $dir . '/style.css' ) );
-	// The dark "stage" look lives in its own file, on top of style.css.
+	// The "stage" look (light and dark) lives in its own file, on top of style.css.
 	wp_enqueue_style( 'negaresh-stage', get_template_directory_uri() . '/assets/css/stage.css', array( 'negaresh-style' ), (string) filemtime( $dir . '/assets/css/stage.css' ) );
 	if ( is_front_page() ) {
 		wp_enqueue_script( 'negaresh-home', get_template_directory_uri() . '/assets/js/home.js', array(), (string) filemtime( $dir . '/assets/js/home.js' ), true );
@@ -116,7 +116,7 @@ add_filter( 'get_the_archive_title', function ( $title ) {
 define( 'NEGARESH_TELEGRAM', 'https://t.me/tradingnotes_ir' );
 
 add_action( 'wp_head', function () {
-	echo '<meta name="theme-color" content="#070C18">' . "\n";
+	echo '<meta name="theme-color" content="#EDF3FF">' . "\n";
 }, 2 );
 
 /** Telegram call-to-action card (article end, topic pages, footer). */
@@ -159,6 +159,8 @@ function negaresh_icon_path( $key ) {
 		'funds'  => 'M12 3v9h9M12 3a9 9 0 1 0 9 9',
 		'econ'   => 'M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18',
 		'psy'    => 'M12 3a5 5 0 0 0-5 5c0 1.5.6 2.5 1.5 3.5S10 13 10 15v1h4v-1c0-2 .5-2.5 1.5-3.5S17 9.5 17 8a5 5 0 0 0-5-5zM10 19h4M10.5 21h3',
+		'moon'   => 'M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z',
+		'sun'    => 'M12 7.8a4.2 4.2 0 1 0 0 8.4 4.2 4.2 0 0 0 0-8.4zM12 2.2v2.2M12 19.6v2.2M2.2 12h2.2M19.6 12h2.2M5.1 5.1l1.5 1.5M17.4 17.4l1.5 1.5M18.9 5.1l-1.5 1.5M6.6 17.4l-1.5 1.5',
 		'wallet' => 'M3 7h18v12H3zM3 7l3-3h12l3 3M16 13h2',
 		'eye'    => 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
 		'calc'   => 'M6 3h12v18H6zM9 7h6M9 12h2M13 12h2M9 16h2M13 16h2',

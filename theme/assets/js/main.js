@@ -33,6 +33,40 @@
 		document.addEventListener('click', function (e) { if (!header.contains(e.target)) { showMenu(false); showSearch(false); } });
 	}
 
+	// Light / dark. Light is the default; the choice is remembered in this browser.
+	var tBtn = document.getElementById('theme-btn');
+	var html = document.documentElement;
+	var bar0 = document.querySelector('meta[name="theme-color"]');
+	var isDark = function () { return html.getAttribute('data-theme') === 'dark'; };
+	var paint = function (dark) {
+		if (dark) { html.setAttribute('data-theme', 'dark'); } else { html.removeAttribute('data-theme'); }
+		label();
+		document.dispatchEvent(new CustomEvent('negaresh:theme'));   // home.js redraws its canvases
+	};
+	var label = function () {
+		if (bar0) { bar0.setAttribute('content', isDark() ? '#070C18' : '#EDF3FF'); }
+		if (tBtn) { tBtn.setAttribute('aria-pressed', isDark() ? 'true' : 'false'); }
+	};
+	label();
+	if (tBtn) {
+		tBtn.addEventListener('click', function () {
+			var dark = !isDark(), calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+			try { localStorage.setItem('negaresh-theme', dark ? 'dark' : 'light'); } catch (e) { /* private mode: lasts for this page */ }
+			html.classList.add('theme-swap');
+			var done = function () { html.classList.remove('theme-swap'); };
+			if (!document.startViewTransition || calm) { paint(dark); setTimeout(done, 60); return; }
+			// The new theme opens from the button, the way the lens opens the chart.
+			var b = tBtn.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
+			var r = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+			var move = document.startViewTransition(function () { paint(dark); });
+			move.ready.then(function () {
+				html.animate({ clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + r + 'px at ' + x + 'px ' + y + 'px)'] }, { duration: 620, easing: 'cubic-bezier(.4, 0, .2, 1)', pseudoElement: '::view-transition-new(root)' });
+			}, function () { /* skipped by the browser: the theme is already changed */ });
+			move.finished.then(done, done);
+		});
+		window.addEventListener('storage', function (e) { if (e.key === 'negaresh-theme') { paint(e.newValue === 'dark'); } });
+	}
+
 	// Back-to-top button.
 	var top = document.getElementById('to-top');
 	if (top) {
