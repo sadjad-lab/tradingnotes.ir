@@ -113,7 +113,7 @@ while ( have_posts() ) :
 			<div class="stage__in">
 				<?php negaresh_breadcrumbs(); ?>
 				<span class="tag tag--warm"><?php echo esc_html( $cfg['eyebrow'] ); ?></span>
-				<h1><?php echo esc_html( $h1 ); ?></h1>
+				<h1><?php echo esc_html( negaresh_nobreak( $h1 ) ); ?></h1>
 				<?php if ( $lead ) : ?><p class="stage__lead"><?php echo esc_html( $lead ); ?></p><?php endif; ?>
 				<?php if ( $featured || ( $stat_cat && ! is_wp_error( $stat_cat ) ) ) : ?>
 				<div class="stage__row">

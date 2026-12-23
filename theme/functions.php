@@ -396,6 +396,11 @@ function negaresh_fa_digits( $s ) {
 	return strtr( (string) $s, array( '0' => '۰', '1' => '۱', '2' => '۲', '3' => '۳', '4' => '۴', '5' => '۵', '6' => '۶', '7' => '۷', '8' => '۸', '9' => '۹' ) );
 }
 
+/** Keep «صندوق های» on one line: the space before a loose plural ending becomes a non-breaking one. */
+function negaresh_nobreak( $title ) {
+	return str_replace( ' های ', "\u{00A0}های ", $title );
+}
+
 /** Localised number with Persian digits and thousands separators. */
 function negaresh_num( $n ) {
 	return negaresh_fa_digits( number_format_i18n( $n ) );

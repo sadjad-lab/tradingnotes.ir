@@ -12,21 +12,20 @@ $is_term = is_category() || is_tag() || is_tax();
 $desc    = ( $is_term && ! is_paged() ) ? term_description() : '';
 global $wp_query;
 
-// The stage shows the opening sentence of that description, and the matching learning page.
-$lead = '';
-if ( $desc && preg_match( '/<p[^>]*>((?:(?!<\/p>).){60,})<\/p>/isu', $desc, $m ) ) {
-	$lead = wp_trim_words( trim( wp_strip_all_tags( $m[1] ) ), 26, '…' );
-}
-$guides = array(
-	88  => array( '/bourse/', 'ورود به بورس' ),
-	22  => array( '/آموزش-جامع-ارز-دیجیتال/', 'ارز دیجیتال' ),
-	46  => array( '/forex/', 'فارکس' ),
-	33  => array( '/آموزش-تحلیل-تکنیکال/', 'تحلیل تکنیکال' ),
-	149 => array( '/funds/', 'صندوق سرمایه‌گذاری' ),
-	61  => array( '/اقتصاد-به-زبان-ساده/', 'اقتصاد به زبان ساده' ),
-	48  => array( '/روانشناسی-معامله-گری/', 'روانشناسی معامله‌گری' ),
+// The stage: one plain sentence per topic, and the matching learning page (address, label).
+$topics = array(
+	88  => array( 'از قدم اول ورود به بورس تا تحلیل بنیادی نمادها و صندوق‌ها، به زبان ساده.', '/bourse/', 'ورود به بورس' ),
+	22  => array( 'بیت‌کوین، آلت‌کوین‌ها و بلاکچین؛ اول بازار و ریسک‌هایش را بشناس، بعد تصمیم بگیر.', '/آموزش-جامع-ارز-دیجیتال/', 'ارز دیجیتال' ),
+	46  => array( 'بازار جفت‌ارزها چطور کار می‌کند، چه ساعت‌هایی فعال است و خطر اهرم کجاست.', '/forex/', 'فارکس' ),
+	33  => array( 'کندل، روند، حمایت و مقاومت؛ خواندن نمودار را قدم‌به‌قدم یاد بگیر.', '/آموزش-تحلیل-تکنیکال/', 'تحلیل تکنیکال' ),
+	149 => array( 'انواع صندوق‌ها، تفاوت ریسک آن‌ها و این‌که کدام به هدف و زمان تو نزدیک‌تر است.', '/funds/', 'صندوق سرمایه‌گذاری' ),
+	61  => array( 'تورم، نرخ بهره و نقدینگی، و اثری که روی دارایی‌های تو می‌گذارند.', '/اقتصاد-به-زبان-ساده/', 'اقتصاد به زبان ساده' ),
+	48  => array( 'ترس، طمع و سوگیری‌های ذهنی چطور تصمیم معامله را عوض می‌کنند و چطور می‌شود مهارشان کرد.', '/روانشناسی-معامله-گری/', 'روانشناسی معامله‌گری' ),
+	36  => array( 'از بودجه‌بندی و پس‌انداز تا چیدن سبدی که با هدف و ریسک تو جور باشد.' ),
+	272 => array( 'وضعیت بورس تهران، طلا، دلار و ارز دیجیتال، همراه با سناریوهای احتمالی.' ),
+	1   => array( 'استراتژی، مدیریت سرمایه، حد ضرر و ثبت معاملات؛ کارهایی که یک معامله‌ی منظم لازم دارد.' ),
 );
-$guide = ( is_category() && isset( $guides[ get_queried_object_id() ] ) ) ? $guides[ get_queried_object_id() ] : null;
+$topic = ( is_category() && isset( $topics[ get_queried_object_id() ] ) ) ? $topics[ get_queried_object_id() ] : array();
 ?>
 <main id="content" class="archive">
 	<header class="stage">
@@ -41,15 +40,15 @@ $guide = ( is_category() && isset( $guides[ get_queried_object_id() ] ) ) ? $gui
 				</form>
 			<?php elseif ( is_archive() ) : ?>
 				<?php if ( is_category() ) : ?><span class="stage__icon"><?php echo negaresh_icon( negaresh_cat_icon( get_queried_object_id() ), 34, '#FFFFFF' ); // phpcs:ignore ?></span><?php endif; ?>
-				<h1><?php the_archive_title(); ?></h1>
-				<?php if ( $lead ) : ?><p class="stage__lead"><?php echo esc_html( $lead ); ?></p><?php endif; ?>
+				<h1><?php echo wp_kses_post( negaresh_nobreak( get_the_archive_title() ) ); ?></h1>
+				<?php if ( $topic && ! is_paged() ) : ?><p class="stage__lead"><?php echo esc_html( $topic[0] ); ?></p><?php endif; ?>
 			<?php else : ?>
 				<h1>مقاله‌ها</h1>
 			<?php endif; ?>
 			<?php $found = have_posts() && ! empty( $wp_query->found_posts ) ? (int) $wp_query->found_posts : 0; ?>
-			<?php if ( $found || $guide ) : ?>
+			<?php if ( $found || isset( $topic[1] ) ) : ?>
 				<div class="stage__row">
-					<?php if ( $guide ) : ?><a class="pill-d pill-d--main" href="<?php echo esc_url( home_url( $guide[0] ) ); ?>">از اینجا شروع کن: <?php echo esc_html( $guide[1] ); ?></a><?php endif; ?>
+					<?php if ( isset( $topic[1] ) ) : ?><a class="pill-d pill-d--main" href="<?php echo esc_url( home_url( $topic[1] ) ); ?>">از اینجا شروع کن: <?php echo esc_html( $topic[2] ); ?></a><?php endif; ?>
 					<?php if ( $found ) : ?><span class="stat"><b><?php echo esc_html( negaresh_num( $found ) ); ?></b> <?php echo is_search() ? 'نتیجه' : 'مقاله'; ?></span><?php endif; ?>
 				</div>
 			<?php endif; ?>

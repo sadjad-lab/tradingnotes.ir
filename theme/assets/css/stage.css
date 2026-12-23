@@ -48,7 +48,7 @@
 .home, .article-page, .hub { overflow-x: visible; }   /* the body already clips sideways overflow */
 .stage { position: relative; isolation: isolate; width: 100vw; margin-inline: calc(50% - 50vw); margin-top: calc(-1 * var(--head)); padding: calc(var(--head) + 56px) 24px 72px; color: var(--on); text-align: center; }
 .stage::before { content: ""; position: absolute; inset: 0; z-index: -2; border-radius: 0 0 48px 48px;
-	background: radial-gradient(62% 95% at 50% -8%, #1D3F8F 0%, rgba(29, 63, 143, .34) 42%, transparent 74%), radial-gradient(34% 60% at 88% 104%, rgba(255, 138, 61, .2), transparent 72%), var(--ink); }
+	background: radial-gradient(62% 95% at 50% -8%, #1D3F8F 0%, rgba(29, 63, 143, .34) 42%, transparent 74%), radial-gradient(34% 60% at 88% 104%, rgba(255, 138, 61, .14), transparent 72%), var(--ink); }
 .stage::after { content: ""; position: absolute; inset: auto 0 0; height: min(320px, 78%); z-index: -1; border-radius: 0 0 48px 48px; opacity: .34; pointer-events: none;
 	background: url("../img/stage.svg") 50% 100% / max(100%, 1200px) auto no-repeat;
 	-webkit-mask-image: linear-gradient(90deg, #000 0, rgba(0, 0, 0, .5) 18%, transparent 36%, transparent 64%, rgba(0, 0, 0, .5) 82%, #000); mask-image: linear-gradient(90deg, #000 0, rgba(0, 0, 0, .5) 18%, transparent 36%, transparent 64%, rgba(0, 0, 0, .5) 82%, #000); }
@@ -88,7 +88,7 @@
 .stage--article .article-head__title { font-size: clamp(27px, 3.7vw, 48px); line-height: 1.6; font-weight: 800; color: #fff; }
 .stage--article .article-head .article-head__lead { color: var(--on-2); }
 .stage--article .article-cover { position: relative; z-index: 1; max-width: 960px; margin: 44px auto -150px; }
-.stage--article .article-cover img { border-radius: 32px; box-shadow: 0 0 0 1px rgba(157, 189, 255, .22), 0 40px 90px rgba(5, 12, 32, .42); }
+.stage--article .article-cover img { border-radius: 32px; box-shadow: 0 0 0 1px rgba(157, 189, 255, .22), 0 22px 54px rgba(5, 12, 32, .22); }
 .stage--article.no-cover { padding-bottom: 64px; }
 .stage--article + .article-layout { margin-top: 206px; }
 .stage--article.no-cover + .article-layout { margin-top: 48px; }
