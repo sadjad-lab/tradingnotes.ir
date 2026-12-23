@@ -23,7 +23,7 @@ function negaresh_ads() {
 				'h'    => 309,
 			),
 			array(
-				'href' => 'https://l.charisma.ir/2u0r',
+				'href' => 'https://l.charisma.ir/9anc',
 				'img'  => $u . '/2025/05/%DB%8C%DA%A9%D8%AA%D8%A7%D9%86%D8%AA_%DA%A9%D8%A7%D8%B1%D8%A7_300_100_%D8%A7%D9%81%D9%82%DB%8C_4_e57dd259-17f4-4113-bf67-b09b648dbc0f__1hLYhi1lbY.gif',
 				'alt'  => 'کاریزما',
 				'w'    => 300,
