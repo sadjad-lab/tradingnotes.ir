@@ -42,7 +42,7 @@ $tools = array( 'ماشین‌حساب سود مرکب', 'ماشین‌حساب 
 		<p class="hero__sub">هوشمندانه‌تر تصمیم بگیر و آگاهانه سرمایه‌گذاری کن؛ از الفبای بورس تا روانشناسی معامله، ساده و بی‌اغراق.</p>
 		<form class="search gl" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
 			<?php echo negaresh_icon( 'search', 22, '#526074' ); // phpcs:ignore ?>
-			<input type="search" name="s" placeholder="دنبال چه چیزی می‌گردی؟ مثلاً «تحلیل تکنیکال»" aria-label="جستجوی مقالات" required>
+			<input type="search" name="s" placeholder="جستجو در مقاله‌ها" aria-label="جستجوی مقالات" required>
 			<button type="submit" class="btn btn--primary">جستجو</button>
 		</form>
 		<div class="popular">
@@ -83,7 +83,7 @@ $tools = array( 'ماشین‌حساب سود مرکب', 'ماشین‌حساب 
 			<div class="featured__side">
 				<?php foreach ( array_slice( $featured, 1 ) as $f ) : $fc = negaresh_primary_category( $f->ID ); ?>
 					<a href="<?php echo esc_url( get_permalink( $f ) ); ?>" class="cd hv row">
-						<span class="row__media"><?php if ( has_post_thumbnail( $f ) ) { echo get_the_post_thumbnail( $f, 'thumbnail', array( 'loading' => 'lazy' ) ); } ?></span>
+						<span class="row__media"><?php if ( has_post_thumbnail( $f ) ) { echo get_the_post_thumbnail( $f, 'medium_large', array( 'loading' => 'lazy', 'sizes' => '(max-width: 640px) 40vw, 220px' ) ); } ?></span>
 						<span class="row__body">
 							<?php if ( $fc ) : ?><span class="card__tag"><?php echo esc_html( $fc->name ); ?></span><?php endif; ?>
 							<span class="row__title"><?php echo esc_html( get_the_title( $f ) ); ?></span>

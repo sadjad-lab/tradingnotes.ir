@@ -158,7 +158,7 @@ function negaresh_aside_end( $current_id = 0 ) {
 	echo '<aside class="article-aside article-aside--end" aria-label="مطالب تازه"><div class="cd mini"><b class="mini__title">تازه‌ترین مقاله‌ها</b>';
 	while ( $q->have_posts() ) {
 		$q->the_post();
-		echo '<a class="mini__item" href="' . esc_url( get_permalink() ) . '"><span class="mini__thumb">' . ( has_post_thumbnail() ? get_the_post_thumbnail( null, 'thumbnail', array( 'loading' => 'lazy' ) ) : '' ) . '</span><span class="mini__text">' . esc_html( get_the_title() ) . '</span></a>';
+		echo '<a class="mini__item" href="' . esc_url( get_permalink() ) . '"><span class="mini__thumb">' . ( has_post_thumbnail() ? get_the_post_thumbnail( null, 'medium', array( 'loading' => 'lazy', 'sizes' => '80px' ) ) : '' ) . '</span><span class="mini__text">' . esc_html( get_the_title() ) . '</span></a>';
 	}
 	wp_reset_postdata();
 	echo '</div>';
@@ -480,7 +480,7 @@ function negaresh_card( $post_id = 0 ) {
 	<a href="<?php echo esc_url( get_permalink( $post_id ) ); ?>" class="cd hv card">
 		<span class="card__media">
 			<?php if ( has_post_thumbnail( $post_id ) ) : ?>
-				<?php echo get_the_post_thumbnail( $post_id, 'negaresh-card', array( 'loading' => 'lazy', 'decoding' => 'async', 'sizes' => '(max-width: 640px) 92vw, (max-width: 1000px) 46vw, 380px' ) ); ?>
+				<?php echo get_the_post_thumbnail( $post_id, 'medium_large', array( 'loading' => 'lazy', 'decoding' => 'async', 'sizes' => '(max-width: 640px) 92vw, (max-width: 1000px) 46vw, 380px' ) ); ?>
 			<?php else : ?>
 				<span class="card__ph"><?php echo negaresh_icon( $cat ? negaresh_cat_icon( $cat->term_id ) : 'stock', 34 ); // phpcs:ignore ?></span>
 			<?php endif; ?>
@@ -572,6 +572,14 @@ function negaresh_prepare_content( $content ) {
 }
 
 /** Menu helper with a fallback that points at the site's existing URLs. */
+/** Header sign-in button: array( address, label ). Follows the site's own user panel once that is switched on. */
+function negaresh_login_link() {
+	if ( function_exists( 'negaresh_acc_mode' ) && 'live' === negaresh_acc_mode() ) {
+		return array( negaresh_acc_url(), is_user_logged_in() ? 'پنل من' : 'ورود یا ثبت نام' );
+	}
+	return array( home_url( '/login' ), 'ورود یا ثبت نام' );
+}
+
 function negaresh_primary_menu() {
 	if ( has_nav_menu( 'primary' ) ) {
 		wp_nav_menu( array( 'theme_location' => 'primary', 'container' => false, 'menu_class' => 'nav__list', 'depth' => 1, 'fallback_cb' => false ) );

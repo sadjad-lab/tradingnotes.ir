@@ -10,6 +10,19 @@
 		});
 	}
 
+	// Header search: one button opens the field under the bar; Escape closes it.
+	var sBtn = document.getElementById('search-btn');
+	var sForm = document.getElementById('site-search');
+	if (sBtn && sForm) {
+		var showSearch = function (open) {
+			sForm.hidden = !open;
+			sBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+			if (open) { sForm.querySelector('input').focus(); }
+		};
+		sBtn.addEventListener('click', function () { showSearch(sForm.hidden); });
+		sForm.addEventListener('keydown', function (e) { if (e.key === 'Escape') { showSearch(false); sBtn.focus(); } });
+	}
+
 	// Back-to-top button.
 	var top = document.getElementById('to-top');
 	if (top) {

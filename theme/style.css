@@ -796,3 +796,52 @@ h1, h2, .hub-hero__title, .hero__title, .spotlight__title, .card__title { text-w
 .mini__text { flex: 1; min-width: 0; text-align: center; text-wrap: balance; }
 .prevnext a, .prevnext .prevnext__next { align-items: center; text-align: center; }
 .prose .tn-card__cap { text-align: center; text-wrap: balance; }
+
+/* ---- Usability round, December 2026 ------------------------------------------------------------ */
+
+/* Header: search on every page; sign-in button inside the phone menu */
+.search-btn { display: inline-flex; width: 44px; height: 44px; flex: none; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: var(--blue-soft); cursor: pointer; transition: background .2s; }
+.search-btn:hover, .search-btn[aria-expanded="true"] { background: #D6E4FF; }
+.site-header:has(.site-search:not([hidden])) { flex-wrap: wrap; border-radius: 30px; }
+.site-search { order: 4; display: flex; gap: 8px; width: 100%; padding: 6px 0 4px; }
+.site-search[hidden] { display: none; }
+.site-search input { flex: 1; min-width: 0; min-height: 48px; padding: 0 20px; border: 1.5px solid #CBD5E8; border-radius: var(--r-pill); background: #fff; color: var(--text); font: inherit; font-size: 16px; }
+.site-search input:focus { outline: 3px solid #BFDBFE; border-color: var(--blue); }
+.site-search .btn { min-height: 48px; padding-inline: 24px; }
+.nav__login { display: none; }
+
+/* Covers are drawn 16:9 with text on them: show the whole picture everywhere */
+.card__media { aspect-ratio: 16 / 9; }
+.featured__media { height: auto; aspect-ratio: 16 / 9; }
+.featured__side .row__media { width: 46%; min-height: 0; aspect-ratio: 16 / 9; align-self: center; margin-inline-start: 12px; border-radius: 16px; }
+.mini__thumb { width: 80px; height: 45px; border-radius: 10px; }
+
+/* Small text up one step, category badge on the centre line */
+.card__tag, .ft__legal, .eyebrow { font-size: 13px; }
+.archive__head .tag--warm { align-self: center; }
+
+/* Webinar order form (plugin markup): site colours and readable contrast. Text and price come from the plugin. */
+.aani-woocommerce .aa-header-section { background: var(--blue-soft) !important; }
+.aani-woocommerce .aa-header-section * { font-size: 20px !important; line-height: 1.9 !important; font-weight: 800; text-align: center; }
+.aani-woocommerce .aa-header-section::after { background: var(--blue) !important; }
+.aa-form-payment .aa-payment-btn { min-height: 52px; border: 0 !important; border-radius: var(--r-pill) !important; background: var(--blue) !important; color: #fff !important; }
+.aa-form-payment .aa-payment-btn:hover { background: var(--blue-d) !important; }
+.aa-form-payment .aa-price-section { background: var(--blue-soft) !important; border-radius: 20px !important; }
+.aa-form-payment .price, .aa-form-payment .price-value, .aa-form-payment .currency { color: var(--text) !important; }
+.aa-form-payment input { border: 1.5px solid #CBD5E8 !important; border-radius: 16px !important; background: #fff !important; color: var(--text) !important; font-size: 16px !important; }
+.aa-form-payment input::placeholder { color: #64748B !important; opacity: 1; }
+.aa-form-payment .form-description { border: 0 !important; border-radius: 16px !important; background: var(--accent-soft) !important; color: #7C2D12 !important; text-align: center; }
+
+@media (max-width: 900px) {
+	.nav__login { display: flex; width: calc(100% - 12px); min-height: 48px; margin: 8px 6px 4px; justify-content: center; }
+	/* Comfortable finger size */
+	.crumbs a, .chip, .link, .toc a { display: inline-flex; align-items: center; min-height: 44px; }
+	.crumbs { align-items: center; }
+	.glass-btn--chip, .ft__actions .glass-btn--warm { min-height: 44px; }
+	.ft__actions .glass-btn--icon { width: 44px; height: 44px; min-height: 44px; }
+	a.tag--soft { min-height: 44px; display: inline-flex; align-items: center; }
+}
+@media (max-width: 640px) {
+	.featured__side .row__media { width: 44%; margin-inline-start: 10px; }
+	.ft__nav { grid-template-rows: repeat(2, 44px); }
+}
