@@ -23,13 +23,6 @@ function negaresh_ads() {
 				'h'    => 309,
 			),
 			'charisma', // current Charisma banner, picked per article (see negaresh_sidebar_partner)
-			array(
-				'href' => 'https://dabi.kiangroup.com/a/6f8a601f',
-				'img'  => $u . '/2022/01/96eba16cdaba9777fa5be8479473c7c5-1.gif',
-				'alt'  => 'کیان',
-				'w'    => 300,
-				'h'    => 250,
-			),
 		),
 	);
 }
