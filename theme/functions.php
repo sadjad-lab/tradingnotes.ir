@@ -9,9 +9,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'NEGARESH_VERSION', '0.6.3' );
+define( 'NEGARESH_VERSION', '0.7.0' );
 
 require_once get_template_directory() . '/inc/ads.php';
+
+// Own user panel (off until switched on in ابزارها › پنل کاربری). An error in it must never take the site down.
+try {
+	require_once get_template_directory() . '/inc/account.php';
+} catch ( \Throwable $e ) {
+	error_log( 'negaresh account panel: ' . $e->getMessage() ); // phpcs:ignore
+}
 
 add_action( 'after_setup_theme', function () {
 	load_theme_textdomain( 'negaresh', get_template_directory() . '/languages' );

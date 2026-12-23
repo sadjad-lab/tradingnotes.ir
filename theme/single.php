@@ -36,6 +36,7 @@ while ( have_posts() ) :
 					<span class="meta-pill"><?php echo negaresh_icon( 'calendar', 16, 'currentColor' ); // phpcs:ignore ?><time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( $published ); ?></time></span>
 					<?php if ( $modified !== $published ) : ?><span class="meta-pill"><?php echo negaresh_icon( 'refresh', 16, 'currentColor' ); // phpcs:ignore ?>به‌روزرسانی: <?php echo esc_html( $modified ); ?></span><?php endif; ?>
 					<span class="meta-pill"><?php echo negaresh_icon( 'clock', 16, 'currentColor' ); // phpcs:ignore ?><?php echo esc_html( negaresh_num( negaresh_reading_minutes() ) ); ?> دقیقه مطالعه</span>
+					<?php if ( function_exists( 'negaresh_acc_save_button' ) ) { negaresh_acc_save_button( $post_id ); } ?>
 				</div>
 			</header>
 
