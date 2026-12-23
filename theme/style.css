@@ -780,3 +780,11 @@ h1, h2, .hub-hero__title, .hero__title, .spotlight__title, .card__title { text-w
 	.site-header .nav a { font-size: 14px; padding-inline: 8px; }
 	.site-header__end .btn { padding: 0 16px; font-size: 14px; }
 }
+
+/* Article title block: centred on every article (title, category, summary and date line move together). */
+.article-head { align-items: center; text-align: center; }
+.article-head .crumbs { justify-content: center; max-width: 100%; }
+.article-head .tag--soft { align-self: center; }
+.article-head .article-head__title, .article-head .article-head__title.is-balanced { text-align: center; text-align-last: center; text-justify: auto; text-wrap: balance; }
+.article-head .article-head__lead { text-align: center; text-wrap: pretty; }
+.article-head .article-meta { justify-content: center; }
