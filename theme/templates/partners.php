@@ -32,7 +32,6 @@ $rate = array(
 					<a class="btn btn--warm" href="<?php echo esc_url( $ref ); ?>" <?php echo $rel; // phpcs:ignore ?>>ثبت‌نام و شروع همکاری</a>
 					<a class="btn btn--soft" href="#rates">نرخ کمیسیون‌ها</a>
 				</div>
-				<p class="cp-note">این لینک معرفی ماست؛ اگر با آن ثبت‌نام کنی، نگرش معامله‌گر از کاریزما پاداش می‌گیرد.</p>
 			</div>
 			<img class="cp-hero__img" src="<?php echo esc_url( $img . 'hero.svg' ); ?>" width="647" height="487" alt="تصویر کاریزما پارتنرز: صندوق، نمودار و سکه‌ها" fetchpriority="high">
 		</header>
@@ -72,7 +71,7 @@ $rate = array(
 		<section id="start" class="section">
 			<div class="section__head"><h2>از ثبت‌نام تا اولین معرفی</h2></div>
 			<ol class="cp-steps">
-				<li><b>ثبت‌نام و احراز هویت</b><span>با لینک همین صفحه در کاریزما ثبت‌نام کن و احراز هویتت را کامل کن.</span></li>
+				<li><b>ثبت‌نام و احراز هویت</b><span>از همین صفحه در کاریزما ثبت‌نام کن و احراز هویتت را کامل کن.</span></li>
 				<li><b>ورود به بخش پارتنرز</b><span>در اپلیکیشن کاریزما «پارتنرز» را باز کن و مسیر سرمایه یا بیمه را انتخاب کن.</span></li>
 				<li><b>ساخت لینک اختصاصی</b><span>یک لینک کلی یا لینک یک محصول مشخص بساز. برای هر کانال، لینک جدا بساز.</span></li>
 				<li><b>معرفی و پیگیری</b><span>لینک را بفرست و کلیک‌ها، ثبت‌نام‌ها و درآمدت را در پنل ببین.</span></li>
