@@ -28,6 +28,7 @@ $links = array(
 			</div>
 
 			<div class="ft__actions">
+				<a class="glass-btn glass-btn--warm" href="<?php echo esc_url( NEGARESH_CHARISMA_REF ); ?>" target="_blank" rel="sponsored nofollow noopener">کاریزما پارتنرز</a>
 				<a class="glass-btn glass-btn--icon" href="<?php echo esc_url( NEGARESH_TELEGRAM ); ?>" target="_blank" rel="noopener" aria-label="کانال تلگرام"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 3z"/><path d="M9 13l8-6"/></svg></a>
 				<a class="glass-btn glass-btn--icon" href="https://wa.me/message/4IHUAQZG366AJ1" target="_blank" rel="noopener" aria-label="واتساپ"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.4 19z"/><path d="M9 9c0 3 3 6 6 6l1-2-2-1-1 .5c-.8-.4-1.6-1.2-2-2l.5-1-1-2z"/></svg></a>
 				<a class="glass-btn glass-btn--icon" href="mailto:info@tradingnotes.ir" aria-label="ایمیل"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/></svg></a>
