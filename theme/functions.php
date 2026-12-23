@@ -545,6 +545,9 @@ function negaresh_rewrite_related( $content ) {
 
 function negaresh_prepare_content( $content ) {
 	$content = negaresh_rewrite_related( $content );
+	// The title above the article is the page's only h1; older articles carry more of them inside the text.
+	$content = preg_replace( '~<h1[^>]*>(?:\s|&nbsp;|<br\s*/?>)*</h1>~i', '', $content );
+	$content = preg_replace( array( '~<h1(?=[\s>])~i', '~</h1>~i' ), array( '<h2', '</h2>' ), $content );
 	$toc     = array();
 	$i   = 0;
 	$content = preg_replace_callback( '/<h2([^>]*)>(.*?)<\/h2>/is', function ( $m ) use ( &$toc, &$i ) {
