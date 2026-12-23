@@ -57,7 +57,7 @@ while ( have_posts() ) :
 							<?php endforeach; ?>
 						</nav>
 					<?php endif; ?>
-					<?php negaresh_sidebar_ads( 'ads--aside' ); ?>
+					<?php negaresh_sidebar_ads( 'ads--aside', $post_id, $cat ? (int) $cat->term_id : 0 ); ?>
 				</aside>
 			<?php endif; ?>
 
@@ -69,7 +69,7 @@ while ( have_posts() ) :
 
 				<?php echo negaresh_article_banner( $post_id, $cat ? (int) $cat->term_id : 0 ); // phpcs:ignore ?>
 
-				<?php negaresh_sidebar_ads( 'ads--inline' ); ?>
+				<?php negaresh_sidebar_ads( 'ads--inline', $post_id, $cat ? (int) $cat->term_id : 0 ); ?>
 
 				<?php if ( comments_open() || get_comments_number() ) : ?>
 					<section class="comments-area"><?php comments_template(); ?></section>

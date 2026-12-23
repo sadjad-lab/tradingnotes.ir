@@ -22,13 +22,7 @@ function negaresh_ads() {
 				'w'    => 600,
 				'h'    => 309,
 			),
-			array(
-				'href' => 'https://l.charisma.ir/9anc',
-				'img'  => $u . '/2025/05/%DB%8C%DA%A9%D8%AA%D8%A7%D9%86%D8%AA_%DA%A9%D8%A7%D8%B1%D8%A7_300_100_%D8%A7%D9%81%D9%82%DB%8C_4_e57dd259-17f4-4113-bf67-b09b648dbc0f__1hLYhi1lbY.gif',
-				'alt'  => 'کاریزما',
-				'w'    => 300,
-				'h'    => 100,
-			),
+			'charisma', // current Charisma banner, picked per article (see negaresh_sidebar_partner)
 			array(
 				'href' => 'https://dabi.kiangroup.com/a/6f8a601f',
 				'img'  => $u . '/2022/01/96eba16cdaba9777fa5be8479473c7c5-1.gif',
@@ -59,7 +53,7 @@ function negaresh_ads_allowed() {
 }
 
 /** Referral/advertising boxes for the article sidebar. $class = ads--aside (desktop) or ads--inline (mobile, after the text). */
-function negaresh_sidebar_ads( $class = 'ads--aside' ) {
+function negaresh_sidebar_ads( $class = 'ads--aside', $post_id = 0, $cat_id = 0 ) {
 	if ( ! negaresh_ads_allowed() ) {
 		return;
 	}
@@ -69,7 +63,7 @@ function negaresh_sidebar_ads( $class = 'ads--aside' ) {
 	}
 	echo '<div class="ads ' . esc_attr( $class ) . '">';
 	foreach ( $ads['sidebar'] as $ad ) {
-		echo negaresh_ad_link( $ad ); // phpcs:ignore
+		echo 'charisma' === $ad ? negaresh_sidebar_partner( $post_id, $cat_id ) : negaresh_ad_link( $ad ); // phpcs:ignore
 	}
 	echo '</div>';
 }
@@ -102,16 +96,32 @@ function negaresh_partner_banner( $key ) {
 		. '<img src="' . esc_url( $base . $file ) . '" alt="' . esc_attr( $alt ) . '" width="1632" height="612" loading="lazy" decoding="async"></picture></a></div>';
 }
 
-/** One banner at the end of every article: picked by topic, then spread evenly by post id (so cached pages stay stable). */
-function negaresh_article_banner( $post_id, $cat_id = 0 ) {
-	if ( ! negaresh_ads_allowed() ) {
-		return '';
-	}
+/** Banners that suit an article's topic. */
+function negaresh_banner_pool( $cat_id ) {
 	$pools = array(
 		149 => array( 'products', 'loan', 'reward' ),   // funds
 		88  => array( 'club', 'loan', 'income' ),       // Tehran stock market
 		61  => array( 'pay', 'loan', 'products' ),      // economy
 	);
-	$pool = isset( $pools[ $cat_id ] ) ? $pools[ $cat_id ] : array( 'reward', 'products', 'income', 'club', 'pay', 'loan' );
+	return isset( $pools[ $cat_id ] ) ? $pools[ $cat_id ] : array( 'reward', 'products', 'income', 'club', 'pay', 'loan' );
+}
+
+/** One banner at the end of every article: picked by topic, then spread evenly by post id (so cached pages stay stable). */
+function negaresh_article_banner( $post_id, $cat_id = 0 ) {
+	if ( ! negaresh_ads_allowed() ) {
+		return '';
+	}
+	$pool = negaresh_banner_pool( $cat_id );
 	return negaresh_partner_banner( $pool[ $post_id % count( $pool ) ] );
+}
+
+/** The sidebar's banner: the next one in the same pool, so it never repeats the one at the end of the article. Uses the light 680px copies. */
+function negaresh_sidebar_partner( $post_id, $cat_id = 0 ) {
+	$pool = negaresh_banner_pool( $cat_id );
+	$key  = $pool[ ( $post_id + 1 ) % count( $pool ) ];
+	list( , $still, $alt ) = negaresh_partner_banners()[ $key ];
+	$base = get_template_directory_uri() . '/assets/partners/';
+	return '<a class="ad" href="' . esc_url( NEGARESH_CHARISMA_REF ) . '" target="_blank" rel="sponsored nofollow noopener"><picture>'
+		. ( $still ? '<source media="(prefers-reduced-motion: reduce)" srcset="' . esc_url( $base . $still ) . '">' : '' )
+		. '<img src="' . esc_url( $base . $key . '-side.webp' ) . '" alt="' . esc_attr( $alt ) . '" width="680" height="255" loading="lazy" decoding="async"></picture></a>';
 }
