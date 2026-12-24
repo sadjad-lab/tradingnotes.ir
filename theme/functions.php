@@ -35,6 +35,19 @@ add_action( 'after_setup_theme', function () {
 	) );
 } );
 
+// Browsers keep CSS and JS for a year and the cache plugin strips «?ver=…» from their addresses, so on pages it does not
+// combine (/account/, signed-in visitors) a changed file would never arrive. This puts the version back on the theme's files.
+foreach ( array( 'style_loader_src', 'script_loader_src' ) as $negaresh_hook ) {
+	add_filter( $negaresh_hook, function ( $src ) {
+		$base = get_template_directory_uri() . '/';
+		if ( 0 !== strpos( (string) $src, $base ) || false !== strpos( $src, '?' ) ) {
+			return $src;
+		}
+		$file = get_template_directory() . '/' . substr( $src, strlen( $base ) );
+		return is_file( $file ) ? $src . '?v=' . filemtime( $file ) : $src;
+	}, 99999 );
+}
+
 add_action( 'wp_enqueue_scripts', function () {
 	$dir = get_template_directory();
 	wp_enqueue_style( 'negaresh-style', get_stylesheet_uri(), array(), (string) filemtime( $dir . '/style.css' ) );
