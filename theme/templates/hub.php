@@ -107,26 +107,28 @@ while ( have_posts() ) :
 			$groups[] = array( $g[0], $posts, get_category_link( $g[1][0] ) );
 		}
 	}
+	$art = isset( $cfg['art'] ) ? $cfg['art'] : 'orbit';
 	?>
 	<main id="content" class="hub">
-		<section class="stage<?php echo $featured ? ' stage--spot' : ''; ?>">
-			<div class="stage__in">
+		<div class="glow" aria-hidden="true"></div>
+
+		<section class="hub-hero container">
+			<div class="hub-hero__text">
 				<?php negaresh_breadcrumbs(); ?>
 				<span class="tag tag--warm"><?php echo esc_html( $cfg['eyebrow'] ); ?></span>
-				<h1><?php echo esc_html( negaresh_nobreak( $h1 ) ); ?></h1>
-				<?php if ( $lead ) : ?><p class="stage__lead"><?php echo esc_html( $lead ); ?></p><?php endif; ?>
-				<?php if ( $featured || ( $stat_cat && ! is_wp_error( $stat_cat ) ) ) : ?>
-				<div class="stage__row">
+				<h1 class="hub-hero__title"><?php echo esc_html( $h1 ); ?></h1>
+				<?php if ( $lead ) : ?><p class="hub-hero__lead"><?php echo esc_html( $lead ); ?></p><?php endif; ?>
+				<div class="hub-stats">
 					<?php if ( $stat_cat && ! is_wp_error( $stat_cat ) ) : ?><span class="stat"><b><?php echo esc_html( negaresh_num( (int) $stat_cat->count ) ); ?></b> مقاله‌ی آموزشی</span><?php endif; ?>
 					<?php if ( $featured ) : ?><span class="stat">آخرین به‌روزرسانی: <b><?php echo esc_html( negaresh_post_date( $featured ) ); ?></b></span><?php endif; ?>
 				</div>
-				<?php endif; ?>
 				<form class="search gl" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
-					<?php echo negaresh_icon( 'search', 22, '#9DBDFF' ); // phpcs:ignore ?>
+					<?php echo negaresh_icon( 'search', 22, '#526074' ); // phpcs:ignore ?>
 					<input type="search" name="s" placeholder="جستجو در مقاله‌ها" aria-label="جستجوی مقالات" required>
 					<button type="submit" class="btn btn--primary">جستجو</button>
 				</form>
 			</div>
+			<div class="hub-hero__art" aria-hidden="true"><?php echo negaresh_art( $art ); // phpcs:ignore ?></div>
 		</section>
 
 		<?php if ( $featured ) :

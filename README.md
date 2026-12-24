@@ -3,11 +3,10 @@
 Custom WordPress theme for **[tradingnotes.ir](https://tradingnotes.ir)** («نگرش معامله‌گر»), a Persian financial-education site
 (stock market, crypto, technical analysis, funds, trader psychology).
 
-قالب اختصاصی وردپرس سایت نگرش معامله‌گر؛ صفحه‌ها با یک صحنه‌ی تیره شروع می‌شوند و متن روی زمینه‌ی روشن خوانده می‌شود؛ راست‌به‌چپ و فارسی‌محور.
+قالب اختصاصی وردپرس سایت نگرش معامله‌گر؛ طراحی روشن با Liquid Glass ظریف، راست‌به‌چپ و فارسی‌محور.
 
 ## Highlights
-- Every page opens on a dark "stage"; long text is read on a light surface. Blue base, warm orange accent, thin/heavy contrast from one variable font.
-- Homepage signature: a glass lens (plain canvas, no library) that turns a noisy chart into a clear trend; still when the visitor prefers reduced motion.
+- Light, Apple-inspired design with subtle *Liquid Glass* buttons; warm orange accent on a blue base.
 - RTL-first, self-hosted Vazirmatn variable font, Jalali dates and Persian numerals.
 - Templates: home, article (contents + latest + referral sidebars), topic hubs, category archives, contact, WooCommerce wrappers, 404.
 - Preserves all content, URLs and Rank Math SEO output; hub pages read Elementor's saved data instead of rendering old widgets.
@@ -18,8 +17,11 @@ Custom WordPress theme for **[tradingnotes.ir](https://tradingnotes.ir)** («ن�
 |---|---|
 | `theme/` | The theme (copied to `wp-content/themes/negaresh/` on the host) |
 | `theme/templates/` | Hub and contact page templates |
-| `theme/inc/ads.php` | Sidebar referral/ad boxes |
+| `theme/inc/ads.php` | Sidebar banners, chosen by topic |
+| `theme/inc/account.php`, `theme/templates/account.php`, `theme/assets/account.*` | Own member area at `/account/`: sign-in, saved articles, orders, comments, profile |
 | `.cpanel.yml` | cPanel Git deployment task (copies only `theme/`) |
+
+The dark "stage/lens" redesign of December 2026 was rolled back in 0.8.0; its last version is commit `a9eac1e`.
 
 ## Deploy
 1. Change files in `theme/`, commit, push to `main`.

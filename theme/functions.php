@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'NEGARESH_VERSION', '0.7.0' );
+define( 'NEGARESH_VERSION', '0.8.0' );
 
 require_once get_template_directory() . '/inc/ads.php';
 
@@ -38,12 +38,6 @@ add_action( 'after_setup_theme', function () {
 add_action( 'wp_enqueue_scripts', function () {
 	$dir = get_template_directory();
 	wp_enqueue_style( 'negaresh-style', get_stylesheet_uri(), array(), (string) filemtime( $dir . '/style.css' ) );
-	// The "stage" look (light and dark) lives in its own file, on top of style.css.
-	wp_enqueue_style( 'negaresh-stage', get_template_directory_uri() . '/assets/css/stage.css', array( 'negaresh-style' ), (string) filemtime( $dir . '/assets/css/stage.css' ) );
-	if ( is_front_page() ) {
-		wp_enqueue_script( 'negaresh-home', get_template_directory_uri() . '/assets/js/home.js', array(), (string) filemtime( $dir . '/assets/js/home.js' ), true );
-		wp_script_add_data( 'negaresh-home', 'strategy', 'defer' );
-	}
 	wp_enqueue_script( 'negaresh-main', get_template_directory_uri() . '/assets/js/main.js', array(), (string) filemtime( $dir . '/assets/js/main.js' ), true );
 	wp_script_add_data( 'negaresh-main', 'strategy', 'defer' );
 	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
@@ -123,8 +117,31 @@ add_filter( 'get_the_archive_title', function ( $title ) {
 define( 'NEGARESH_TELEGRAM', 'https://t.me/tradingnotes_ir' );
 
 add_action( 'wp_head', function () {
-	echo '<meta name="theme-color" content="#EDF3FF">' . "\n";
+	echo '<meta name="theme-color" content="#F7F9FC">' . "\n";
 }, 2 );
+
+/** Decorative illustrations (blue + the warm accent). Pure SVG, no external files. */
+function negaresh_art( $kind = 'orbit' ) {
+	$b  = '#2563EB';
+	$o  = '#F97316';
+	$sv = '<svg viewBox="0 0 360 280" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">';
+	$bg = '<rect x="10" y="10" width="340" height="260" rx="36" fill="#fff" fill-opacity=".72" stroke="#E5EAF1"/>';
+	if ( 'candles' === $kind ) {
+		$out = $sv . $bg . '<g stroke="#E5EAF1"><path d="M40 70h280M40 120h280M40 170h280M40 220h280"/></g>';
+		$c   = array( array( 62, 150, 215, 165, 34, $b ), array( 98, 130, 200, 140, 40, $o ), array( 134, 140, 190, 150, 30, $b ), array( 170, 100, 175, 110, 45, $b ), array( 206, 110, 160, 120, 28, $o ), array( 242, 70, 150, 85, 42, $b ), array( 278, 50, 120, 62, 38, $o ) );
+		foreach ( $c as $k ) {
+			$out .= '<path d="M' . ( $k[0] + 8 ) . ' ' . $k[1] . 'V' . $k[2] . '" stroke="' . $k[5] . '" stroke-width="3" stroke-linecap="round"/><rect x="' . $k[0] . '" y="' . $k[3] . '" width="16" height="' . $k[4] . '" rx="4" fill="' . $k[5] . '"/>';
+		}
+		return $out . '<path d="M54 205 108 172 150 184 186 138 222 150 258 102 304 70" fill="none" stroke="' . $b . '" stroke-opacity=".35" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9"/><circle cx="304" cy="70" r="9" fill="' . $o . '"/></svg>';
+	}
+	if ( 'coins' === $kind ) {
+		return $sv . $bg . '<circle cx="150" cy="172" r="70" fill="' . $b . '"/><circle cx="150" cy="172" r="52" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3"/><path d="M130 172h40M150 150v44" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="238" cy="120" r="54" fill="' . $o . '"/><circle cx="238" cy="120" r="38" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3"/><circle cx="112" cy="86" r="34" fill="#93C5FD"/><circle cx="112" cy="86" r="22" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="3"/><circle cx="296" cy="216" r="9" fill="' . $b . '"/><circle cx="62" cy="214" r="6" fill="' . $o . '"/></svg>';
+	}
+	if ( 'globe' === $kind ) {
+		return $sv . $bg . '<circle cx="180" cy="140" r="92" fill="#EAF2FF" stroke="' . $b . '" stroke-width="3"/><ellipse cx="180" cy="140" rx="46" ry="92" fill="none" stroke="' . $b . '" stroke-opacity=".5" stroke-width="3"/><path d="M88 140h184M104 90h152M104 190h152" stroke="' . $b . '" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/><ellipse cx="180" cy="140" rx="128" ry="36" transform="rotate(-22 180 140)" fill="none" stroke="' . $o . '" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/><circle cx="278" cy="100" r="11" fill="' . $o . '"/></svg>';
+	}
+	return $sv . $bg . '<circle cx="180" cy="140" r="38" fill="' . $b . '"/><circle cx="180" cy="140" r="72" fill="none" stroke="' . $b . '" stroke-opacity=".35" stroke-width="3"/><circle cx="180" cy="140" r="104" fill="none" stroke="' . $b . '" stroke-opacity=".18" stroke-width="3"/><circle cx="252" cy="140" r="11" fill="' . $o . '"/><circle cx="130" cy="214" r="9" fill="#93C5FD"/><circle cx="104" cy="88" r="7" fill="' . $o . '"/></svg>';
+}
 
 /** Telegram call-to-action card (article end, topic pages, footer). */
 function negaresh_cta_card( $class = '' ) {
@@ -166,8 +183,6 @@ function negaresh_icon_path( $key ) {
 		'funds'  => 'M12 3v9h9M12 3a9 9 0 1 0 9 9',
 		'econ'   => 'M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18',
 		'psy'    => 'M12 3a5 5 0 0 0-5 5c0 1.5.6 2.5 1.5 3.5S10 13 10 15v1h4v-1c0-2 .5-2.5 1.5-3.5S17 9.5 17 8a5 5 0 0 0-5-5zM10 19h4M10.5 21h3',
-		'moon'   => 'M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z',
-		'sun'    => 'M12 7.8a4.2 4.2 0 1 0 0 8.4 4.2 4.2 0 0 0 0-8.4zM12 2.2v2.2M12 19.6v2.2M2.2 12h2.2M19.6 12h2.2M5.1 5.1l1.5 1.5M17.4 17.4l1.5 1.5M18.9 5.1l-1.5 1.5M6.6 17.4l-1.5 1.5',
 		'wallet' => 'M3 7h18v12H3zM3 7l3-3h12l3 3M16 13h2',
 		'eye'    => 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
 		'calc'   => 'M6 3h12v18H6zM9 7h6M9 12h2M13 12h2M9 16h2M13 16h2',
@@ -235,31 +250,34 @@ add_filter( 'template_include', function ( $template ) {
 /** Hub pages: id => settings. Their text, cards and links are read from the Elementor page's saved data. */
 function negaresh_hub_config( $page_id ) {
 	$cfg = array(
-		2    => array( 'eyebrow'     => 'مرکز آموزش',
+		2    => array( 'art' => 'orbit',
+			'eyebrow'     => 'مرکز آموزش',
 			'h1'          => '',
 			'cards_title' => 'به دنبال یادگیری چه چیزی هستی؟',
 			'groups'      => array( array( 'جدیدترین تحلیل‌ها', array( 272 ) ) ),
 		),
-		424  => array( 'eyebrow'     => 'صندوق‌های سرمایه‌گذاری',
+		424  => array( 'art' => 'candles',
+			'eyebrow'     => 'صندوق‌های سرمایه‌گذاری',
 			'h1'          => 'استراتژی صندوق های سرمایه گذاری',
 			'cards_title' => 'انواع صندوق‌های سرمایه‌گذاری',
 			'chips_title' => 'آموزش ارزهای دیجیتال',
 			'groups'      => array(),
 		),
-		1792 => array( 'eyebrow'     => 'تحلیل فنی',
+		1792 => array( 'art' => 'candles',
+			'eyebrow'     => 'تحلیل فنی',
 			'h1'          => '',
 			'cards_title' => '',
 			'groups'      => array( array( 'بورس سهام تهران', array( 88, 272 ) ), array( 'رمزارزها', array( 22 ) ) ),
 		),
 		// Topic pages: their text (and info boxes) come from Elementor, the article grid from the matching category.
-		2637 => array( 'eyebrow' => 'صندوق‌های سرمایه‌گذاری', 'h1' => '', 'cards_title' => '', 'groups' => array( array( 'جدیدترین مقاله‌های صندوق‌ها', array( 149 ) ) ) ),
-		421  => array( 'eyebrow' => 'آموزش صندوق‌ها', 'h1' => '', 'cards_title' => '', 'groups' => array( array( 'جدیدترین مقاله‌های صندوق‌ها', array( 149 ) ) ) ),
-		1471 => array( 'eyebrow' => 'اقتصاد', 'h1' => '', 'cards_title' => '', 'groups' => array( array( 'جدیدترین مقاله‌های اقتصاد', array( 61 ) ) ) ),
-		1457 => array( 'eyebrow' => 'فارکس', 'h1' => '', 'cards_title' => '', 'groups' => array( array( 'جدیدترین مقاله‌های فارکس', array( 46 ) ) ) ),
-		1337 => array( 'eyebrow' => 'روانشناسی معامله', 'h1' => '', 'cards_title' => '', 'groups' => array( array( 'جدیدترین مقاله‌های روانشناسی', array( 48, 1 ) ) ) ),
-		11   => array( 'eyebrow' => 'ارز دیجیتال', 'h1' => '', 'cards_title' => '', 'groups' => array( array( 'جدیدترین مقاله‌های ارز دیجیتال', array( 22 ) ) ) ),
-		420  => array( 'eyebrow' => 'تحلیل تکنیکال', 'h1' => '', 'cards_title' => '', 'groups' => array( array( 'جدیدترین مقاله‌های تحلیل تکنیکال', array( 33 ) ) ) ),
-		425  => array( 'eyebrow' => 'بورس تهران', 'h1' => '', 'cards_title' => '', 'groups' => array( array( 'جدیدترین مقاله‌های بورس', array( 88 ) ) ) ),
+		2637 => array( 'art' => 'candles', 'eyebrow' => 'صندوق‌های سرمایه‌گذاری', 'h1' => '', 'cards_title' => '', 'groups' => array( array( 'جدیدترین مقاله‌های صندوق‌ها', array( 149 ) ) ) ),
+		421  => array( 'art' => 'candles', 'eyebrow' => 'آموزش صندوق‌ها', 'h1' => '', 'cards_title' => '', 'groups' => array( array( 'جدیدترین مقاله‌های صندوق‌ها', array( 149 ) ) ) ),
+		1471 => array( 'art' => 'orbit', 'eyebrow' => 'اقتصاد', 'h1' => '', 'cards_title' => '', 'groups' => array( array( 'جدیدترین مقاله‌های اقتصاد', array( 61 ) ) ) ),
+		1457 => array( 'art' => 'globe', 'eyebrow' => 'فارکس', 'h1' => '', 'cards_title' => '', 'groups' => array( array( 'جدیدترین مقاله‌های فارکس', array( 46 ) ) ) ),
+		1337 => array( 'art' => 'orbit', 'eyebrow' => 'روانشناسی معامله', 'h1' => '', 'cards_title' => '', 'groups' => array( array( 'جدیدترین مقاله‌های روانشناسی', array( 48, 1 ) ) ) ),
+		11   => array( 'art' => 'coins', 'eyebrow' => 'ارز دیجیتال', 'h1' => '', 'cards_title' => '', 'groups' => array( array( 'جدیدترین مقاله‌های ارز دیجیتال', array( 22 ) ) ) ),
+		420  => array( 'art' => 'candles', 'eyebrow' => 'تحلیل تکنیکال', 'h1' => '', 'cards_title' => '', 'groups' => array( array( 'جدیدترین مقاله‌های تحلیل تکنیکال', array( 33 ) ) ) ),
+		425  => array( 'art' => 'candles', 'eyebrow' => 'بورس تهران', 'h1' => '', 'cards_title' => '', 'groups' => array( array( 'جدیدترین مقاله‌های بورس', array( 88 ) ) ) ),
 	);
 	return isset( $cfg[ (int) $page_id ] ) ? $cfg[ (int) $page_id ] : null;
 }
@@ -403,11 +421,6 @@ function negaresh_g2j( $gy, $gm, $gd ) {
 function negaresh_fa_digits( $s ) {
 	// Array form on purpose: the Persian digits are multi-byte, so the string form of strtr() would corrupt them.
 	return strtr( (string) $s, array( '0' => '۰', '1' => '۱', '2' => '۲', '3' => '۳', '4' => '۴', '5' => '۵', '6' => '۶', '7' => '۷', '8' => '۸', '9' => '۹' ) );
-}
-
-/** Keep «صندوق های» on one line: the space before a loose plural ending becomes a non-breaking one. */
-function negaresh_nobreak( $title ) {
-	return str_replace( ' های ', "\u{00A0}های ", $title );
 }
 
 /** Localised number with Persian digits and thousands separators. */
@@ -593,58 +606,4 @@ function negaresh_primary_menu() {
 		echo '<li><a href="' . esc_url( $it[1] ) . '">' . esc_html( $it[0] ) . '</a></li>';
 	}
 	echo '</ul>';
-}
-
-/**
- * Splits a w x h board into one tile per count, the way market maps do: more articles, bigger tile.
- * Takes counts from largest to smallest; returns x (from the right), y, width and height in percent.
- */
-function negaresh_treemap( $counts, $w, $h ) {
-	$sizes = array();
-	foreach ( $counts as $c ) {
-		$sizes[] = pow( max( 1, (int) $c ), 0.8 );   // softened, so the smallest topic keeps a readable tile
-	}
-	$scale = $sizes ? $w * $h / array_sum( $sizes ) : 0;
-	$worst = function ( $row, $side ) {
-		$sum = array_sum( $row );
-		return max( $side * $side * max( $row ) / ( $sum * $sum ), $sum * $sum / ( $side * $side * min( $row ) ) );
-	};
-	$out = array();
-	$x   = 0;
-	$y   = 0;
-	$rw  = $w;
-	$rh  = $h;
-	$i   = 0;
-	$n   = count( $sizes );
-	while ( $i < $n ) {
-		$side = min( $rw, $rh );
-		$row  = array( $sizes[ $i ] * $scale );
-		$i++;
-		while ( $i < $n ) {
-			$next = array_merge( $row, array( $sizes[ $i ] * $scale ) );
-			if ( $worst( $next, $side ) > $worst( $row, $side ) ) {
-				break;
-			}
-			$row = $next;
-			$i++;
-		}
-		$sum  = array_sum( $row );
-		$wide = $rw >= $rh;                       // wide space left: stack this group as a column
-		$deep = $sum / $side;
-		$at   = 0;
-		foreach ( $row as $area ) {
-			$len   = $area / $deep;
-			$box   = $wide ? array( $x, $y + $at, $deep, $len ) : array( $x + $at, $y, $len, $deep );
-			$out[] = array( round( $box[0] / $w * 100, 3 ), round( $box[1] / $h * 100, 3 ), round( $box[2] / $w * 100, 3 ), round( $box[3] / $h * 100, 3 ) );
-			$at   += $len;
-		}
-		if ( $wide ) {
-			$x  += $deep;
-			$rw -= $deep;
-		} else {
-			$y  += $deep;
-			$rh -= $deep;
-		}
-	}
-	return $out;
 }

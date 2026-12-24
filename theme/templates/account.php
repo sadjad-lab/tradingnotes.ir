@@ -37,18 +37,17 @@ if ( ! is_user_logged_in() || ( 'preview' === negaresh_acc_mode() && isset( $_GE
 		return esc_url( negaresh_acc_url( array_filter( array( 'v' => $v, 'next' => $next ) ) ) );
 	};
 	$head = array(
-		'login'    => array( 'خوش <b>برگشتید</b>', '' ),
-		'register' => array( 'حساب <b>رایگان</b> بسازید', '' ),
-		'forgot'   => array( 'رمز را <b>فراموش</b> کردید؟', 'ایمیل حسابتان را بنویسید تا لینک تعیین رمز را بفرستیم.' ),
-		'reset'    => array( 'یک رمز <b>تازه</b>', 'یک رمز تازه برای حسابتان انتخاب کنید.' ),
+		'login'    => array( 'خوش برگشتید', '' ),
+		'register' => array( 'حساب رایگان بسازید', '' ),
+		'forgot'   => array( 'رمز را فراموش کردید؟', 'ایمیل حسابتان را بنویسید تا لینک تعیین رمز را بفرستیم.' ),
+		'reset'    => array( 'یک رمز تازه', 'یک رمز تازه برای حسابتان انتخاب کنید.' ),
 	);
 	?>
-	<main id="content" class="auth stage">
-		<div class="auth__box">
-		<?php echo negaresh_acc_line( false ); // phpcs:ignore ?>
-		<section class="auth__card">
-			<div class="auth__view" aria-hidden="true"><?php echo negaresh_acc_line( true ); // phpcs:ignore ?></div>
-			<h1><?php echo wp_kses( $head[ $view ][0], array( 'b' => array() ) ); ?></h1>
+	<main id="content" class="auth">
+		<div class="glow" aria-hidden="true"></div>
+		<section class="cd auth__card">
+			<span class="icon-tile icon-tile--lg auth__icon"><?php echo negaresh_acc_icon( 'profile', 28 ); // phpcs:ignore ?></span>
+			<h1><?php echo esc_html( $head[ $view ][0] ); ?></h1>
 			<?php if ( $head[ $view ][1] ) : ?><p class="auth__lead"><?php echo esc_html( $head[ $view ][1] ); ?></p><?php endif; ?>
 			<?php if ( in_array( $view, array( 'login', 'register' ), true ) ) : ?>
 				<nav class="seg" aria-label="ورود یا ثبت‌نام">
@@ -90,7 +89,6 @@ if ( ! is_user_logged_in() || ( 'preview' === negaresh_acc_mode() && isset( $_GE
 				<p class="auth__note"><a href="<?php echo $link( 'login' ); // phpcs:ignore ?>">بازگشت به ورود</a></p>
 			<?php endif; ?>
 		</section>
-		</div>
 		<ul class="auth__why">
 			<li><?php echo negaresh_acc_icon( 'saved', 19 ); // phpcs:ignore ?>ذخیره‌ی مقاله‌های مهم</li>
 			<li><?php echo negaresh_acc_icon( 'book', 19 ); // phpcs:ignore ?>ادامه از همان جا که ماندید</li>
@@ -151,23 +149,24 @@ $leads = array(
 );
 ?>
 <main id="content" class="acc<?php echo 'home' === $s ? ' is-home' : ''; ?>">
-	<section class="stage stage--slim acc-top">
-		<div class="stage__in">
+	<div class="glow" aria-hidden="true"></div>
+	<section class="hub-hero hub-hero--center acc-top">
+		<div class="hub-hero__text">
 			<?php if ( 'home' === $s ) : ?>
 				<div class="acc-ava" aria-hidden="true"><?php echo esc_html( mb_substr( $name, 0, 1 ) ); ?></div>
-				<h1><?php echo esc_html( $hello ); ?><?php echo $named ? '، <b>' . esc_html( $name ) . '</b>' : ''; // phpcs:ignore ?></h1>
-				<p>امروز <?php echo esc_html( negaresh_jdate( time() ) ); ?> است. یک مقاله‌ی کوتاه بخوانید؟</p>
-				<div class="stage__row">
-					<a class="pill-d pill-d--main acc-continue" href="<?php echo esc_url( $posts ? get_permalink( $posts[0] ) : home_url( '/' ) ); ?>">خواندن مقاله‌ی امروز</a>
-					<a class="pill-d" href="<?php echo esc_url( home_url( '/اصطلاحات-بورس/#tng-z' ) ); ?>">آزمون ده‌سؤالی</a>
+				<h1 class="hub-hero__title"><?php echo esc_html( $hello . ( $named ? '، ' . $name : '' ) ); ?></h1>
+				<p class="hub-hero__lead">امروز <?php echo esc_html( negaresh_jdate( time() ) ); ?> است. یک مقاله‌ی کوتاه بخوانید؟</p>
+				<div class="acc-top__row">
+					<a class="btn btn--primary acc-continue" href="<?php echo esc_url( $posts ? get_permalink( $posts[0] ) : home_url( '/' ) ); ?>">خواندن مقاله‌ی امروز</a>
+					<a class="glass-btn" href="<?php echo esc_url( home_url( '/اصطلاحات-بورس/#tng-z' ) ); ?>">آزمون ده‌سؤالی</a>
 				</div>
 			<?php else : ?>
-				<h1><?php echo esc_html( $tabs[ $s ][0] ); ?></h1>
-				<p><bdi><?php echo esc_html( $leads[ $s ] ); ?></bdi></p>
+				<h1 class="hub-hero__title"><?php echo esc_html( $tabs[ $s ][0] ); ?></h1>
+				<p class="hub-hero__lead"><bdi><?php echo esc_html( $leads[ $s ] ); ?></bdi></p>
 			<?php endif; ?>
 		</div>
 	</section>
-	<nav class="acc-nav" aria-label="بخش‌های حساب"><ul>
+	<nav class="acc-nav" aria-label="بخش‌های حساب"><ul class="gl">
 		<?php foreach ( $tabs as $k => $t ) : ?>
 			<li><a href="<?php echo $url( $k ); // phpcs:ignore ?>"<?php echo $k === $s ? ' aria-current="page"' : ''; ?>><?php echo negaresh_acc_icon( $k, 19 ); // phpcs:ignore ?><?php echo esc_html( $t[0] ); ?><?php echo $t[2] ? '<em>' . esc_html( negaresh_num( $t[2] ) ) . '</em>' : ''; ?></a></li>
 		<?php endforeach; ?>
@@ -185,7 +184,7 @@ $leads = array(
 				?>
 				<?php if ( ! $named ) : ?>
 					<section class="acc-ask">
-						<i><?php echo negaresh_acc_icon( 'profile', 26 ); // phpcs:ignore ?></i>
+						<span class="icon-tile icon-tile--lg"><?php echo negaresh_acc_icon( 'profile', 26 ); // phpcs:ignore ?></span>
 						<div><b>شما را چه صدا کنیم؟</b><span>این نام کنار نظرهایتان هم می‌آید.</span></div>
 						<?php $form( 'name' ); ?><input class="inp" name="name" maxlength="50" required aria-label="نام شما" autocomplete="name" placeholder="نام شما"><button class="acc-btn" type="submit">ذخیره</button></form>
 					</section>
@@ -213,10 +212,10 @@ $leads = array(
 
 				<?php if ( $word ) : ?>
 					<section class="acc-word">
-						<small>اصطلاح امروز</small>
+						<span class="tag tag--warm">اصطلاح امروز</span>
 						<b><?php echo esc_html( $word[1] ); ?></b><em dir="ltr" lang="en"><?php echo esc_html( $word[2] ); ?></em>
 						<p><?php echo esc_html( $word[3] ); ?></p>
-						<a class="pill-d" href="<?php echo esc_url( home_url( '/اصطلاحات-بورس/#' . $word[0] ) ); ?>">دیدن در واژه‌نامه</a>
+						<a class="btn btn--soft" href="<?php echo esc_url( home_url( '/اصطلاحات-بورس/#' . $word[0] ) ); ?>">دیدن در واژه‌نامه</a>
 					</section>
 				<?php endif; ?>
 
@@ -227,7 +226,7 @@ $leads = array(
 					</section>
 				<?php endif; ?>
 
-				<section class="acc-strip"><div><b>کاریزما پارتنرز</b><span>با معرفی محصولات مالی کاریزما، درآمد خودتان را بسازید.</span></div><a class="acc-btn acc-btn--white" href="<?php echo esc_url( home_url( '/charisma-partners/' ) ); ?>">راهنمای شروع</a></section>
+				<section class="cta-card"><div class="cta-card__text"><b>کاریزما پارتنرز</b><span>با معرفی محصولات مالی کاریزما، درآمد خودتان را بسازید.</span></div><a class="btn btn--warm" href="<?php echo esc_url( home_url( '/charisma-partners/' ) ); ?>">راهنمای شروع</a></section>
 
 				<?php
 			/* ---------- Saved ---------- */

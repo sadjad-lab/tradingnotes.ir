@@ -2,8 +2,8 @@
 Theme Name: Negaresh Moamelegar
 Theme URI: https://tradingnotes.ir
 Author: Negaresh Moamelegar
-Description: قالب اختصاصی سایت نگرش معامله‌گر؛ تم روشن (پیش‌فرض) و تاریک با دکمه‌ی هدر. فقط ظاهر را عوض می‌کند و محتوا، آدرس‌ها و سئو را دست نمی‌زند.
-Version: 0.7.0
+Description: قالب اختصاصی سایت نگرش معامله‌گر. فقط ظاهر را عوض می‌کند و محتوا، آدرس‌ها و سئو را دست نمی‌زند.
+Version: 0.8.0
 Requires at least: 6.0
 Requires PHP: 7.4
 Text Domain: negaresh
@@ -80,7 +80,7 @@ body { overflow-x: clip; }
 .btn--soft:hover { background: var(--blue-soft-h); }
 .btn--sm { padding: 0 22px; }
 .chip { display: inline-flex; align-items: center; min-height: 36px; padding: 0 16px; border-radius: var(--r-pill); background: var(--surface); border: 1px solid var(--border); font-size: 14px; color: var(--text-3); }
-.chip:hover { border-color: var(--hover-line); color: var(--blue); }
+.chip:hover { border-color: #C9D8F5; color: var(--blue); }
 .tag:where(:not(body)) { display: inline-block; font-size: 13px; font-weight: 700; color: var(--blue); }
 .tag--soft { align-self: flex-start; padding: 6px 16px; border-radius: var(--r-pill); background: var(--blue-soft); color: var(--blue-d); }
 .link { font-weight: 700; color: var(--blue); }
@@ -823,7 +823,7 @@ h1, h2, .hub-hero__title, .hero__title, .spotlight__title, .card__title { text-w
 .site-search { order: 4; display: flex; gap: 8px; width: 100%; padding: 6px 0 4px; }
 .site-search[hidden] { display: none; }
 .site-search input { flex: 1; min-width: 0; min-height: 48px; padding: 0 20px; border: 1.5px solid var(--field-line); border-radius: var(--r-pill); background: var(--surface); color: var(--text); font: inherit; font-size: 16px; }
-.site-search input:focus { outline: 3px solid var(--blue-soft); border-color: var(--blue); }
+.site-search input:focus { outline: 3px solid #BFDBFE; border-color: var(--blue); }
 .site-search .btn { min-height: 48px; padding-inline: 24px; }
 .nav__login { display: none; }
 
@@ -865,104 +865,3 @@ h1, h2, .hub-hero__title, .hero__title, .spotlight__title, .card__title { text-w
 
 .woocommerce .woocommerce-breadcrumb, .woocommerce .woocommerce-breadcrumb a { color: var(--text-2); }
 .admin-bar .skip:not(:focus) { top: -120px; }
-
-/* =====================================================================
-   Theme button (header) and the dark theme.
-   Light is the default. header.php sets data-theme="dark" on <html> before
-   the page is painted, but only for visitors who chose it with the button.
-   ===================================================================== */
-.theme-btn { display: inline-flex; width: 44px; height: 44px; flex: none; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 50%; background: var(--blue-soft); cursor: pointer; transition: background .2s; }
-html:not(.can-switch) .theme-btn { display: none; }
-.theme-btn .is-sun, [data-theme="dark"] .theme-btn .is-moon { display: none; }
-[data-theme="dark"] .theme-btn .is-sun { display: block; }
-/* The new theme opens from the button like the lens */
-::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
-::view-transition-old(root) { z-index: 0; } ::view-transition-new(root) { z-index: 1; }
-.theme-swap *, .theme-swap *::before, .theme-swap *::after { transition: none !important; }
-
-@media screen {   /* paper is always light */
-[data-theme="dark"] {
-	--bg: #0B1224;
-	--surface: #121C34;
-	--text: #EEF3FF;
-	--text-2: #A9B7D6;
-	--text-3: #C5D0EA;
-	--read: #D3DCF1;
-	--blue: #93B6FF;
-	--blue-d: #B4CCFF;
-	--blue-soft: #1B2A4E;
-	--blue-soft-h: #24386A;
-	--fill: #2F63EA; --fill-d: #4A7BFA;
-	--border: #26324F;
-	--field-line: #3A4A70;
-	--hover-line: #C4672B;
-	--shadow: 0 1px 2px rgba(0,0,0,.24), 0 10px 28px rgba(0,0,0,.18);
-	--accent: #FF9A4D; --accent-d: #FFB27D; --accent-soft: #3A2415; --accent-tint: #1D1A26;
-	--ph: linear-gradient(135deg, #16244A, #33231C);
-	--warn: #2B2310; --warn-line: #5C4A1C;
-	--cta: linear-gradient(135deg, #2C1D16, #3C2413); --cta-line: #64401F; --cta-1: #FFD9BC; --cta-2: #F2B78E;
-	--gl: rgba(17,26,50,.78); --gl-line: rgba(150,178,255,.18); --gl-hi: rgba(255,255,255,.07); --gl-sh: rgba(0,0,0,.25);
-}
-[data-theme="dark"] svg[stroke="#2563EB"] { stroke: var(--blue); }
-[data-theme="dark"] .hv:hover { box-shadow: 0 16px 40px rgba(0,0,0,.4); }
-[data-theme="dark"] .hub-hero__art svg { filter: none; }
-[data-theme="dark"] .glass-btn:not(.glass-btn--warm) { color: var(--text); background: rgba(150,178,255,.1); border-color: var(--border); box-shadow: none; }
-[data-theme="dark"] .glass-btn:not(.glass-btn--warm):hover { background: rgba(150,178,255,.2); }
-/* Colours typed inside article texts were picked for white paper: text follows the theme, boxes become soft tints */
-[data-theme="dark"] .prose [style*="color"]:not(a) { color: inherit !important; }
-[data-theme="dark"] .prose [style*="background"]:not(a) { background-color: rgba(150,178,255,.09) !important; }
-[data-theme="dark"] .prose [style*="gradient"]:not(a) { background-image: linear-gradient(135deg, #14284F, #1B3768) !important; }
-[data-theme="dark"] .prose a[style*="color"]:not([style*="background"], [style*="border"]) { color: var(--blue) !important; }
-[data-theme="dark"] .prose [style*="border"]:not(a) { border-color: var(--border) !important; }
-[data-theme="dark"] .prose [style*="border-right"]:not(a) { border-right-color: var(--accent) !important; }
-/* Tables, including the ones that bring their own styles */
-[data-theme="dark"] .prose table { background: var(--surface) !important; border-color: var(--border) !important; }
-[data-theme="dark"] .prose :is(th, td) { border-color: var(--border) !important; }
-[data-theme="dark"] .prose th { background: var(--blue-soft) !important; color: var(--text) !important; }
-[data-theme="dark"] .prose td { background-color: transparent !important; color: var(--read) !important; }
-[data-theme="dark"] .prose td:first-child { color: var(--text) !important; }
-[data-theme="dark"] .prose tbody tr { background-color: transparent !important; }
-[data-theme="dark"] .prose tbody tr:nth-child(even) { background-color: rgba(150,178,255,.05) !important; }
-[data-theme="dark"] .prose :is(.good, .adv-title, .highlight-cell) { color: #7FE3A6 !important; }
-[data-theme="dark"] .prose :is(.bad, .dis-title) { color: #FFA3A3 !important; }
-[data-theme="dark"] .prose :is(.highlight-box, .quote-box, .faq-section) { background: var(--blue-soft) !important; border-color: var(--border) !important; }
-[data-theme="dark"] .article-container :is(h1, h2) { color: var(--text) !important; }
-/* Small calculators inside articles */
-[data-theme="dark"] .prose :is(.tncm, .tnfb, .tnfu, .tnfs, .tnfx, .tnma) { background: var(--surface); border-color: var(--border); color: var(--text); }
-[data-theme="dark"] .prose :is(.tncm, .tnfb, .tnfu, .tnfs, .tnfx, .tnma) :is(label, span, [class$="-n"]) { color: var(--text-2); }
-[data-theme="dark"] .prose :is(.tncm, .tnfb, .tnfu, .tnfs, .tnfx, .tnma) :is(input, select, textarea) { background: var(--bg); border-color: var(--field-line); color: var(--text); }
-[data-theme="dark"] .prose :is(.tncm, .tnfb, .tnfu, .tnfs, .tnfx, .tnma) :is(p, div) { border-color: var(--border); }
-[data-theme="dark"] .prose :is(.tncm-o, .tnfu-o) .g, [data-theme="dark"] .prose .tnfb-t b.k { color: #7FE3A6; }
-[data-theme="dark"] .prose :is(.tncm-o, .tnfu-o) .r, [data-theme="dark"] .prose .tnfs-o .t b { color: #FFA3A3; }
-[data-theme="dark"] .prose .tnfx-r i { background: var(--blue-soft); color: var(--text); }
-[data-theme="dark"] .prose .tnfx-r.on i { background: #12402A; color: #A7F3C5; }
-/* Glossary page (its styles travel with the page) */
-[data-theme="dark"] .page-id-5149 .prose { color: var(--read) !important; }
-[data-theme="dark"] .page-id-5149 .prose > p:first-child, [data-theme="dark"] .tng :is(.tng-c, dd) { color: var(--text-2) !important; }
-[data-theme="dark"] .page-id-5149 .prose > p:first-child strong, [data-theme="dark"] .tng { color: var(--text) !important; }
-[data-theme="dark"] .tng :is(.tng-t, .tng-i) { background: var(--surface); border-color: var(--border); box-shadow: none; }
-[data-theme="dark"] .tng .tng-i:hover { border-color: var(--hover-line); }
-[data-theme="dark"] .tng .tng-i:target, [data-theme="dark"] .tng .tng-t input:focus { border-color: var(--blue); box-shadow: 0 0 0 4px var(--blue-soft); }
-[data-theme="dark"] .tng .tng-t input { background: var(--bg); border-color: var(--field-line); color: var(--text); }
-[data-theme="dark"] .tng .tng-t input::placeholder { color: var(--text-2); }
-[data-theme="dark"] .tng .tng-f button { background: var(--surface); border-color: var(--field-line); color: var(--text-3); }
-[data-theme="dark"] .tng .tng-f button:hover { border-color: var(--hover-line); color: var(--accent-d); }
-[data-theme="dark"] .tng .tng-f button[aria-pressed=true] { background: var(--fill); border-color: var(--fill); color: #fff; }
-[data-theme="dark"] .tng .tng-a { border-color: var(--border); }
-[data-theme="dark"] .tng .tng-a a, [data-theme="dark"] .tng dt span { background: var(--blue-soft); color: var(--blue-d); }
-[data-theme="dark"] .tng .tng-a a:hover { background: var(--fill); color: #fff; }
-[data-theme="dark"] .tng .tng-s h3 { color: var(--blue); }
-[data-theme="dark"] .tng .tng-s h3::before { background: linear-gradient(to right, #3A5596, transparent); }
-[data-theme="dark"] .tng .tng-s h3::after { background: linear-gradient(to left, #3A5596, transparent); }
-[data-theme="dark"] .tng dd a { color: var(--accent-d); }
-/* Webinar box and cart */
-[data-theme="dark"] :is(.aani-woocommerce, .aani-woocommerce .aa-title, .aani-woocommerce .aa-description, .aani-woocommerce label) { color: var(--text) !important; }
-[data-theme="dark"] .aani-woocommerce .aani-woocommerce-form-wrapper { background-color: transparent !important; }
-[data-theme="dark"] .aani-woocommerce .cover-holder { opacity: .14; }
-[data-theme="dark"] .woocommerce a.remove { color: #FFA3A3 !important; }
-/* WooCommerce ships light boxes */
-[data-theme="dark"] .select2-container--default .select2-selection--single, [data-theme="dark"] .select2-dropdown { background: var(--surface); border-color: var(--border); color: var(--text); }
-[data-theme="dark"] .select2-container--default .select2-selection--single .select2-selection__rendered { color: var(--text); }
-[data-theme="dark"] .woocommerce-checkout #payment, [data-theme="dark"] .woocommerce-error { background: var(--surface); color: var(--text); }
-[data-theme="dark"] .woocommerce-checkout #payment div.payment_box { background: var(--blue-soft); color: var(--text); }
-}

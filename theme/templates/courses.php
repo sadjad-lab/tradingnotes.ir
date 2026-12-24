@@ -22,7 +22,7 @@ $featured = $courses ? array_shift( $courses ) : null;
 <main id="content" class="lp">
 	<div class="container">
 
-		<header class="lp-hero stage">
+		<header class="lp-hero">
 			<span class="tag tag--warm">دوره‌ی آموزشی بورس</span>
 			<h1>بورس را اصولی یاد بگیر، <span class="hl">بعد تصمیم بگیر</span></h1>
 			<p>از الفبای بازار سرمایه تا تحلیل و مدیریت ریسک؛ مرحله‌به‌مرحله و به زبان ساده.</p>
