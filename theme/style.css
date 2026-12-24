@@ -865,3 +865,13 @@ h1, h2, .hub-hero__title, .hero__title, .spotlight__title, .card__title { text-w
 
 .woocommerce .woocommerce-breadcrumb, .woocommerce .woocommerce-breadcrumb a { color: var(--text-2); }
 .admin-bar .skip:not(:focus) { top: -120px; }
+
+/* Finishing touches: titles of plain pages and the 404 label are centred like everything else, short intros never leave one
+   word alone on the last line, and the soft glow behind an opening fades out instead of stopping at a straight edge
+   (the body already clips sideways overflow). */
+.page-generic__title { text-align: center; }
+.page-id-5003 .prose { max-width: 800px; margin-inline: auto; }
+.page-id-5003 .prose p { text-align: center; text-wrap: pretty; }
+.notfound .tag--soft { align-self: center; }
+.hero__sub, .notfound p, .hub-hero--center .hub-hero__lead { text-wrap: balance; }
+.home, .article-page, .hub { overflow-x: visible; }
